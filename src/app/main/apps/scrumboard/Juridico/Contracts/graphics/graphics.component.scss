@@ -1,0 +1,38 @@
+.ui-dropdown .ui-dropdown-panel {
+  min-width: 100%;
+  width: max-content;
+}
+
+.example-form {
+    min-width: 150px;
+    max-width: 500px;
+    width: 100%;
+  }
+  
+  .example-full-width {
+    width: 100%;
+  }
+
+  p {
+    font-family: Lato;
+  }
+  
+  #sizeFieldControl{
+    width: 300px;
+  }
+  
+  .placeholderFieldVisible{
+    position:unset;
+    border:solid 1px red;
+    display: block;
+  }
+  
+  .placeholderFieldInvisible{
+    border:solid 1px red;
+    z-index: -1;
+    position:absolute !important;
+    height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin: 0 !important;
+  }

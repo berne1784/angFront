@@ -1,0 +1,128 @@
+<div class="flex-container" fxFlex="auto" fxLayout="row" *ngIf="blocked==false">
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px;">
+        <p-toast position="bottom-center"></p-toast>
+        <div fxLayout="row" style="width: 100%; text-align: -webkit-center;">
+            <div style="color: #000000; margin:  25px 0 25px 5px; font-size: 22px; font-weight: bolder;width: 100%;">
+                <span style="color: #0078c1;"><b>{{titlePage}}</b></span>
+            </div>
+        </div>
+
+        <div fxLayout="row">
+            <div class="mat-elevation-z4">
+                <p-table #dt [value]="documents" dataKey="nombre" [loading]="loading" selectionMode="single"
+                    [rows]="20" [totalRecords]="totalRecords" [paginator]="true" [(selection)]="selectedDocuments"
+                    [rowHover]="true" rowExpandMode="single" sortMode="multiple"
+                    [multiSortMeta]="[{field: 'nombre', order: 1}]"
+                    currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros"
+                    stateStorage="local" stateKey="statefilter-local"
+                    [globalFilterFields]="['nombre']" [showCurrentPageReport]="true">
+                    <ng-template pTemplate="caption">
+                        <div class="p-d-flex">
+                            <button pButton label="Limpiar filtros" class="p-button-outlined" icon="pi pi-filter-slash" (click)="clear(dt)"></button>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th pSortableColumn="nombre" style="width:17%; background-color: #fbfbfb;">
+                                <span style="display: contents !important">
+                                    <img class="flag mr-8"
+                                        src="../../../../../../../assets/icons/searchdocumentos/asunto.png" alt=""
+                                        style="height: 22px;">
+                                </span>Nombres
+                            </th>
+                            <th pSortableColumn="agenciaproceso" style="width:12%; background-color: #fbfbfb;">
+                                <span style="display: contents !important">
+                                    <img class="flag mr-8"
+                                        src="../../../../../../../assets/icons/searchdocumentos/proceso.png"
+                                        alt="" style="height: 22px;">
+                                </span>
+                                Departamento / 
+                                Agencia
+                            </th>
+                            <th pSortableColumn="cargo" style="width:15%; background-color: #fbfbfb;">
+                                <span style="display: contents !important">
+                                    <img class="flag mr-8"
+                                        src="../../../../../../../assets/icons/searchdocumentos/version.png" alt=""
+                                        style="height: 22px;">
+                                </span>
+                                Cargo
+                            </th>
+                            <th pSortableColumn="extension" style="width:10%; background-color: #fbfbfb;">
+                                <span style="display: contents !important">
+                                    <img class="flag mr-8"
+                                        src="../../../../../../../assets/icons/searchdocumentos/asunto.png" alt=""
+                                        style="height: 22px;">
+                                </span>Extensión
+                            </th>
+                            <th pSortableColumn="celular" style="width:9%; background-color: #fbfbfb;">
+                                <span style="display: contents !important">
+                                    <img class="flag mr-8"
+                                        src="../../../../../../../assets/icons/searchdocumentos/version.png" alt=""
+                                        style="height: 22px;">
+                                </span>
+                                Celular
+                            </th>
+                            <th pSortableColumn="correo" style="width:15%; background-color: #fbfbfb;">
+                                <span style="display: contents !important">
+                                    <img class="flag mr-8"
+                                        src="../../../../../../../assets/icons/searchdocumentos/version.png" alt=""
+                                        style="height: 22px;">
+                                </span>
+                                Correo
+                            </th>
+                            
+                            <th style="width:6%; background-color: #fbfbfb;"></th>
+                        </tr>
+                        <tr>
+                            <th style="background-color: #F8F8F8;">
+                                <p-columnFilter type="text" field="nombre" (click)="SetDocuments();"
+                                    matchMode="contains"></p-columnFilter>
+                            </th>
+                            <th style="background-color: #F8F8F8;">
+                                <p-columnFilter type="text" field="agenciaproceso" (click)="SetDocuments();"
+                                    matchMode="contains"></p-columnFilter>
+                            </th>
+                            <th style="background-color: #F8F8F8;">
+                                <p-columnFilter type="text" field="cargo" (click)="SetDocuments();"
+                                    matchMode="contains"></p-columnFilter>
+                            </th>
+                            <th style="background-color: #F8F8F8;">
+                                <p-columnFilter type="text" field="extension" (click)="SetDocuments();"
+                                    matchMode="contains"></p-columnFilter>
+                            </th>
+                            
+                            <th style="background-color: #F8F8F8;"></th>
+                            <th style="background-color: #F8F8F8;"></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-document let-expanded="expanded">
+                        <tr>
+                            <td>{{document.nombre}}</td>
+                            <td>{{document.agenciaproceso}}</td>
+                            <td>{{document.cargo}}</td>
+                            <td><span [class]="'product-badge status-1'">{{document.extension}}</span></td>
+                            <td>{{document.celular}}</td>
+                            <td>{{document.correo}}</td>
+                        </tr>
+                    </ng-template>
+                    
+                    <ng-template pTemplate="emptymessage">
+                        <tr style="background-color: #F8F8F8;">
+                            <td colspan="7">No existen empleados.</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+            <ng-template pTemplate="summary">
+                <div class="p-d-flex p-ai-center p-jc-between">
+                    En total hay {{documentsAux ? documentsAux.length : 0 }} empleados.
+                </div>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="8" style="text-align: -webkit-center;">No se encontraron empleados.</td>
+                </tr>
+            </ng-template>
+        </div>
+    </div>
+</div>

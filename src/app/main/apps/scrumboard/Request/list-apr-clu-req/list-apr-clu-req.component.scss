@@ -1,0 +1,199 @@
+.mat-sidenav-container{
+    width: 100%;
+    
+}
+
+.horizontal-stepper-wrapper,
+.vertical-stepper-wrapper {
+    width: 80%;
+    max-width: 800px;
+
+}
+.centersteep{
+   background-color: white;
+
+
+}.etiquetas{
+    font-weight: bold;
+    color: blue;
+    font-size: large;
+}
+
+::ng-deep .mat-horizontal-stepper-header{
+    pointer-events: none !important;
+}
+section {
+    display: table;
+  }
+  
+  .example-label {
+    display: table-cell;
+    font-size: 14px;
+    margin-left: 8px;
+    min-width: 120px;
+  }
+  
+  .example-button-row {
+    display: table-cell;
+    width: 490px;
+  }
+  
+  .example-button-row .mat-button-base {
+    margin: 8px 8px 8px 0;
+  }
+  
+  .example-flex-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  
+  .example-button-container {
+    display: flex;
+    justify-content: center;
+    width: 120px;
+  }
+  .label1{
+    color: black;
+  }
+
+  .overlay{
+    z-index: 2;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0063bf36;
+    cursor: default; 
+}
+ 
+.spinner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%)
+}
+.img-default,
+.img-default1,
+.img-default2,
+.img-default3,
+.img-default4{
+	background-image: url(../../../../../../assets/images/backgrounds/addjj.png);
+	max-height: 5em;
+	max-width: 8em;
+	height: 5em;
+    width: 8em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+    cursor: pointer;
+}
+input#imageQuest,
+input#imageQuest1,
+input#imageQuest2,
+input#imageQuest3,
+input#imageQuest4,
+input#imageQuestfa,
+input#imageQuestex{
+	display: none;
+}
+
+.img-defaultfa{
+      background-image: url(../../../../../../assets/images/backgrounds/addjj.png);
+	max-height: 5em;
+	max-width: 8em;
+	height: 5em;
+    width: 8em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+    cursor: pointer; 
+}
+.img-defaultex{
+      background-image: url(../../../../../../assets/images/backgrounds/addjj.png);
+	max-height: 5em;
+	max-width: 8em;
+	height: 5em;
+    width: 8em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+    cursor: pointer; 
+}
+.input#imageQuestfa{
+      display: none;
+}  .mat-column {
+    white-space: unset !important;
+  
+    width: 70% !important;
+  
+   
+  
+}
+
+.table-responsive {
+  display: block;
+  width: 100%;
+  overflow-y: auto;
+  .mat-table {
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: 1rem;
+      display: table;
+      border-collapse: collapse;
+      margin: 0px;
+  }
+  .mat-row,
+  .mat-header-row {
+      display: table-row;
+  }
+
+  .mat-header-cell {
+      word-wrap: initial;
+      display: table-cell;
+      padding: 0px 5px;
+      line-break: unset;
+      white-space: nowrap;
+      overflow: hidden;
+      vertical-align: middle;
+
+  }
+  .mat-cell {
+   
+
+    overflow-x: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    vertical-align: middle;
+    overflow: initial;
+    border-style: solid;
+    border: groove;
+    border-width: 3px;
+    overflow-x: scroll;
+    table-layout: fixed;
+ 
+
+    background:#FFFFFF;
+  vertical-align:middle;
+
+  text-shadow: -1px -1px 1px rgba(0, 0, 0, 0.1);
+  border-right: 1px solid #C1C3D1;
+ 
+  
+  
+ 
+  max-width: 300px;
+
+
+
+
+
+
+
+
+    
+  }
+}
+
+

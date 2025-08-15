@@ -1,0 +1,46 @@
+<div class="flex-container" fxFlex="auto" fxLayout="row">
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px">
+      <p-toast position="bottom-center"></p-toast>
+      <div fxLayout="row" style="width: 100%; text-align: -webkit-center">
+        <div style=" color: #000000; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder; width: 100%;" >
+          <span style="color: #0078c1"
+            ><b>PLANTILLA PLAN DE PROCESO</b></span>
+        </div>
+      </div>
+   
+
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
+      <div *ngIf="!banderaArchivo" style="width: 100%; text-align: center">
+        <input type="file" style="display: inline-block;" (change)="subirArchivo($event)" placeholder="Upload file" accept=".xlsx">        
+      </div>
+      <!--<div *ngIf="banderaArchivo" style="width: 100%; text-align: center">
+        <button type="button" class="btn btn-info" (click)="guardar()" [routerLink]="'/boards/RIE'">SUBIR DATOS</button>
+      </div>-->
+      
+
+      <br />
+      <br />
+      <div >
+        <table class="sjs-table">
+          <tbody>
+            <tr *ngFor="let row of data">
+            <td *ngFor="let val of row">
+              {{val}}
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+
+    </div>
+  </div>

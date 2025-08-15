@@ -1,0 +1,17 @@
+::ng-deep .p-picklist-buttons.p-picklist-source-controls.ng-star-inserted{
+    display: none;
+}
+
+::ng-deep .p-picklist-buttons.p-picklist-target-controls.ng-star-inserted{
+    display: none;
+}
+
+.material-icons.color_blue { color: #005fb3; }
+.material-icons.color_green { color: #00a200; }
+.material-icons.color_red { color: #FF0000; }
+
+.mat-header-row{
+    max-height: 25px;
+    height: 25px;
+    min-height: 25px;
+}

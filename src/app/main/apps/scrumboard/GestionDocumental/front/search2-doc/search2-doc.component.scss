@@ -1,0 +1,43 @@
+::ng-deep .p-multiselect{
+    text-align: left!important;
+}
+
+::ng-deep .p-multiselect.p-component{
+    height: 100%;
+}
+
+::ng-deep .p-multiselect-filter.p-inputtext.p-component.ng-tns-c451-7{
+    pointer-events: none;
+}
+
+::ng-deep .-multiselect-label-container{
+    display: none!important;
+}
+
+::ng-deep .p-multiselect-label{
+    display: none!important;
+}
+
+::ng-deep .p-multiselect-trigger-icon.ng-tns-c451-7.pi.pi-chevron-down{
+    color: #0288D1;
+}
+
+/*::ng-deep tr:nth-child(odd) {
+    background: #ffffff!important;
+}*/
+
+/*::ng-deep tr:nth-child(even) {
+    background: #eee!important;
+}*/
+
+::ng-deep .pi-sort-alt:before {
+    content: '\e903 \A \e902';
+}
+
+::ng-deep .pi-sort-amount-up-alt:before {
+    content: '\e903';
+}
+
+::ng-deep .pi-sort-amount-down:before {
+    content: '\e902';
+}

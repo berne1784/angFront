@@ -1,0 +1,78 @@
+<div fxLayout="row">
+    <label for="">Anexo Entregable</label>
+</div>
+<div fxLayout="row">
+    <div [class]="'img-dow'" (click)="descargarImg1()"></div>
+</div>
+
+<div class="card card-stats">
+    <div class="card-header card-header-danger card-header-icon">
+        <form fxLayout="column" >
+            <mat-form-field appearance="outline" fxFlex="100">
+                <mat-label>Observación Entregable</mat-label>
+                <textarea matInput  maxlength="500" #obsent name="obsent" style="color: black;"
+                    placeholder="" readonly value = "{{data.obs_ent}}"></textarea>
+                    <mat-hint align="end"> {{obsent.value.length}} / 500</mat-hint>
+                <mat-error>Campo requerido</mat-error>
+            </mat-form-field>
+        </form>
+    </div>
+</div>
+
+<div class="card card-stats">
+    <div class="card-header card-header-danger card-header-icon">
+        <form fxLayout="column" [formGroup]="ingresoForm">
+            <mat-form-field appearance="outline" fxFlex="100">
+                <mat-label>Ingresa una Observación</mat-label>
+                <textarea matInput formControlName="obs" required maxlength="500" #obs name="obs" style="color: black;"
+                    placeholder=""></textarea>
+                    <mat-hint align="end"> {{obs.value.length}} / 500</mat-hint>
+                <mat-error>Campo requerido</mat-error>
+            </mat-form-field>
+        </form>
+    </div>
+</div>
+
+<div *ngIf="data.id_tipo == 1">   
+    <div class="card card-stats">
+        <div class="card-header card-header-danger card-header-icon">
+            <form fxLayout="column" [formGroup]="ingresoForm">
+                <mat-form-field appearance="outline" fxFlex="100">
+                    <mat-label>¿Las Acciones Correctoras Y Correctivas fueron eficientes?   </mat-label>
+                    <mat-select formControlName="question3"
+                        [disabled]="false" required > 
+
+                        <mat-option *ngFor="let obj of listRespuestas" [value]="obj.value"
+                            [ngStyle]="{'background-color': obj.color }">
+                            {{obj.name}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error>Debe responder la pregunta</mat-error>
+                </mat-form-field>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<br>
+
+<button mat-raised-button type="button" color="warn" (click)="torefuse()">
+    Rechazar
+</button>
+
+<button mat-raised-button type="button" color="accent" (click)="approve()">
+    Aprobar
+</button>
+
+<br>
+<br>
+
+<div class="card-footer" style="background-color: #4f5565 !important;">
+    <div class="stats">
+      <!--   <i class="material-icons text-danger">search</i>
+        <a href="#pablo">Ingreso de Información</a>
+ -->
+    </div>
+</div>
+

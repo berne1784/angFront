@@ -1,0 +1,102 @@
+<button pButton 
+style="position: fixed; text-align: -webkit-auto;font-family: Muli, Helvetica Neue, Arial, sans-serif;
+font-size: 14px;font-weight: 400;  width: 400%;color: white;background-color: #0064bf; z-index: 9; height: 105px;    padding: 25px;    align-items: stretch;    text-shadow: 0 0 black;    top: 0%;"
+label="INICIO" [routerLink]="['/boards/37/search']">
+<span style="display: contents !important" >
+    <img class="flag mr-8" src="../../../../assets/icons/searchdocumentos/home.png" alt="" style="height: 45px;
+    width: 60px;margin-top:-18px" > 
+</span> </button>
+
+<div class="flex-container" fxFlex="auto" fxLayout="column" *ngIf="blocked==false" style="background: rgb(247, 247, 247);" >
+
+    <div class="toolbar d-flex">
+
+        <!--<span class="my-icon" [ngClass]="{ active: isOutlineShown }" [inlineSVG]="'/assets/icon/baseline-toc-24px.svg'"
+            (click)="toggleOutline()" title="Navegación"></span>-->
+        <span class="my-icon" [inlineSVG]="'/assets/icon/baseline-rotate_left-24px.svg'" (click)="rotate(-90)"
+            title="Girar a la izquierda"></span>
+        <span class="my-icon" [inlineSVG]="'/assets/icon/baseline-rotate_right-24px.svg'" (click)="rotate(90)"
+            title="Girar a la derecha"></span>
+        <span class="my-icon" [inlineSVG]="'/assets/icon/baseline-zoom_in-24px.svg'"
+            (click)="incrementZoom(0.1)" title="Ampliar"></span>
+        <span class="my-icon" [inlineSVG]="'/assets/icon/baseline-zoom_out-24px.svg'"
+            (click)="incrementZoom(-0.1)" title="Reducir"></span>
+        <span class="my-icon" [ngClass]="{ active: fitToPage }"
+            [inlineSVG]="'/assets/icon/baseline-insert_drive_file-24px.svg'" (click)="fitPage()" title="Ajustar"></span>
+        <span class="my-icon" [ngClass]="{ active: showAll }" [inlineSVG]="'/assets/icon/baseline-multi-pages-24px.svg'"
+            (click)="showAll = !showAll" title="Mostrar todo"></span>
+
+        <ng-container *ngIf="!showAll">
+            <span class="my-icon ml-auto" [inlineSVG]="'/assets/icon/baseline-navigate_before-24px.svg'"
+                (click)="incrementPage(-1)" title="Página anterior"></span>
+            <div>
+                <input type="number" class="page-num" placeholder="Page" [(ngModel)]="page"
+                    pattern="-?[0-9]*(\.[0-9]+)?" />
+                <span *ngIf="pdf">of {{ pdf.numPages }}</span>
+            </div>
+            <span class="my-icon" [inlineSVG]="'/assets/icon/baseline-navigate_next-24px.svg'"
+                (click)="incrementPage(1)" title="Página siguiente"></span>
+
+                
+        </ng-container>
+
+        <label class="my-icon ml-auto" [inlineSVG]="'/assets/icon/baseline-search-24px.svg'" for="searchbox"
+            title="Search.."></label>
+        <input #queryInp type="text" id="searchbox" name="searchbox" class="searchbox mr-5" placeholder="Buscar..."
+            [value]="pdfQuery" (input)="searchQueryChanged($event.target.value)"
+            (keyup.enter)="searchQueryChanged(queryInp.value)" />
+    </div>
+
+    <button pButton class="p-button-warning" icon="pi pi-arrow-left"
+        style="position: fixed;
+        z-index: 99999;
+        height: 40px;
+        left: 265px;
+        padding: 23px;
+        align-items: stretch;
+        text-shadow: 0 0 black;"
+        label="Volver" [routerLink]="['/boards/37/search']"></button>
+
+    <div class="pdf-body">
+        <div *ngIf="isOutlineShown" class="outline">
+            <ul *ngFor="let item of outline" class="outline-list">
+                <li>
+                    <a (click)="navigateTo(item.dest)"> {{ item.title }} </a>
+
+                    <ul *ngFor="let child of item.items">
+                        <li>
+                            <a (click)="navigateTo(child.dest)"> {{ child.title }} </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div *ngIf="!isLoaded && !error && progressData" id="progress">
+            <div class="bg">
+                <div class="bar" [style.width]="(progressData.loaded / progressData.total) * 100 + '%'"></div>
+            </div>
+            <span>{{ getInt((progressData.loaded / progressData.total) * 100) }}%</span>
+        </div>
+    </div>
+
+    <pdf-viewer [src]="pdfSrc" [(page)]="page" [rotation]="rotation" [original-size]="originalSize"
+    [fit-to-page]="fitToPage" (after-load-complete)="afterLoadComplete($event)" [zoom]="zoom" [show-all]="showAll"
+    [stick-to-page]="stickToPage" [render-text]="renderText" [show-borders]="true" [external-link-target]="'blank'"
+    [autoresize]="autoresize" (error)="onError($event)" (on-progress)="onProgress($event)"
+    (page-rendered)="pageRendered($event)"></pdf-viewer>
+
+</div>
+
+
+
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE
+        </div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;">
+        </div>
+    </div>
+</p-blockUI>

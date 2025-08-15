@@ -1,0 +1,229 @@
+<div class="flex-container" fxFlex="auto" fxLayout="row">
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px">
+      <p-toast position="bottom-center"></p-toast>
+      <div fxLayout="row" style="width: 100%; text-align: -webkit-center">
+        <div style="color: #000000;margin: 25px 0 25px 5px;font-size: 22px;font-weight: bolder;width: 100%;">
+          <span style="color: #0078c1"
+            ><b>REGISTRO DE EVENTO DE RIESGO</b></span>
+        </div>
+      </div>
+  
+      <div style="width: 100%; text-align: center">
+        <button
+          mat-raised-button
+          type="button"
+          style="background-color: #0064bf; color: white"
+          (click)="nuevoRegistro()">
+          <mat-icon class="s-56">add box icon</mat-icon> NUEVO
+        </button>
+  
+        <button
+          mat-raised-button
+          type="button"
+          style="background-color: #0064bf; color: white"
+          [routerLink]="'/boards/83/seguridadinformacion'"
+        >
+          <mat-icon class="s-56">arrow_back</mat-icon> REGRESAR
+        </button>
+      </div>
+      <br />
+  
+      <div
+        fxFlex="1 0 auto"
+        fxLayout="column"
+        *ngIf="banderaNuevoRegistro == true">
+        <label for=""> A considerar: </label>
+        <p>
+          1)    En la descripción de riesgo deberá de contar con un verbo que
+          pueda describir la acción o actividad.
+        </p>
+        <p>2)    El evento debe de contemplar un sustantivo.</p>
+        <p>
+          3)    El evento debe de mantener un adjetivo negativo, de ser el caso.
+        </p>
+        <br />
+        <label class="etiquetas">Descripción del riesgo:</label>
+        <mat-form-field appearance="outline">
+          <mat-label>Descripción del riesgo:</mat-label>
+          <input matInput required minlength="3" maxlength="200" [(ngModel)]="descripcion">
+        </mat-form-field>
+        <small class="p-error" *ngIf="descripcion==''? true:false">La descripción es requerida.</small>
+        <small class="p-error" *ngIf="descripcion.length<3 ? true:false">Descripción debe tener mínimo 3 caracteres.</small>
+        <small class="p-error" *ngIf="descripcion.length>200 ? true:false">Descripción debe tener máximo 200 caracteres.</small>
+        
+        <label class="etiquetas">Tipo del riesgo:</label>
+        <mat-form-field appearance="outline">
+            <mat-label>Tipo del riesgo:</mat-label>
+            <input matInput readonly [(ngModel)]="tipoTipoRiesgoSeleccionado">
+        </mat-form-field>
+
+        <label class="etiquetas">Subproceso</label>
+      <mat-form-field appearance="outline" style="width: 100%">
+        <mat-label>Subproceso</mat-label>
+        <mat-select
+          [(value)]="subProcesoSeleccionado"
+          required
+          #tooltip="matTooltip"
+          matTooltip="Info about the action">
+          <mat-option *ngFor="let obj of listaSubprocesos" [value]="obj.subproceso" (click)="seleccionSubProceso()">
+            {{ obj.subproceso }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <small class="p-error" *ngIf="subProcesoSeleccionado==''? true:false">Debe seleccionar el Subproceso</small>
+      <br>
+      <label class="etiquetas">Proceso</label>
+      <input type="text" pInputText id="proceso" [(value)]="procesoSeleccionado" [disabled]="true" style="text-transform: uppercase;"/>
+      <label class="etiquetas">Tipo de Proceso</label>
+      <input type="text" pInputText id="tipoProceso"  [(value)]="tipoProcesoSeleccionado" [disabled]="true" style="text-transform: uppercase;"/>
+      <label class="etiquetas">Linea de Negocio</label>
+      <input type="text" pInputText id="lineaNegocio"  [(value)]="lineaProcesoSeleccionado" [disabled]="true" style="text-transform: uppercase;"/>
+      <label class="etiquetas">Responsable del Proceso</label>
+      <input type="text" pInputText id="responsableProceso"  [(value)]="responsableProcesoSeleccionado" [disabled]="true" style="text-transform: uppercase;"/>
+      <br>
+      <div fxLayout="row" fxLayoutGap="10px">
+        <div fxFlex="100">
+            <label class="etiquetas">Activos de informacion</label>
+
+            <mat-form-field appearance="outline" style="width: 100%">
+                <mat-label>Activos de informacion</mat-label>
+                    <mat-select
+                        [(value)]="activoSeleccionado"
+                        required
+                        #tooltip="matTooltip"
+                        matTooltip="Info about the action">
+                    <mat-option *ngFor="let obj of listaActivos" [value]="obj.nombre+'-'+obj.descripcion">
+                      {{ obj.nombre }} - {{ obj.descripcion }}
+                        </mat-option>
+                    </mat-select>                                  
+            </mat-form-field>
+            <small class="p-error" *ngIf="banderaActivo">Debe agregar por lo menos un activo</small>
+      
+            <div fxLayout="row" fxLayoutAlign="center center">
+                <button mat-raised-button type="button" color="accent" (click)="agregacampo(1)">
+                          AGREGAR ACTIVO
+                </button>
+                <button mat-raised-button type="button" color="accent" (click)="deletecampo(1)">
+                          QUITAR ACTIVO 
+                </button>
+            </div>
+            <br>
+            <div fxLayout="column" fxLayoutAlign="space-around" [formGroup]="form1">
+              <div *ngIf="!banderaActivo">
+                  <label>Activos de informacion agregados</label>
+                  <div *ngFor="let field of fieldsActivos">
+                      <mat-form-field appearance="outline" fxFlex="100">
+                          <input matInput formControlName="{{field.id}}">
+                      </mat-form-field>
+                  </div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+
+      <div fxLayout="row" fxLayoutGap="10px">
+        <div fxFlex="100">
+            <label class="etiquetas">Amenazas</label>
+
+            <mat-form-field appearance="outline" style="width: 100%">
+                <mat-label>Amenazas</mat-label>
+                    <mat-select
+                        [(value)]="amenazasSeleccionado"
+                        required
+                        #tooltip="matTooltip"
+                        matTooltip="Info about the action">
+                    <mat-option *ngFor="let obj of listaAmenazas" [value]="obj">
+                      {{ obj }}
+                        </mat-option>
+                    </mat-select>                                  
+            </mat-form-field>
+            <small class="p-error" *ngIf="banderaAmenazas">Debe agregar por lo menos una amenaza</small>
+      
+            <div fxLayout="row" fxLayoutAlign="center center">
+                <button mat-raised-button type="button" color="accent" (click)="agregacampo(3)">
+                          AGREGAR AMENAZA
+                </button>
+                <button mat-raised-button type="button" color="accent" (click)="deletecampo(3)">
+                          QUITAR AMENAZA 
+                </button>
+            </div>
+            <br>
+            <div fxLayout="column" fxLayoutAlign="space-around" [formGroup]="form1">
+              <div *ngIf="!banderaAmenazas">
+                  <label>Amenazas agregadas</label>
+                  <div *ngFor="let field of fieldsAmenazas">
+                      <mat-form-field appearance="outline" fxFlex="100">
+                          <input matInput formControlName="{{field.id}}">
+                      </mat-form-field>
+                  </div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+
+      <div fxLayout="row" fxLayoutGap="10px">
+        <div fxFlex="100">
+            <label class="etiquetas">Vulnerabilidad</label>
+
+            <mat-form-field appearance="outline" style="width: 100%">
+                <mat-label>Vulnerabilidad</mat-label>
+                    <mat-select
+                        [(value)]="vulnerabilidadesSeleccionado"
+                        required
+                        #tooltip="matTooltip"
+                        matTooltip="Info about the action">
+                    <mat-option *ngFor="let obj of listaVulnerabilidades" [value]="obj.descripcion_vul">
+                      {{ obj.descripcion_vul }}
+                        </mat-option>
+                    </mat-select>                                  
+            </mat-form-field>
+            <small class="p-error" *ngIf="banderaVulnerabilidades">Debe agregar por lo menos una vulnerabilidad</small>
+      
+            <div fxLayout="row" fxLayoutAlign="center center">
+                <button mat-raised-button type="button" color="accent" (click)="agregacampo(2)">
+                          AGREGAR VULNERABILIDAD
+                </button>
+                <button mat-raised-button type="button" color="accent" (click)="deletecampo(2)">
+                          QUITAR VULNERABILIDAD 
+                </button>
+            </div>
+            <br>
+            <div fxLayout="column" fxLayoutAlign="space-around" [formGroup]="form1">
+              <div *ngIf="!banderaVulnerabilidades">
+                  <label>Vulnerabilidades agregadas</label>
+                  <div *ngFor="let field of fieldsVulnerabilidades">
+                      <mat-form-field appearance="outline" fxFlex="100">
+                          <input matInput formControlName="{{field.id}}">
+                      </mat-form-field>
+                  </div>
+              </div>
+            </div>
+        </div>
+      </div>
+      <br>
+      <br>
+
+        <div style="width: 100%; text-align: center">
+          <button
+            mat-raised-button
+            type="button"
+            style="background-color: #0064bf; color: white"
+            (click)="guardarRiesgo()"
+          >
+            <mat-icon class="s-56">save icon</mat-icon> Guardar
+          </button>
+          <button
+            mat-raised-button
+            type="button"
+            style="background-color: #0064bf; color: white"
+            (click)="cancelar()">
+            <mat-icon class="s-56">block icon</mat-icon> Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  

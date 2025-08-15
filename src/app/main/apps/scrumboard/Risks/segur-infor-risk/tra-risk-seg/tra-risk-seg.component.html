@@ -1,0 +1,372 @@
+<div class="mat-sidenav-container">
+  <div class="centersteep">
+
+    <!-- HORIZONTAL STEPPER EXAMPLE -->
+    <mat-horizontal-stepper class="mat-elevation-z4" [linear]="true">
+
+        <mat-step [completed]="banderaAnexos">
+          <form fxLayout="column" [formGroup]="horizontalStepperStep2">
+              <ng-template matStepLabel>ANEXOS</ng-template>
+              <mat-accordion>
+                <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
+                    <mat-expansion-panel-header style="    background-color: rgb(219, 239, 225);">
+                        <mat-panel-title>
+                            Detalle del Evento: {{eventoana.evento_riesgo}}
+                        </mat-panel-title>
+                        <mat-panel-description>
+                            {{eventoana.evento}}
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                </mat-expansion-panel>
+              </mat-accordion>
+              <div fxFlex="1 0 auto" fxLayout="column">
+                <div fxLayout="row">
+                    <label for="">Anexo Respaldo</label>
+                </div>
+                <div fxLayout="row">
+
+                    <!--div [class]="'img-dow'" (click)="descargarImg1()"></div>
+                    <label>{{data.url}}</label-->
+
+                </div>
+              </div>
+              <h3>Anexos: </h3> <br>
+                      <div class="row">
+                          <div class="col-6">
+                              <mat-form-field appearance="outline" fxFlex="100">
+                                  <mat-label>Selecciona los anexos a los que pertenece</mat-label>
+                                  <mat-select formControlName="anexos" required
+                                      (selectionChange)="changeanexos($event)">
+                                      <mat-option *ngFor="let obj of listanexosprin" [value]="obj.idanexoa"
+                                          [ngStyle]="{'background-color': obj.color }">
+                                          {{obj.descripcion}}
+                                      </mat-option>
+                                  </mat-select>
+                                  <span [ngStyle]="{'background-color': color1, color:color1 }"
+                                      class="material-icons">
+                                      fiber_manual_record
+                                  </span>
+                                  <mat-error>Campo requerido!</mat-error>
+                              </mat-form-field>
+                          </div>
+                          <div class="col-6">
+                              <mat-form-field appearance="outline" fxFlex="100">
+                                  <mat-label>Selecciona el detalle del anexo</mat-label>
+                                  <mat-select [(value)]="selected11" formControlName="anexosdet" required
+                                      (selectionChange)="changeanexosdet($event)">
+                                      <mat-option *ngFor="let obj of listanexosprindet"
+                                          [value]="obj.id_anexoa_detalle"
+                                          [ngStyle]="{'background-color': obj.color }">
+                                          {{obj.nombre}}
+                                      </mat-option>
+                                  </mat-select>
+                                  <span [ngStyle]="{'background-color': color1, color:color1 }"
+                                      class="material-icons">
+                                      fiber_manual_record
+                                  </span>
+                                  <mat-error>Campo requerido!</mat-error>
+                              </mat-form-field>
+                          </div>
+                      </div>
+                      <h3>Anexos Seleccionados: </h3>
+
+                      <div class="card-body table-responsive">
+                          <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" style="font-size: 14px;
+                              min-height: 48px;
+                              text-align: center;
+                              border-right: 1px solid black; width: 100%;">
+
+                              <!-- Checkbox Column -->
+                              <ng-container matColumnDef="idAnexo">
+                                  <th mat-header-cell *matHeaderCellDef>
+                                      <h5 style="text-align: center;">Id Anexo</h5>
+                                  </th>
+                                  <td mat-cell *matCellDef="let element" class="mat-column"
+                                      [style.text-align]="center">
+                                      {{element.idAnexo}}
+                                  </td>
+                              </ng-container>
+
+                              <ng-container matColumnDef="anexo">
+                                  <th mat-header-cell *matHeaderCellDef>
+                                      <h5 style="text-align: center;">Anexo</h5>
+                                  </th>
+                                  <td mat-cell *matCellDef="let element" class="mat-column"
+                                      style="text-align: left; width: 30%;">
+                                      {{element.anexo}}
+                                  </td>
+                              </ng-container>
+
+                              <!-- Name Column -->
+                              <ng-container matColumnDef="idAnexoDet">
+                                  <th mat-header-cell *matHeaderCellDef>
+                                      <h5 style="text-align: center;">IdDet</h5>
+                                  </th>
+                                  <td mat-cell *matCellDef="let element" class="mat-column"
+                                      [style.text-align]="center">
+                                      {{element.idAnexoDet}} </td>
+                              </ng-container>
+
+                              <ng-container matColumnDef="anexoDet">
+                                  <th mat-header-cell *matHeaderCellDef>
+                                      <h5 style="text-align: center;">Anexo Detalle</h5>
+                                  </th>
+                                  <td mat-cell *matCellDef="let element" class="mat-column" style="text-align: left;">
+                                      {{element.anexoDet}} </td>
+                              </ng-container>
+
+                              <ng-container matColumnDef="eliminar">
+                                  <th mat-header-cell *matHeaderCellDef>
+                                      <h5 style="text-align: center;">Eliminar</h5>
+                                  </th>
+                                  <td mat-cell *matCellDef="let element" class="mat-column">
+                                      <button mat-raised-button type="button"
+                                          (click)="deleteAnexoSel(element.idAnexo, element.idAnexoDet)"
+                                          matTooltip="Quitar Registro" [matTooltipPosition]="'above'">
+                                          <i class="material-icons">delete</i>
+                                      </button>
+                                  </td>
+                              </ng-container>
+
+                              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                              <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+                                  (click)="selection.toggle(row)">
+                              </tr>
+                          </table>
+                      </div>
+
+              <div fxLayout="row" fxLayoutAlign="center center">
+              <button mat-raised-button matStepperNext type="button" color="accent" (click)="siguienteControles()">
+                  Siguiente
+              </button>
+              </div>
+          </form>
+        </mat-step>
+        
+        <mat-step [completed]="banderaControles">
+          <form fxLayout="column">
+
+              <ng-template matStepLabel>CONTROLES</ng-template>
+              <div class="card">
+                <label class="etiquetasHeader">INGRESO DE CONTROLES</label>
+                <div fxLayout="row" fxLayoutAlign="center center">
+                  <button class="mr-8" mat-raised-button type="button" color="accent" (click)="abrirControles()">
+                    AGREGAR CONTROL
+                </button>
+                </div>
+                <div fxLayout="row" fxLayoutAlign="center center">
+                <br>
+                <br>
+                </div>
+
+                <p-table #dt [(value)]="listaControles" [rowHover]="true" dataKey="id"
+                columnResizeMode="expand" [paginator]="true" styleClass="p-datatable-striped" [rows]="20"
+                 [showCurrentPageReport]="true" [tableStyle]="{'width':'100%','overflow':'auto!important'}"
+                 [autoLayout]="true" columnResizeMode="expand"
+                 [rowsPerPageOptions]="[20,30,40]">
+                    <ng-template pTemplate="header">
+                      <tr>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">DETALLE</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                                <h5 style="text-align: center;">CLA. APL. CONT.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">DESC. CLA. APL.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">TIP. APL. CONT.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">DESC. TIP. APL.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">FRE. APL. CONT.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">DESC. FRE. APL.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">MOD. APL. CONT.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">DESC. MOD. CONT.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">C1</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">C2</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">C3</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">C4.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">EFI. CONT.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">COMUNICACION DE OBSERVACIONES</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;"></h5></th>
+                                                      
+                      </tr>
+                    </ng-template>
+                    
+                    <ng-template pTemplate="body" let-riesgo>
+                      <tr>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.observacion_controles}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.clase_cla_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.desc_cla_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.clase_tip_apl_cont}}</td>
+
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.desc_tip_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.clase_fre_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.desc_fre_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.clase_mod_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.desc_mod_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.cal1}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.cal2}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.cal3}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.cal4}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.eficacia_control}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.comunicacion_observacion}}</td>
+
+                          
+                          <td style="text-align: center;vertical-align: middle;">
+                            <button
+                              mat-raised-button
+                              type="button"
+                              style="background-color: #0064bf; color: white"
+                              (click)="borrarControl(riesgo.id)">
+                              <mat-icon>delete</mat-icon>
+                            </button>
+                          </td>
+                      </tr>
+                    </ng-template>
+                </p-table>
+              </div>
+
+              <div *ngIf="efectivo" fxLayout="row" fxLayoutAlign="center center">
+                <mat-radio-group (change)="onRadioChange($event)">
+                    <mat-radio-button value="1">Efectivo</mat-radio-button>
+                    <mat-radio-button value="0">No Efectivo</mat-radio-button>
+                </mat-radio-group>
+            </div>
+
+              <div fxLayout="row" fxLayoutAlign="center center">
+                  <button class="mr-8" mat-raised-button matStepperPrevious type="button" color="accent" (click)="anteriorAnexos()">
+                    Anterior
+                  </button>
+                    <button mat-raised-button matStepperNext type="button" color="accent"  (click)="guardar()">
+                        Guardar
+                    </button>
+                </div>
+          </form>
+        </mat-step>  
+    </mat-horizontal-stepper>
+</div>
+</div>
+
+<p-dialog [(visible)]="viewControles" [style]="{width: '500px'}" [contentStyle]="{minHeight: '320px'}" header="" [modal]="true"
+    styleClass="p-fluid">
+
+    <ng-template pTemplate="content">
+        <div fxLayout="row" fxLayoutGap="10px">
+            <div fxFlex="100">
+              <label class="etiquetas">Detalle de control</label>
+              <textarea minlength="5" maxlength="500" required [(ngModel)]="observacionControles" pInputTextarea></textarea>
+              <br>
+              <small class="p-error" *ngIf="observacionControles==''? true:false">La observación es requerida.</small>
+              <small class="p-error" *ngIf="observacionControles.length<5 ? true:false">Observación debe tener mínimo 5 caracteres.</small>
+              <small class="p-error" *ngIf="observacionControles.length>500 ? true:false">Observación debe tener máximo 500 caracteres.</small>
+               
+              <label class="etiquetas">Clase de aplicación de control</label>
+              <mat-form-field appearance="outline" style="width: 100%">
+                <mat-label>Clase de aplicación de control</mat-label>
+                <mat-select
+                  [(value)]="idClaseAplicacionControl"
+                  required
+                  #tooltip="matTooltip"
+                  matTooltip="Info about the action">
+                  <mat-option *ngFor="let obj of listaClaseAplicacionControl" [value]="obj.pk_riesgo" (click)="seleccionClaseAplicacionControl()">
+                    {{ obj.clase }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+              <small class="p-error" *ngIf="idClaseAplicacionControl==''? true:false">Debe seleccionar el tipo de clase de aplicación de control</small>
+              <br>
+              <label class="etiquetas">Descripción de la clase de aplicación del control</label>
+              <input type="text" pInputText id="nivelSeveridadSeleccionado" [value]="descripcionClaseAplicacionControl" [disabled]="true" />
+              <br>
+              <br>
+
+                            <label class="etiquetas">Tipo de aplicación del control</label>
+                            <mat-form-field appearance="outline" style="width: 100%">
+                              <mat-label>Tipo de aplicación del control</mat-label>
+                              <mat-select
+                                [(value)]="idTipoAplicacionControl"
+                                required
+                                #tooltip="matTooltip"
+                                matTooltip="Info about the action">
+                                <mat-option *ngFor="let obj of listaTipoAplicacionControl" [value]="obj.pk_riesgo" (click)="seleccionTipoAplicacionControl()">
+                                  {{ obj.clase }}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                            <small class="p-error" *ngIf="idTipoAplicacionControl==''? true:false">Debe seleccionar un tipo de aplicación del control</small>
+                            <br>
+                            <label class="etiquetas">Descripción del tipo de aplicación del control</label>
+                            <input type="text" pInputText id="nivelSeveridadSeleccionado" [value]="descripcionTipoAplicacionControl" [disabled]="true"/>
+                            <br>
+                            <label class="etiquetas">Frecuencia de aplicación del control</label>
+                            <mat-form-field appearance="outline" style="width: 100%">
+                              <mat-label>Frecuencia de aplicación del control</mat-label>
+                              <mat-select
+                                [(value)]="idFrecuenciaControl"
+                                required
+                                #tooltip="matTooltip"
+                                matTooltip="Info about the action">
+                                <mat-option *ngFor="let obj of listaFrecuenciaControl" [value]="obj.pk_riesgo" (click)="seleccionFrecuenciaAplicacionControl()">
+                                  {{ obj.frecuencia }}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                            <small class="p-error" *ngIf="idFrecuenciaControl==''? true:false">Debe seleccionar la frecuencia de aplicación del control</small>
+                            <label class="etiquetas">Descripción de la frecuencia de aplicación del control</label>
+                            <input type="text" pInputText id="nivelSeveridadSeleccionado" [value]="descripcionFrecuenciaControl" [disabled]="true" />
+                            <br>
+                            <label class="etiquetas">Modalidad de aplicación del control</label>
+                            <mat-form-field appearance="outline" style="width: 100%">
+                              <mat-label>Modalidad de aplicación del control</mat-label>
+                              <mat-select
+[(value)]="idModalidadAplicacionControl"
+required
+#tooltip="matTooltip"
+matTooltip="Info about the action">
+<mat-option *ngFor="let obj of listaModalidadAplicacionControl" [value]="obj.pk_riesgo" (click)="seleccionModalidadAplicacionControl()">
+  {{ obj.frecuencia }}
+</mat-option>
+</mat-select>
+</mat-form-field>
+<small class="p-error" *ngIf="idModalidadAplicacionControl==''? true:false">Debe seleccionar la modalidad de aplicación del control</small>
+<br>
+<label class="etiquetas">Descripción de la modalidad de aplicación del control</label>
+<input type="text" pInputText id="nivelSeveridadSeleccionado" [value]="descripcionModalidadAplicacionControl" [disabled]="true" />
+<br>
+<label class="etiquetas">CAL_1</label>
+<input type="text" pInputText id="valorClaseAplicacionControl" [value]="valorClaseAplicacionControl" [disabled]="true" />
+<label class="etiquetas">CAL_2</label>
+<input type="text" pInputText id="valorTipoAplicacionControl" [value]="valorTipoAplicacionControl" [disabled]="true" />
+<label class="etiquetas">CAL_3</label>
+<input type="text" pInputText id="valorFrecuenciaControl" [value]="valorFrecuenciaControl" [disabled]="true" />
+<label class="etiquetas">CAL_4</label>
+<input type="text" pInputText id="valorModalidadAplicacionControl" [value]="valorModalidadAplicacionControl" [disabled]="true" />
+<label class="etiquetas">Eficacia del control</label>
+<input type="text" pInputText id="valorPromedioeficacia" [value]="valorPromedioeficacia" [disabled]="true" />
+<label class="etiquetas">Comunicación de observaciones</label>
+<input type="text" pInputText id="observacionMatrizObservaciones" [value]="observacionMatrizObservaciones" [disabled]="true" />
+<span [ngStyle]="{'background-color': colorMatrizObservaciones, color:colorMatrizObservaciones }" class="material-icons">
+fiber_manual_record
+</span>
+<br>
+
+</div>
+</div>   
+</ng-template>
+
+<ng-template pTemplate="footer">
+<button pButton class="p-button-primary" label="Guardar" (click)="guardarControles()"></button>
+<button pButton class="p-button-warning" label="Cancelar" (click)="cancelar()"></button>
+</ng-template>
+
+</p-dialog>

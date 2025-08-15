@@ -1,0 +1,97 @@
+<!--max-height: 585px; overflow-y: scroll !important;-->
+<div class="mat-sidenav-container" style="height: auto; overflow-y: scroll !important;">
+    <div class="example-container mat-elevation-z8" style="margin: 0 5px; overflow: auto;">
+      <br>
+      <div class="example-header">
+        <span style="color:#005fb3; width:100%; text-align:center;"><h2>Cargar Horas Empleados</h2></span>
+      </div>
+  
+  
+        <div class="column">
+            <div class="row">
+                <div style="width:2px ;padding: 0 15px;">
+            </div>
+            <div class="col-5" style="padding: 0 15px;">
+                <!----aqui colocar el buscador-->
+            </div>
+            <div class="col-6" style="text-align:right; padding: 0 50px;">          
+    
+            </div>
+        </div>
+    
+            <!-- Tabla consultas -->
+            <div class="col-12" style="padding-left: 10px;">
+                <p-toast position="bottom-center"></p-toast>
+                <p-table #dt [value]="listTable" selectionMode="single" [loading]="loading" [rows]="15"
+                    [totalRecords]="totalRecords" [paginator]="true" [(selection)]="selectedObj" [rowHover]="true"
+                    styleClass="p-datatable-responsive-demo"
+                    currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros"
+                    [showCurrentPageReport]="true" [globalFilterFields]="['USUARIO']" syle="border-spacing: 2px; border-collapse: separate;">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th style="width:2%; background-color: #fbfbfb;"></th>
+                            <th colspan="3">
+                                <h5 class="p-m-0">Horas Usuarios</h5>
+                                <span class="p-input-icon-left">
+                                <i class="pi pi-search"></i>
+                                <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                    placeholder="Buscar..." />
+                            </span>
+                            </th>
+                            <th colspan="4" style="text-align: right;">
+                                <button pButton pRipple label="Grabar" icon="pi pi-save" class="p-button-info" [disabled]="disableBtnSave"
+                                    (click)="guardarHorasEmpleados($event)">
+                                </button>       
+                            </th>
+                            <th style="width:2%; background-color: #fbfbfb;"></th>
+                        </tr>
+                        <tr>
+                            <th style="text-align: left; width:35px;"></th>
+                            <th style="text-align: left; width:70px;" [pSortableColumn]="'num_record'">#<p-sortIcon sortAscIcon="pi-sort-up" sortDescIcon="pi-sort-down" sortNoneIcon="pi-sort" [field]="'num_record'"></p-sortIcon></th>
+                            <th style="text-align: left; width:150px;" [pSortableColumn]="'USUARIO'">Usuario<p-sortIcon sortAscIcon="pi-sort-up" sortDescIcon="pi-sort-down" sortNoneIcon="pi-sort" [field]="'nombre'"></p-sortIcon></th>
+                            <th style="text-align: left; width:120px;">Tiempo</th>
+                            <!--<th style="text-align: left; width:150px;">Fecha Inicio</th>
+                            <th style="text-align: left; width:150px;">Fecha Hasta</th>-->
+                            <th style="text-align: left; width:150px;">Motivo</th>
+                            <th style="text-align: left; width:150px;">Fecha Desde</th>
+                            <th style="text-align: center; width:150px;">Usuario Creación</th>
+                            <!--<th style="text-align: left; width:120px;">Estado</th>-->
+                            <th style="text-align: left; width:150px;">Proc.</th>
+                            <th></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-item let-rowIndex="rowIndex">
+                        <tr>
+                            <td></td>
+                            <td style="padding: 0px !important; width:35px;">
+                                {{rowIndex+1}}.
+                            </td>
+                            <td style="padding: 0px !important;">{{item.USUARIO}}</td>
+                            <td style="padding: 0px !important;">{{item.TIEMPO}}</td>
+                            <!--<td style="padding: 0px !important;">{{item.FINICIO}}</td>
+                            <td style="padding: 0px !important;">{{item.FHASTA}}</td>-->
+                            <td style="padding: 0px !important;">{{item.MOTIVO}}</td>
+                            <td style="padding: 0px !important;">{{item.FDESDE}}</td>
+                            <td style="padding: 0px !important;  width:100px;">{{currentUser.username}}</td>
+                            <!--<td style="padding: 0px !important;">{{item.ESTADO=='A'?'ACTIVADO': 'ELIMINADO'}}</td>-->
+                            <!--td>
+                                <button pButton pRipple icon="pi pi-trash" [disabled]="item.estado=='N'?false:true" (click)="validarAccion(user,'S')" class="p-button-rounded p-button-danger" 
+                                     style="margin-right: 2px;" pTooltip="Eliminar Horas usuario" tooltipPosition="top" ></button>
+                            </td-->
+                            <td style="padding: 0px !important;  width:150px;">
+                                <button pButton pRipple icon="pi pi-check-circle" *ngIf="item.status!='N'" [disabled]="true" class="p-button-rounded p-button-success" 
+                                     style="margin-right: 2px;" pTooltip="Eliminar Horas usuario" tooltipPosition="top" ></button>
+                            </td>
+                            <td></td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            En total hay {{listTable ? listTable.length : 0 }} registros de horas de usuarios.
+                        </div>
+                    </ng-template>
+                    </p-table>
+            </div>
+        </div>
+    </div>
+</div>

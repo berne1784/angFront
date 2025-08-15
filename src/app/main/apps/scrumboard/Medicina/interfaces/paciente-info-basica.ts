@@ -1,0 +1,33 @@
+export interface PacienteInfoBasica {
+    CodigoEmpleado: string;
+	NumeroIdentificacion: string;
+	Apellidos: string;
+	ApellidoPaterno: string;
+	ApellidoMaterno: string;
+	Nombres: string;
+	EstadoCivil: string;
+	Genero: string;
+	LugarNacimiento: string;
+	Nacionalidad: string;
+	FechaNacimiento: string;
+	Departamento: string;
+	Cargo: string;
+	TipoSangre: string;
+	FechaIngreso: string;
+	LugarResidencia: string;
+	CallePrincipal: string;
+	CalleSecundaria: string;
+	NumeroCasa: string;
+	Sector: string;
+	Barrio: string;
+	Referencia: string;
+	Convencional: string;
+	Celular: string;
+	Celular2: string;
+	Email: string;
+	TipoDiscapacidad: string;
+	PorcentajeDiscapacidad: string;
+	NroCarnetConadis: string;
+	PrimerNombre: string;
+	SegundoNombre: string;
+}

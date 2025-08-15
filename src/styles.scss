@@ -1,0 +1,15 @@
+// Import Fuse core library
+@import "@fuse/scss/core";
+
+// Import app.theme.scss
+@import "app/app.theme";
+
+
+// Using the $theme variable from the pre-built theme you can call the theming function
+html, body { height: 100%;    font-size: smaller; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif;font-size: smaller; }
+.mat-badge-content {
+  
+    background: rgb(0, 0, 0);
+}
+

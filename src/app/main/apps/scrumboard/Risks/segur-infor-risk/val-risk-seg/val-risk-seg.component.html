@@ -1,0 +1,461 @@
+<div class="mat-sidenav-container">
+  <div class="centersteep">
+
+    <!-- HORIZONTAL STEPPER EXAMPLE -->
+    <mat-horizontal-stepper class="mat-elevation-z4" [linear]="true">
+
+        <mat-step [completed]="banderaValoracionIni">
+          <form fxLayout="column">
+              <ng-template matStepLabel>ANALISIS</ng-template>
+              <div fxFlex="1 0 auto" fxLayout="column">
+                <br>
+                <label class="etiquetasHeader">VALORACION DE EVENTO DE RIESGO</label>
+                <label class="etiquetas">Probabilidad</label>
+                <mat-form-field appearance="outline" style="width: 100%">
+                  <mat-label>Probabilidad</mat-label>
+                  <mat-select
+                    [(value)]="idfrecuenciaSeleccionado"
+                    required
+                    #tooltip="matTooltip"
+                    matTooltip="Info about the action">
+                    <mat-option *ngFor="let obj of listaFrecuencia" [value]="obj.id" (click)="seleccionFrecuencia(1)" [ngStyle]="{'background-color': obj.color }">
+                      ESCALA - {{ obj.valor }} {{ obj.texto }}
+                    </mat-option>
+                  </mat-select>
+                  <br>
+                  <small class="p-error" *ngIf="idfrecuenciaSeleccionado==''? true:false">Debe seleccionar la probabilidad</small>
+                  <span [ngStyle]="{'background-color': colorFrecuencia, color:colorFrecuencia }" class="material-icons">
+                    fiber_manual_record
+                  </span>                  
+                </mat-form-field>
+                
+                <label class="etiquetas">Nivel de Probabilidad</label>
+                <input type="text" pInputText id="nivelFrecuenciaSeleccionado" [value]="nivelFrecuenciaSeleccionado" [disabled]="true" />                    
+                <span [ngStyle]="{'background-color': colorFrecuencia, color:colorFrecuencia }" class="material-icons">
+                  fiber_manual_record
+                </span>
+                <br>
+                <br>
+
+                <label class="etiquetas">Impacto</label>
+                <mat-form-field appearance="outline" style="width: 100%">
+                  <mat-label>Impacto</mat-label>
+                  <mat-select
+                    [(value)]="idseveridadSeleccionado"
+                    required
+                    #tooltip="matTooltip"
+                    matTooltip="Info about the action">
+                    <mat-option *ngFor="let obj of listaSeveridad" [value]="obj.id" (click)="seleccionSeveridad(1)" [ngStyle]="{'background-color': obj.color }">
+                      ESCALA - {{ obj.valor }} {{ obj.texto }}.
+                    </mat-option>
+                  </mat-select>
+                  <br>
+                  <small class="p-error" *ngIf="idseveridadSeleccionado==''? true:false">Debe seleccionar el impacto</small>
+                  <span [ngStyle]="{'background-color': colorSeveridad, color:colorSeveridad }" class="material-icons">
+                    fiber_manual_record
+                  </span>
+                </mat-form-field>
+                
+                <label class="etiquetas">Nivel de Impacto</label>
+                <input type="text" pInputText id="nivelSeveridadSeleccionado" [value]="nivelSeveridadSeleccionado" [disabled]="true" />
+                <span [ngStyle]="{'background-color': colorSeveridad, color:colorSeveridad }" class="material-icons">
+                  fiber_manual_record
+                </span>
+                <br>
+                <label class="etiquetas">Valor de Riesgo Inherente</label>
+                <input type="text" pInputText id="nivelMatrizSeleccionado"  [value]="calculoValorInherente" [disabled]="true"/>
+                <label class="etiquetas">Nivel de Riesgo Inherente</label>
+                <input type="text" pInputText id="nivelMatrizSeleccionado"  [value]="nivelMatrizSeleccionado" [disabled]="true"/>
+                <span [ngStyle]="{'background-color': colorMatriz, color:colorMatriz }" class="material-icons">
+                  fiber_manual_record
+                </span>
+                <br>
+              </div>
+
+              <div fxLayout="row" fxLayoutAlign="center center">
+              <button mat-raised-button matStepperNext type="button" color="accent" (click)="siguienteValoracion()">
+                  Siguiente
+              </button>
+              </div>
+          </form>
+        </mat-step>
+        
+        <mat-step [completed]="banderaControles">
+          <form fxLayout="column">
+
+              <ng-template matStepLabel>CONTROLES</ng-template>
+              <div class="card">
+                <label class="etiquetasHeader">INGRESO DE CONTROLES</label>
+                <div fxLayout="row" fxLayoutAlign="center center">
+                  <button class="mr-8" mat-raised-button type="button" color="accent" (click)="abrirControles()">
+                    AGREGAR CONTROL
+                </button>
+                </div>
+                <div fxLayout="row" fxLayoutAlign="center center">
+                <br>
+                <br>
+                </div>
+
+                <p-table #dt [(value)]="listaControles" [rowHover]="true" dataKey="id"
+                columnResizeMode="expand" [paginator]="true" styleClass="p-datatable-striped" [rows]="20"
+                 [showCurrentPageReport]="true" [tableStyle]="{'width':'100%','overflow':'auto!important'}"
+                 [autoLayout]="true" columnResizeMode="expand"
+                 [rowsPerPageOptions]="[20,30,40]">
+                    <ng-template pTemplate="header">
+                      <tr>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">DETALLE</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                                <h5 style="text-align: center;">CLA. APL. CONT.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">DESC. CLA. APL.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">TIP. APL. CONT.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">DESC. TIP. APL.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">FRE. APL. CONT.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">DESC. FRE. APL.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">MOD. APL. CONT.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">DESC. MOD. CONT.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">C1</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">C2</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">C3</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">C4.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">EFI. CONT.</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">COMUNICACION DE OBSERVACIONES</h5></th>
+                          <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;"></h5></th>
+                                                      
+                      </tr>
+                    </ng-template>
+                    
+                    <ng-template pTemplate="body" let-riesgo>
+                      <tr>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.observacion_controles}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.clase_cla_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.desc_cla_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.clase_tip_apl_cont}}</td>
+
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.desc_tip_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.clase_fre_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.desc_fre_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.clase_mod_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.desc_mod_apl_cont}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.cal1}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.cal2}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.cal3}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.cal4}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.eficacia_control}}</td>
+                          <td style="text-align: center;vertical-align: middle;">{{riesgo.comunicacion_observacion}}</td>
+
+                          
+                          <td style="text-align: center;vertical-align: middle;">
+                            <button
+                              mat-raised-button
+                              type="button"
+                              style="background-color: #0064bf; color: white"
+                              (click)="borrarControl(riesgo.id)">
+                              <mat-icon>delete</mat-icon>
+                            </button>
+                          </td>
+                      </tr>
+                    </ng-template>
+                </p-table>
+
+              </div>
+
+              <div fxLayout="row" fxLayoutAlign="center center">
+                <button class="mr-8" mat-raised-button matStepperPrevious type="button" color="accent">
+                  Anterior
+              </button>
+              <button mat-raised-button matStepperNext type="button" color="accent" (click)="siguienteTratamiento()">
+                  Siguiente
+              </button>
+              </div>
+          </form>
+        </mat-step>
+
+        <mat-step [completed]="banderaValoracionFin">
+          <form fxLayout="column">
+              <ng-template matStepLabel>VALORACION</ng-template>
+              <div fxFlex="1 0 auto" fxLayout="column">
+                <br>
+                <label class="etiquetasHeader">VALORACION DE EVENTO DE RIESGO</label>
+                <label class="etiquetas">Probabilidad</label>
+                <mat-form-field appearance="outline" style="width: 100%">
+                  <mat-label>Probabilidad</mat-label>
+                  <mat-select
+                    [(value)]="idfrecuenciaSeleccionadoFin"
+                    required
+                    formControlName="probabilidadFin"
+                    #tooltip="matTooltip"
+                    matTooltip="Info about the action">
+                    <mat-option *ngFor="let obj of listaFrecuencia" [value]="obj.id" (click)="seleccionFrecuencia(2)" [ngStyle]="{'background-color': obj.color }">
+                      ESCALA - {{ obj.valor }} {{ obj.texto }}.
+                    </mat-option>
+                  </mat-select>
+                  <br>
+                  <small class="p-error" *ngIf="idfrecuenciaSeleccionadoFin==''? true:false">Debe seleccionar la probabilidad</small>
+                  <span [ngStyle]="{'background-color': colorFrecuenciaFin, color:colorFrecuenciaFin }" class="material-icons">
+                    fiber_manual_record
+                  </span>
+                  <mat-error>Debe seleccionar la escala de probabilidad</mat-error>
+                </mat-form-field>
+                <label class="etiquetas">Nivel de Probabilidad</label>
+                <input type="text" pInputText id="nivelFrecuenciaSeleccionado" [value]="nivelFrecuenciaSeleccionadoFin" [disabled]="true" />                    
+                <span [ngStyle]="{'background-color': colorFrecuenciaFin, color:colorFrecuenciaFin }" class="material-icons">
+                  fiber_manual_record
+                </span>
+                <br>
+                <br>
+
+                <label class="etiquetas">Impacto</label>
+                <mat-form-field appearance="outline" style="width: 100%">
+                  <mat-label>Impacto</mat-label>
+                  <mat-select
+                    [(value)]="idseveridadSeleccionadoFin"
+                    required
+                    formControlName="impactoFin"
+                    #tooltip="matTooltip"
+                    matTooltip="Info about the action">
+                    <mat-option *ngFor="let obj of listaSeveridad" [value]="obj.id" (click)="seleccionSeveridad(2)" [ngStyle]="{'background-color': obj.color }">
+                      ESCALA - {{ obj.valor }} {{ obj.texto }}.
+                    </mat-option>
+                  </mat-select>
+                  <br>
+                  <small class="p-error" *ngIf="idseveridadSeleccionadoFin==''? true:false">Debe seleccionar el impacto</small>
+                  <span [ngStyle]="{'background-color': colorSeveridadFin, color:colorSeveridadFin }" class="material-icons">
+                    fiber_manual_record
+                  </span>
+                  <mat-error>Debe seleccionar la escala de impacto</mat-error>
+                </mat-form-field>
+                <label class="etiquetas">Nivel de Impacto</label>
+                <input type="text" pInputText id="nivelSeveridadSeleccionado" [value]="nivelSeveridadSeleccionadoFin" [disabled]="true" />
+                <span [ngStyle]="{'background-color': colorSeveridadFin, color:colorSeveridadFin }" class="material-icons">
+                  fiber_manual_record
+                </span>
+                <br>
+                <label class="etiquetas">Valor de Riesgo Residual</label>
+                <input type="text" pInputText id="nivelMatrizSeleccionado"  [value]="calculoValorInherenteFin" [disabled]="true"/>
+                <label class="etiquetas">Nivel de Riesgo Residual</label>
+                <input type="text" pInputText id="nivelSeveridadSeleccionado" [value]="nivelSeveridadSeleccionadoFin" [disabled]="true" />
+                <span [ngStyle]="{'background-color': colorSeveridadFin, color:colorSeveridadFin }" class="material-icons">
+                  fiber_manual_record
+                </span>
+                <br>
+                <br>
+              </div>
+
+              <div fxLayout="row" fxLayoutAlign="center center">
+                <button class="mr-8" mat-raised-button matStepperPrevious type="button" color="accent">
+                  Anterior
+              </button>
+              <button mat-raised-button matStepperNext type="button" color="accent" (click)="siguienteResumen()">
+                  Siguiente
+              </button>
+              </div>
+          </form>
+        </mat-step>
+
+        <mat-step >
+          <form fxLayout="column" >
+              <ng-template matStepLabel>RESUMEN</ng-template>
+              <div fxFlex="1 0 auto" fxLayout="column">
+                <br>
+                <label class="etiquetasHeader">RESUMEN DE EVENTO DE RIESGO</label>
+                      <label class="etiquetas">Subproceso</label>
+                      <input type="text" pInputText [(value)]="subProcesoSeleccionado" [disabled]="true"/>
+                      <label class="etiquetas">Proceso</label>
+                      <input type="text" pInputText  [(value)]="procesoSeleccionado" [disabled]="true"/>
+                      <label class="etiquetas">Tipo de Proceso</label>
+                      <input type="text" pInputText  [(value)]="tipoProcesoSeleccionado" [disabled]="true"/>
+                      <label class="etiquetas">Linea de Negocio</label>
+                      <input type="text" pInputText  [(value)]="lineaProcesoSeleccionado" [disabled]="true"/>
+                      <label class="etiquetas">Responsable del Proceso</label>
+                      <input type="text" pInputText [(value)]="responsableProcesoSeleccionado" [disabled]="true"/>
+                      <br>
+                      <br>
+                      <label class="etiquetas">Vulnerabilidades</label>
+                        <div *ngFor="let field of fieldsVulnerabilidades">
+                          <mat-form-field appearance="outline" fxFlex="100">
+                              <input matInput [(value)]="field.value" [disabled]="true">
+                          </mat-form-field>
+                        </div>
+        
+                      <label class="etiquetas">Amenazas</label>
+                        <div *ngFor="let field of fieldsAmenazas">
+                          <mat-form-field appearance="outline" fxFlex="100">
+                              <input matInput [(value)]="field.value" [disabled]="true">
+                          </mat-form-field>
+                      </div>
+        
+                      <label class="etiquetas">Activos de información</label>
+                        <div *ngFor="let field of fieldsActivos">
+                          <mat-form-field appearance="outline" fxFlex="100">
+                              <input matInput [(value)]="field.value" [disabled]="true">
+                          </mat-form-field>
+                        </div>
+                <label class="etiquetas">Valor de Riesgo Inherente</label>
+                <input type="text" pInputText id="nivelMatrizSeleccionado"  [value]="calculoValorInherente" [disabled]="true"/>
+                <label class="etiquetas">Nivel de Riesgo Inherente</label>
+                <input type="text" pInputText id="nivelMatrizSeleccionado"  [value]="nivelMatrizSeleccionado" [disabled]="true"/>
+                <span [ngStyle]="{'background-color': colorMatriz, color:colorMatriz }" class="material-icons">
+                  fiber_manual_record
+                </span>
+                <label class="etiquetas">Valor de Riesgo Residual</label>
+                <input type="text" pInputText id="nivelMatrizSeleccionado"  [value]="calculoValorInherenteFin" [disabled]="true"/>
+                <label class="etiquetas">Nivel de Riesgo Residual</label>
+                <input type="text" pInputText id="nivelSeveridadSeleccionado" [value]="nivelSeveridadSeleccionadoFin" [disabled]="true" />
+                <span [ngStyle]="{'background-color': colorSeveridadFin, color:colorSeveridadFin}" class="material-icons">
+                  fiber_manual_record
+                </span>
+                <label class="etiquetas">¿Requiere Plan de Acción?</label>
+
+                <div *ngIf="banderaRequierePlan">
+                  <label>SI</label>
+                </div>
+                <div *ngIf="!banderaRequierePlan">
+                  <label>NO</label>
+                </div>
+                <br>
+              </div>
+
+              <div fxLayout="row" fxLayoutAlign="center center">
+                <button class="mr-8" mat-raised-button matStepperPrevious type="button" color="accent">
+                  Anterior
+                </button>
+                  <button mat-raised-button matStepperNext type="button" color="accent"  (click)="guardar()">
+                      Guardar
+                  </button>
+              </div>
+          </form>
+        </mat-step>
+
+
+    </mat-horizontal-stepper>
+</div>
+</div>
+
+<p-dialog [(visible)]="viewControles" [style]="{width: '500px'}" [contentStyle]="{minHeight: '320px'}" header="" [modal]="true"
+    styleClass="p-fluid">
+
+    <ng-template pTemplate="content">
+        <div fxLayout="row" fxLayoutGap="10px">
+            <div fxFlex="100">
+              <label class="etiquetas">Detalle de control</label>
+              <textarea minlength="5" maxlength="500" required [(ngModel)]="observacionControles" pInputTextarea></textarea>
+              <br>
+              <small class="p-error" *ngIf="observacionControles==''? true:false">La observación es requerida.</small>
+              <small class="p-error" *ngIf="observacionControles.length<5 ? true:false">Observación debe tener mínimo 5 caracteres.</small>
+              <small class="p-error" *ngIf="observacionControles.length>500 ? true:false">Observación debe tener máximo 500 caracteres.</small>
+               
+              <label class="etiquetas">Clase de aplicación de control</label>
+              <mat-form-field appearance="outline" style="width: 100%">
+                <mat-label>Clase de aplicación de control</mat-label>
+                <mat-select
+                  [(value)]="idClaseAplicacionControl"
+                  required
+                  #tooltip="matTooltip"
+                  matTooltip="Info about the action">
+                  <mat-option *ngFor="let obj of listaClaseAplicacionControl" [value]="obj.pk_riesgo" (click)="seleccionClaseAplicacionControl()">
+                    {{ obj.clase }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+              <small class="p-error" *ngIf="idClaseAplicacionControl==''? true:false">Debe seleccionar el tipo de clase de aplicación de control</small>
+              <br>
+              <label class="etiquetas">Descripción de la clase de aplicación del control</label>
+              <input type="text" pInputText id="nivelSeveridadSeleccionado" [value]="descripcionClaseAplicacionControl" [disabled]="true" />
+              <br>
+              <br>
+
+                            <label class="etiquetas">Tipo de aplicación del control</label>
+                            <mat-form-field appearance="outline" style="width: 100%">
+                              <mat-label>Tipo de aplicación del control</mat-label>
+                              <mat-select
+                                [(value)]="idTipoAplicacionControl"
+                                required
+                                #tooltip="matTooltip"
+                                matTooltip="Info about the action">
+                                <mat-option *ngFor="let obj of listaTipoAplicacionControl" [value]="obj.pk_riesgo" (click)="seleccionTipoAplicacionControl()">
+                                  {{ obj.clase }}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                            <small class="p-error" *ngIf="idTipoAplicacionControl==''? true:false">Debe seleccionar un tipo de aplicación del control</small>
+                            <br>
+                            <label class="etiquetas">Descripción del tipo de aplicación del control</label>
+                            <input type="text" pInputText id="nivelSeveridadSeleccionado" [value]="descripcionTipoAplicacionControl" [disabled]="true"/>
+                            <br>
+                            <label class="etiquetas">Frecuencia de aplicación del control</label>
+                            <mat-form-field appearance="outline" style="width: 100%">
+                              <mat-label>Frecuencia de aplicación del control</mat-label>
+                              <mat-select
+                                [(value)]="idFrecuenciaControl"
+                                required
+                                #tooltip="matTooltip"
+                                matTooltip="Info about the action">
+                                <mat-option *ngFor="let obj of listaFrecuenciaControl" [value]="obj.pk_riesgo" (click)="seleccionFrecuenciaAplicacionControl()">
+                                  {{ obj.frecuencia }}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                            <small class="p-error" *ngIf="idFrecuenciaControl==''? true:false">Debe seleccionar la frecuencia de aplicación del control</small>
+                            <label class="etiquetas">Descripción de la frecuencia de aplicación del control</label>
+                            <input type="text" pInputText id="nivelSeveridadSeleccionado" [value]="descripcionFrecuenciaControl" [disabled]="true" />
+                            <br>
+                            <label class="etiquetas">Modalidad de aplicación del control</label>
+                            <mat-form-field appearance="outline" style="width: 100%">
+                              <mat-label>Modalidad de aplicación del control</mat-label>
+                              <mat-select
+                                [(value)]="idModalidadAplicacionControl"
+                                required
+                                #tooltip="matTooltip"
+                                matTooltip="Info about the action">
+                                <mat-option *ngFor="let obj of listaModalidadAplicacionControl" [value]="obj.pk_riesgo" (click)="seleccionModalidadAplicacionControl()">
+                                  {{ obj.frecuencia }}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                            <small class="p-error" *ngIf="idModalidadAplicacionControl==''? true:false">Debe seleccionar la modalidad de aplicación del control</small>
+                            <br>
+                            <label class="etiquetas">Descripción de la modalidad de aplicación del control</label>
+                            <input type="text" pInputText id="nivelSeveridadSeleccionado" [value]="descripcionModalidadAplicacionControl" [disabled]="true" />
+              <br>
+              <label class="etiquetas">CAL_1</label>
+              <input type="text" pInputText id="valorClaseAplicacionControl" [value]="valorClaseAplicacionControl" [disabled]="true" />
+              <label class="etiquetas">CAL_2</label>
+              <input type="text" pInputText id="valorTipoAplicacionControl" [value]="valorTipoAplicacionControl" [disabled]="true" />
+              <label class="etiquetas">CAL_3</label>
+              <input type="text" pInputText id="valorFrecuenciaControl" [value]="valorFrecuenciaControl" [disabled]="true" />
+              <label class="etiquetas">CAL_4</label>
+              <input type="text" pInputText id="valorModalidadAplicacionControl" [value]="valorModalidadAplicacionControl" [disabled]="true" />
+              <label class="etiquetas">Eficacia del control</label>
+              <input type="text" pInputText id="valorPromedioeficacia" [value]="valorPromedioeficacia" [disabled]="true" />
+              <label class="etiquetas">Comunicación de observaciones</label>
+              <input type="text" pInputText id="observacionMatrizObservaciones" [value]="observacionMatrizObservaciones" [disabled]="true" />
+              <span [ngStyle]="{'background-color': colorMatrizObservaciones, color:colorMatrizObservaciones }" class="material-icons">
+                fiber_manual_record
+              </span>
+              <br>
+
+            </div>
+        </div>   
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="Guardar" (click)="guardarControles()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" (click)="cancelar()"></button>
+    </ng-template>
+    
+</p-dialog>

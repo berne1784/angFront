@@ -1,0 +1,297 @@
+<div id="dashboard-analytics" class="page-layout blank">
+    <div class="row">
+        <div class="col-lg-3 col-md-3 col-sm-3" style="position: inherit;    background-color: #ffff; height: 1600px; 
+                    overflow-y:scroll ;
+                    border-color: rgba(0, 0, 0, 0.172);
+                    border-style: groove;
+                    border-top: 0px;">
+            <div style=" width: 100%; height: 800px;">
+                <p-divider></p-divider>
+
+                <div fxLayout="column">
+                    <label for="tipo_contrato">Tipo Reporte:</label>
+                    <br>
+                    <p-dropdown #list appendTo="body" [readonly]="readOnly" (onChange)="onChangeTipoProceso($event)"
+                        emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" filter="true"
+                        [(ngModel)]="contract.tipoReporte" inputId="tipo_contrato" [options]="tipoReporte"
+                        placeholder="Seleccionar" [virtualScroll]="false" lazy="true">
+                        <ng-template let-option pTemplate="item">
+                            {{option.label}}
+                        </ng-template>
+                    </p-dropdown>
+                    <p-divider></p-divider>
+                    <div fxFlex=100>
+                        <div *ngIf="this.flag_proceso">
+                            <label for="codigo_proveedor">Proceso:</label><br>
+                            <p-dropdown appendTo="body" class="w-100-p" [readonly]="readOnly"
+                                (onChange)="onChangeProceso($event)" emptyFilterMessage="Sin resultados"
+                                autofocusFilter="true" [virtualScroll]="true" style="width: 520px;" filter="true"
+                                [(ngModel)]="contract.ID_PROCESO" inputId="codigo_proceso" [options]="listProcesos"
+                                placeholder="Seleccionar" lazy="true">
+                                <ng-template let-option pTemplate="item">
+                                    {{option.label}}
+                                </ng-template>
+                            </p-dropdown>
+                            <p-divider></p-divider>
+                        </div>
+                        <div *ngIf="this.flag_proveedor">
+                            <label for="codigo_proveedor">Proveedor:</label>
+                            <br>
+                            <p-dropdown appendTo="body" [readonly]="readOnly" emptyFilterMessage="Sin resultados"
+                                autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true"
+                                [(ngModel)]="contract.ID_PROVEEDOR" inputId="codigo_proveedor"
+                                [options]="listProveedores" placeholder="Seleccionar" lazy="true">
+                                <ng-template let-option pTemplate="item">
+                                    {{option.label}}
+                                </ng-template>
+                            </p-dropdown>
+                            <p-divider></p-divider>
+                        </div>
+                        <div *ngIf="this.flag_tipo_con">
+                            <label for="tipo_contrato">Tipo Contrato</label>
+                            <br>
+                            <p-dropdown #list appendTo="body" [readonly]="readOnly" emptyFilterMessage="Sin resultados"
+                                autofocusFilter="true" [virtualScroll]="true" filter="true"
+                                [(ngModel)]="contract.TCON_ID" inputId="tipo_contrato" [options]="listTipoContratos"
+                                placeholder="Seleccionar" [virtualScroll]="false">
+                                <ng-template let-option pTemplate="item">
+                                    {{option.label}}
+                                </ng-template>
+                            </p-dropdown>
+                            <p-divider></p-divider>
+                        </div>
+                        <div *ngIf="this.flag_fcondesde">
+                            <mat-form-field appearance="outline" class="w-100-p">
+                                <mat-label>F.Contrato Desde:</mat-label>
+                                <input matInput [matDatepicker]="pickerFCONDESDE" [(ngModel)]="contract.FCONTRATODESDE">
+                                <mat-datepicker-toggle matSuffix [for]="pickerFCONDESDE"></mat-datepicker-toggle>
+                                <mat-datepicker #pickerFCONDESDE></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+                        <div *ngIf="this.flag_fconhasta">
+                            <mat-form-field appearance="outline" class="w-100-p">
+                                <mat-label>F.Contrato Hasta:</mat-label>
+                                <input matInput [matDatepicker]="pickerFCONHASTA" [(ngModel)]="contract.FCONTRATOHASTA">
+                                <mat-datepicker-toggle matSuffix [for]="pickerFCONHASTA"></mat-datepicker-toggle>
+                                <mat-datepicker #pickerFCONHASTA></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+                        <div *ngIf="this.flag_fcon_vence_desde">
+                            <mat-form-field appearance="outline" class="w-100-p">
+                                <mat-label>F.Vencimiento Desde:</mat-label>
+                                <input matInput [matDatepicker]="pickerFvenceDESDE"
+                                    [(ngModel)]="contract.FECHAVENCEDESDE">
+                                <mat-datepicker-toggle matSuffix [for]="pickerFvenceDESDE"></mat-datepicker-toggle>
+                                <mat-datepicker #pickerFvenceDESDE></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+                        <div *ngIf="this.flag_fcon_vence_hasta">
+                            <mat-form-field appearance="outline" class="w-100-p">
+                                <mat-label>F.Vencimiento Hasta:</mat-label>
+                                <input matInput [matDatepicker]="pickerFvenceHASTA"
+                                    [(ngModel)]="contract.FECHAVENCEHASTA">
+                                <mat-datepicker-toggle matSuffix [for]="pickerFvenceHASTA"></mat-datepicker-toggle>
+                                <mat-datepicker #pickerFvenceHASTA></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+                        <br>
+                        <div *ngIf="this.flag_select_contrato">
+                            <mat-label>Contrato:</mat-label><br>
+                            <p-dropdown (onChange)="onSelectContract(list)" #list appendTo="body"
+                                emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true"
+                                itemSize="30" filter="true" [(ngModel)]="selectedContract" inputId="contract"
+                                [options]="listContracts" placeholder="Seleccionar" required>
+                                <ng-template let-option pTemplate="item">
+                                    {{option.label}}
+                                </ng-template>
+                            </p-dropdown>
+                        </div>
+                        <br>
+                        <div fxLayout="column" fxLayoutAlign="space-around  stretch">
+                            <div fxLayout="row" fxLayoutGap="60px">
+                                <div fxFlex="30">
+                                    <button flex="15" pButton class="p-button-primary" label="LIMPIAR"
+                                        (click)="limpiarFiltros()"></button>
+                                </div>
+                                <div fxFlex="30">
+                                    <button pButton class="p-button-primary" label="DESCARGAR"
+                                        (click)="generarReporte()"></button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+                <!-- <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <p-panel header="Documentos" collapsed="false" [toggleable]="true">
+                            <div fxLayout="column" fxLayoutGap="0px">
+                                
+                            </div>
+                        </p-panel>
+
+                        <p-panel header="Contrato" collapsed="false" *ngIf="hideUploadCon == false" [toggleable]="true">
+                            <div fxLayout="row" fxLayoutGap="10px">
+                                <div fxFlex="25">
+                                    <label></label>
+                                    <p-fileUpload #fileUpload [auto]="true" [disabled]="hideBtnCon" mode="basic"
+                                        chooseLabel="Cargar Contrato" name="Files[]" customUpload="true"
+                                        (uploadHandler)="uploadsConFiles($event,fileUpload)"></p-fileUpload>
+                                </div>
+                                <div fxFlex="50">
+                                    <p-table [value]="listFileUpload">
+                                        <ng-template pTemplate="header">
+                                            <tr>
+                                                <th>Documento</th>
+                                                <th>Archivo</th>
+                                                <th></th>
+                                            </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="body" let-document>
+                                            <tr>
+                                            </tr>
+                                        </ng-template>
+                                    </p-table>
+                                </div>
+                            </div>
+                        </p-panel>
+
+                        <p-panel header="Contrato Digitalizado" collapsed="false" [toggleable]="true">
+                            <div fxLayout="row" fxLayoutGap="10px">
+                                <div fxFlex="25">
+                                    <label></label>
+                                </div>
+                                <div fxFlex="50">
+                                </div>
+                            </div>
+                        </p-panel>
+                    </div>
+                </div> -->
+
+
+
+            </div>
+        </div>
+
+        <div class="col-lg-9 col-md-9 col-sm-9">
+            <div class="row">
+                <div class="main-widget col-md-6">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">SOLICITUDES</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPrincipal style="display: block;" [series]="chartOptionsPrincipal.series"
+                                [chart]="chartOptionsPrincipal.chart" [dataLabels]="chartOptionsPrincipal.dataLabels"
+                                [plotOptions]="chartOptionsPrincipal.plotOptions" [yaxis]="chartOptionsPrincipal.yaxis"
+                                [xaxis]="chartOptionsPrincipal.xaxis" [legend]="chartOptionsPrincipal.legend"
+                                [colors]="chartOptionsPrincipal.colors" [grid]="chartOptionsPrincipal.grid"
+                                [title]="chartOptionsPrincipal.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-widget col-md-6">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">CONTRATOS SUSCRITOS POR PROCESOS</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPresupuesto2 style="display: block;"
+                                [series]="chartOptionsPresupuesto2.series" [chart]="chartOptionsPresupuesto2.chart"
+                                [dataLabels]="chartOptionsPresupuesto2.dataLabels"
+                                [plotOptions]="chartOptionsPresupuesto2.plotOptions"
+                                [labels]="chartOptionsPresupuesto2.labels" [legend]="chartOptionsPresupuesto2.legend"
+                                [colors]="chartOptionsPresupuesto2.colors" [grid]="chartOptionsPresupuesto2.grid"
+                                [title]="chartOptionsPresupuesto2.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-widget col-md-6">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">CONTRATOS SUSCRITOS POR PROVEEDOR</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPresupuesto3 style="display: block;"
+                                [series]="chartOptionsPresupuesto3.series" [chart]="chartOptionsPresupuesto3.chart"
+                                [dataLabels]="chartOptionsPresupuesto3.dataLabels"
+                                [plotOptions]="chartOptionsPresupuesto3.plotOptions"
+                                [labels]="chartOptionsPresupuesto3.labels" [legend]="chartOptionsPresupuesto3.legend"
+                                [colors]="chartOptionsPresupuesto3.colors" [grid]="chartOptionsPresupuesto3.grid"
+                                [title]="chartOptionsPresupuesto3.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-widget col-md-6">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">CONTRATOS SUSCRITOS POR MES</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPresupuesto4 style="display: block;"
+                                [series]="chartOptionsPresupuesto4.series" [chart]="chartOptionsPresupuesto4.chart"
+                                [dataLabels]="chartOptionsPresupuesto4.dataLabels"
+                                [plotOptions]="chartOptionsPresupuesto4.plotOptions"
+                                [labels]="chartOptionsPresupuesto4.labels" [legend]="chartOptionsPresupuesto4.legend"
+                                [colors]="chartOptionsPresupuesto4.colors" [grid]="chartOptionsPresupuesto4.grid"
+                                [title]="chartOptionsPresupuesto4.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-widget col-md-6">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">CONTRATOS SUSCRITOS POR AÑO</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPresupuesto5 style="display: block;"
+                                [series]="chartOptionsPresupuesto5.series" [chart]="chartOptionsPresupuesto5.chart"
+                                [dataLabels]="chartOptionsPresupuesto5.dataLabels"
+                                [plotOptions]="chartOptionsPresupuesto5.plotOptions"
+                                [labels]="chartOptionsPresupuesto5.labels" [legend]="chartOptionsPresupuesto5.legend"
+                                [colors]="chartOptionsPresupuesto5.colors" [grid]="chartOptionsPresupuesto5.grid"
+                                [title]="chartOptionsPresupuesto5.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-widget col-md-6">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">CONTRATOS SUSCRITOS POR FECHA</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPresupuesto6 style="display: block;"
+                                [series]="chartOptionsPresupuesto6.series" [chart]="chartOptionsPresupuesto6.chart"
+                                [dataLabels]="chartOptionsPresupuesto6.dataLabels"
+                                [plotOptions]="chartOptionsPresupuesto6.plotOptions"
+                                [labels]="chartOptionsPresupuesto6.labels" [legend]="chartOptionsPresupuesto6.legend"
+                                [colors]="chartOptionsPresupuesto6.colors" [grid]="chartOptionsPresupuesto6.grid"
+                                [title]="chartOptionsPresupuesto6.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

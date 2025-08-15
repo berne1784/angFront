@@ -1,0 +1,124 @@
+<div class="mat-sidenav-container" style="overflow-y: scroll !important;">
+    <div class="example-container mat-elevation-z8">
+      <div class="row">
+        <div class="col-lg-2 col-md-6 col-sm-6">
+          <mat-form-field>
+          <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Buscar..">
+          </mat-form-field>
+        </div>
+        <div class="col-lg-2 col-md-6 col-sm-6">
+          <div class="card card-stats">
+            <div class="card-header card-header-warning card-header-icon">
+              <div class="card-icon" style="width: 5%; height: 100%;">
+              </div>
+              <form fxLayout="column" [formGroup]="planform">
+                <mat-form-field appearance="outline" fxFlex="100">
+                  <mat-label>Plan</mat-label>
+                  <mat-select [(value)]="selectedplan" formControlName="addplan"  required 
+                    >
+                    
+                    <mat-option *ngFor="let obj of listplan" [value]="obj.id_plan"
+                      [ngStyle]="{'background-color': obj.color }">
+                      {{obj.nombre}}
+                    </mat-option>
+                  </mat-select>
+                  <mat-error>Debe seleccionar el plan</mat-error>
+                </mat-form-field>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 col-sm-6">
+          <div class="card card-stats">
+            <div class="card-header card-header-warning card-header-icon">
+              <div class="card-icon" style="width: 5%; height: 100%;">
+              </div>
+              <form fxLayout="column" [formGroup]="anioform">
+                <mat-form-field appearance="outline" fxFlex="100">
+                  <mat-label>Año</mat-label>
+                  <mat-select [(value)]="selectedanio" formControlName="addanio" required (selectionChange)="changeAnio($event)">
+                    <mat-option *ngFor="let obj of listanio" [value]="obj.id">
+                      {{obj.nombre}}
+                    </mat-option>
+                  </mat-select>
+                  <mat-error>Debe seleccionar el año</mat-error>
+                </mat-form-field>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" style="font-size: 14px;
+    min-height: 48px;
+    text-align: center;
+    border-right: 1px solid black;">
+  
+        <!-- Checkbox Column -->
+        <ng-container matColumnDef="estado">
+          <th mat-header-cell *matHeaderCellDef>
+            <h5 style="text-align: center;">Estado</h5>
+          </th>
+          <td mat-cell *matCellDef="let element"  class="mat-column">
+            <button mat-raised-button type="button" (click)="editar(element)" matTooltip="Editar Actividad" [disabled]="element.id_periodo!=anio_pre"
+              [matTooltipPosition]="'above'">
+              {{element.estado}}
+            </button>
+          </td>
+        </ng-container>
+  
+        <ng-container matColumnDef="codigo">
+          <th mat-header-cell *matHeaderCellDef [style.text-align]="center">
+            <h5 style="text-align: center;">Código</h5>
+          </th>
+          <td mat-cell *matCellDef="let element"  class="mat-column" [style.text-align]="center">
+            {{element.codigo}} </td>
+        </ng-container>
+  
+        <!-- Name Column -->
+        <ng-container matColumnDef="descripcion">
+          <th mat-header-cell *matHeaderCellDef>
+            <h5 style="text-align: center;">Descripción</h5>
+          </th>
+          <td mat-cell *matCellDef="let element"  class="mat-column" [style.text-align]="center">
+            {{element.descripcion}} </td>
+        </ng-container>
+  
+        <ng-container matColumnDef="femision">
+          <th mat-header-cell *matHeaderCellDef>
+            <h5 style="text-align: center;">F.Emisión</h5>
+          </th>
+          <td mat-cell *matCellDef="let element"  class="mat-column" [style.text-align]="center">
+            {{element.femision | date :  "dd/MM/yyyy"}} </td>
+        </ng-container>
+  
+        <!-- Symbol Column -->
+        <ng-container matColumnDef="entregable" style="width: 50px;">
+          <th mat-header-cell *matHeaderCellDef>
+            <h5 style="text-align: center;">Entregable</h5>
+          </th>
+          <td mat-cell *matCellDef="let element"  class="mat-column"> {{element.entregable}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="clasificacion">
+          <th mat-header-cell *matHeaderCellDef>
+            <h5 style="text-align: center;">Clasificación</h5>
+          </th>
+          <td mat-cell *matCellDef="let element"  class="mat-column"> {{element.clasificacion}} </td>
+        </ng-container>
+        <ng-container matColumnDef="peso">
+          <th mat-header-cell *matHeaderCellDef>
+            <h5 style="text-align: center;">Peso</h5>
+          </th>
+          <td mat-cell *matCellDef="let element"  class="mat-column"> {{element.peso}} </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="selection.toggle(row)">
+        </tr>
+  
+  
+      </table>
+      <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+    </div>
+  </div>

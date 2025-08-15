@@ -1,0 +1,101 @@
+ul,
+li {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+}
+
+#file-label {
+      display: inline-flex;
+      vertical-align: middle;
+      font-size: 12px;
+      line-height: 18px;
+}
+
+#file-label mat-icon {
+      font-size: 18px;
+      text-align: center;
+}
+
+#file-label a {
+      cursor: pointer;
+}
+.img-default,
+.img-default1,
+.img-default2,
+.img-default3,
+.img-default4{
+	background-image: url(../../../../../../assets/images/backgrounds/addjj.png);
+	max-height: 5em;
+	max-width: 8em;
+	height: 5em;
+    width: 8em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+    cursor: pointer;
+}
+input#imageQuest,
+input#imageQuest1,
+input#imageQuest2,
+input#imageQuest3,
+input#imageQuest4,
+input#imageQuestfa,
+input#imageQuestex{
+	display: none;
+}
+
+.img-defaultfa{
+      background-image: url(../../../../../../assets/images/backgrounds/addjj.png);
+	max-height: 5em;
+	max-width: 8em;
+	height: 5em;
+    width: 8em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+    cursor: pointer; 
+}
+.img-defaultex{
+      background-image: url(../../../../../../assets/images/backgrounds/addjj.png);
+	max-height: 5em;
+	max-width: 8em;
+	height: 5em;
+    width: 8em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+    cursor: pointer; 
+}
+.input#imageQuestfa{
+      display: none;
+}
+
+.overlay{
+      z-index: 2;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(53, 51, 51, 0.6);
+      cursor: default; 
+  }
+   
+  .spinner {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%)
+  }
+  .img-dow{
+      background-image: url(../../../../../../assets/images/backgrounds/down.png);
+	max-height: 5em;
+	max-width: 8em;
+	height: 5em;
+    width: 8em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+    cursor: pointer;
+}

@@ -1,0 +1,7 @@
+  {
+    "/serviciosenlinea/risk/*": {
+      "target": "http://10.20.112.36:8080",  
+      "secure": "false",
+      "changeOrigin": true
+    }
+}

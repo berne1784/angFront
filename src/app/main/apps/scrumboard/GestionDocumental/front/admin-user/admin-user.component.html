@@ -1,0 +1,432 @@
+<div class="flex-container" fxFlex="auto">
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px;">
+        <p-toast position="bottom-center"></p-toast>
+        <div fxLayout="row">
+
+        </div>
+        <div fxLayout="row">
+            <div class="mat-elevation-z4" style="padding: 10px;">
+                <p-toolbar styleClass="p-mb-4">
+                    <ng-template pTemplate="left">
+                        <div fxLayout="row" fxLayoutGap="10px">
+                            <!--button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-success p-mr-2"
+                                (click)="openNew()"></button-->
+                            <h2>Usuarios</h2>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="right">
+                    </ng-template>
+                </p-toolbar>
+                <p-table #dt [value]="listTable" selectionMode="single" [loading]="loading" [rows]="10"
+                    [totalRecords]="totalRecords" [paginator]="true" [(selection)]="selectedObj" [rowHover]="true"
+                    styleClass="p-datatable-responsive-demo"
+                    currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros"
+                    [showCurrentPageReport]="true" [globalFilterFields]="['id_usuario','usuario']">
+                    <ng-template pTemplate="caption">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            <h5 class="p-m-0">{{nameTable}}</h5>
+                            <span class="p-input-icon-left">
+                                <i class="pi pi-search"></i>
+                                <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                    placeholder="Buscar..." />
+                            </span>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Id</th>
+                            <th>Nombre</th>
+                            <th></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-user>
+                        <tr>
+                            <td style="padding: 0px !important;">{{user.id_usuario}}</td>
+                            <td style="padding: 0px !important;">{{user.usuario}}</td>
+                            <td>
+                                <!--<button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-info"
+                                    style="margin-right: 2px;" (click)="openEdit(user)" pTooltip="Editar usuario"
+                                    tooltipPosition="top"></button>-->
+                                    <button pButton pRipple icon="pi pi-cog" class="p-button-rounded p-button-info"
+                                    style="margin-right: 2px;" (click)="openRoles(user)" pTooltip="Editar Roles"
+                                    tooltipPosition="top"></button>
+                                    <button pButton pRipple icon="pi pi-list" class="p-button-rounded p-button-warning"
+                                    style="margin-right: 2px;" (click)="openProcess(user)" pTooltip="Editar Procesos"
+                                    tooltipPosition="top"></button>
+                                <!--<button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-warning"
+                                    style="margin-right: 2px;" (click)="deleteRegistro(user)"
+                                    pTooltip="Eliminar usuario" tooltipPosition="top"></button>-->
+                                <button pButton pRipple icon="pi pi-unlock" class="p-button-rounded p-button-secondary" style="margin-right: 2px;" (click)="openPermisos(user)" pTooltip="Permisos especificos" tooltipPosition="top" ></button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            En total hay {{listTable ? listTable.length : 0 }} usuarios.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DIALOG PARA CREACION -->
+<p-dialog [(visible)]="viewDialog" [style]="{width: '700px'}" header="{{isEdit ? 'Editar' : 'Nuevo'}}" [modal]="true"
+    styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <div fxLayout="column" fxLayoutAlign="space-around" [formGroup]="form1">
+            <div fxLayout="row" fxLayoutGap="10px">
+                <div fxFlex="25">
+                    <label for="id">Id del Usuario</label>
+                    <input type="text" pInputText id="id" [readonly]="hideTxtIdUsuario" formControlName="id"
+                        style="text-transform: uppercase;" required autofocus />
+                    <small class="p-error" *ngIf="checkError('id', 'required')">Id es requerido.</small>
+                    <small class="p-error" *ngIf="checkError('id', 'minlength')">Id debe tener mínimo 2
+                        caracteres.</small>
+                    <small class="p-error" *ngIf="checkError('id', 'maxlength')">Id debe tener máximo 5
+                        caracteres.</small>
+                </div>
+                <div fxFlex="75">
+                    <label for="name">Nombre del Usuario</label>
+                    <input type="text" pInputText id="name" formControlName="name" style="text-transform: uppercase;"
+                        required />
+                    <small class="p-error" *ngIf="checkError('name', 'required')">Nombre es requerido.</small>
+                    <small class="p-error" *ngIf="checkError('name', 'minlength')">Nombre debe tener mínimo 2
+                        caracteres.</small>
+                    <small class="p-error" *ngIf="checkError('name', 'maxlength')">Nombre debe tener máximo 150
+                        caracteres.</small>
+                </div>
+            </div>
+            <div class="content-section implementation">
+                <div class="card">
+                    <h4>Permisos de Usuario</h4>
+                    <div class="p-field-radiobutton">
+                        <p-radioButton formControlName="perm1" value="1" [(ngModel)]="selectedPermiso" id="perm1">
+                        </p-radioButton>
+                        <label for="perm1">Solo Registros</label>
+                    </div>
+                    <div class="p-field-radiobutton">
+                        <p-radioButton formControlName="perm2" value="2" [(ngModel)]="selectedPermiso" id="perm2">
+                        </p-radioButton>
+                        <label for="perm2">Solo Documentos</label>
+                    </div>
+                    <div class="p-field-radiobutton">
+                        <p-radioButton formControlName="perm3" value="3" [(ngModel)]="selectedPermiso" id="perm3">
+                        </p-radioButton>
+                        <label for="perm3">Regs. y Docs.</label>
+                    </div>
+                    <div class="p-field-radiobutton">
+                        <p-radioButton formControlName="perm4" value="4" [(ngModel)]="selectedPermiso" id="perm4">
+                        </p-radioButton>
+                        <label for="perm4">Administrador</label>
+                    </div>
+                </div>
+            </div>
+            <p-divider align="center">
+                <div class="p-d-inline-flex p-ai-center">
+                    <span>Roles</span>
+                </div>
+            </p-divider>
+            <div>
+                <p-pickList [source]="listRoles" [target]="listSelectedRoles" [dragdrop]="true"
+                    sourceHeader="Lista de roles" targetHeader="Roles agregados" [responsive]="true"
+                    [sourceStyle]="{'height':'100px'}" [targetStyle]="{'height':'100px'}">
+                    <ng-template let-role pTemplate="item">
+                        <div>
+                            <div>{{role.id_rol}} - {{role.rol}}</div>
+                        </div>
+                    </ng-template>
+                </p-pickList>
+                <small class="p-error" *ngIf="checkRoles()">Debe seleccionar al menos un rol.</small>
+            </div>
+            <p-divider align="center">
+                <div class="p-d-inline-flex p-ai-center">
+                    <span>Cargos</span>
+                </div>
+            </p-divider>
+            <div>
+                <p-pickList [source]="listCargos" [target]="listSelectedCargos" [dragdrop]="true"
+                    sourceHeader="Lista de cargos" targetHeader="Cargos agregados" [responsive]="true"
+                    [sourceStyle]="{'height':'100px'}" [targetStyle]="{'height':'100px'}">
+                    <ng-template let-cargo pTemplate="item">
+                        <div>
+                            <div>{{cargo.id_cargo}} - {{cargo.cargo}}</div>
+                        </div>
+                    </ng-template>
+                </p-pickList>
+                <small class="p-error" *ngIf="checkCargos()">Debe seleccionar al menos un cargo.</small>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="{{isEdit ? 'Editar' : 'Guardar'}}" icon="pi pi-check"
+            (click)="save()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialog()"></button>
+    </ng-template>
+</p-dialog>
+
+<!-- DIALOG PARA CONFIGURACION DE ROLES -->
+<p-dialog [(visible)]="viewDialogRoles" [style]="{width: '700px'}" header="{{isEdit ? 'Editar' : 'Nuevo'}}" [modal]="true"
+    styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <div fxLayout="column" fxLayoutAlign="space-around">
+            <p-divider align="center">
+                <div class="p-d-inline-flex p-ai-center">
+                    <span>Roles</span>
+                </div>
+            </p-divider>
+            <div>
+                <p-pickList [source]="listRoles" [target]="listSelectedRoles" [dragdrop]="true"
+                    sourceHeader="Lista de roles" targetHeader="Roles agregados" [responsive]="true"
+                    [sourceStyle]="{'height':'100px'}" [targetStyle]="{'height':'100px'}" filterBy="id_rol,rol"
+                    sourceFilterPlaceholder="Buscar" targetFilterPlaceholder="Buscar">
+                    <ng-template let-role pTemplate="item">
+                        <div>
+                            <div>{{role.id_rol}} - {{role.rol}}</div>
+                        </div>
+                    </ng-template>
+                </p-pickList>
+                <small class="p-error" *ngIf="checkRoles()">Debe seleccionar al menos un rol.</small>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="{{isEdit ? 'Editar' : 'Guardar'}}" icon="pi pi-check"
+            (click)="saveRoles()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialogRoles()"></button>
+    </ng-template>
+</p-dialog>
+
+<!-- DIALOG PARA CONFIGURACION DE PROCESOS -->
+<p-dialog [(visible)]="viewDialogProcess" [style]="{width: '700px'}" header="Responsable de Procesos" [modal]="true"
+    styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <div fxLayout="column" fxLayoutAlign="space-around">
+            <div>
+                <p-table #dt [value]="listUsuarioProcesos" [loading]="loading" [rows]="20"
+                    [totalRecords]="totalRecords" [paginator]="true" [rowHover]="true"
+                    styleClass="p-datatable-responsive-demo"
+                    currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros"
+                    [showCurrentPageReport]="true">
+                    <ng-template pTemplate="caption">
+                        <!-- Proceso -->
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="card card-header">
+                                <div fxLayout="row" fxLayoutGap="12px">
+                                    <div fxFlex="40">
+                                        <label for="id_proceso">Proceso</label>
+                                        <p-dropdown #id_proceso="ngModel" id="id_proceso" name="id_proceso" required [ngModelOptions]="{standalone: true}"
+                                        [options]="listProcesos" [(ngModel)]="selectedProceso" optionLabel="nombre"
+                                        placeholder="Seleccione" emptyMessage= "Registro no encontrados" [showClear]="true"
+                                        >
+                                        </p-dropdown>
+                                        <small class="p-error" *ngIf="id_proceso.errors?.required">Proceso es requerido.</small>
+                                    </div>
+                                    <div fxFlex="35">
+                                        <label for="id_lugar">Lugar</label>
+                                        <p-dropdown #id_lugar="ngModel" id="id_lugar" name="id_lugar" required [ngModelOptions]="{standalone: true}"
+                                            [options]="listLugares" [(ngModel)]="selectedLugar" optionLabel="sucursal"
+                                            placeholder="Seleccione el lugar" [showClear]="true" emptyMessage= "Registro no encontrados">
+                                        </p-dropdown>
+                                        <small class="p-error" *ngIf="id_lugar.errors?.required">Lugar de Trabajo es requerido.</small>
+                                    </div>
+                                    <div fxFlex="35">
+                                        <label for="correo">Correo</label><br>
+                                        <input type="text" pInputText id="correo" name="correo" [(ngModel)]="selectedCorreo" required [ngModelOptions]="{standalone: true}"/>
+                                        <!--<small class="p-error" *ngIf="correo.errors?.required">Correo es requerido.</small>-->
+                                    </div>
+                                </div>
+                                <div fxLayout="row" fxLayoutGap="12px" class="mt-3">
+                                    <div fxFlex="20">
+                                        <label for="chkMain">Princ.</label>
+<!--                                        <div style="width:100%; text-align: center;">-->
+                                            <input class="ml-2" name="chkMain" id="chkMain" type="checkbox" [(ngModel)]="checkedMain">
+<!--                                        </div>-->
+                                        <!--<small class="p-error" *ngIf="correo.errors?.required">Correo es requerido.</small>-->
+                                    </div>
+                                    <div fxFlex="20">
+                                        <label for="chkSIC">SIC</label>
+<!--                                        <div style="width:100%; text-align: center;">-->
+                                            <input class="ml-2" name="chkSIC" id="chkSIC" type="checkbox" [(ngModel)]="checkedSIC">
+<!--                                        </div>-->
+                                        <!--<small class="p-error" *ngIf="correo.errors?.required">Correo es requerido.</small>-->
+                                    </div>
+                                    <div fxFlex="20">
+                                        <label for="chkData">Databa.</label>
+<!--                                        <div style="width:100%; text-align: center;">-->
+                                            <input class="ml-2" name="chkData" id="chkData" type="checkbox" [(ngModel)]="checkedData">
+<!--                                        </div>-->
+                                        <!--<small class="p-error" *ngIf="correo.errors?.required">Correo es requerido.</small>-->
+                                    </div>
+                                    <div fxFlex="20">
+                                        <label for="chkQuejas">Quejas</label>
+<!--                                        <div style="width:100%; text-align: center;">-->
+                                            <input class="ml-2" name="chkQuejas" id="chkQuejas" type="checkbox" [(ngModel)]="checkedQuejas">
+<!--                                        </div>-->
+                                        <!--<small class="p-error" *ngIf="correo.errors?.required">Correo es requerido.</small>-->
+                                    </div>
+                                    <div fxFlex="20">
+<!--                                        <label for="">&nbsp;&nbsp;&nbsp;</label>-->
+                                        <button pButton class="p-button-primary green-button" label="Agregar" icon="pi pi-plus"
+                                        (click)="addProcess()"></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th style="padding: 2px !important; width: 100px;">Proceso</th>
+                            <th style="padding: 2px !important; width: 100px;">Lugar</th>
+                            <th style="padding: 2px !important; width: 150px;">Correo</th>
+                            <th style="padding: 2px !important; width: 50px;">Princ.</th>
+                            <th style="padding: 2px !important; width: 50px;">SIC</th>
+                            <th style="padding: 2px !important; width: 50px;">Databa.</th>
+                            <th style="padding: 2px !important; width: 50px;">Quejas</th>
+                            <th style="padding: 2px !important; width: 80px;"></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-process>
+                        <tr>
+                            <td>{{process.descripcion}}</td>
+                            <td>{{process.sucursal}}</td>
+                            <td>{{process.email}}</td>
+                            <td>
+                                <!--<i class="material-icons" *ngIf="process.defecto===1">check_circle</i>-->
+                                <div style="width:100%; text-align: center;">
+                                    <input name="chkMain" id="chkMain" type="checkbox" (change)="onCheckedDefecto(obj, $event,process)" checked *ngIf="process.defecto==1">
+                                    <input name="chkMain" id="chkMain" type="checkbox" (change)="onCheckedDefecto(obj, $event,process)" *ngIf="process.defecto!=1">
+                                </div>
+                            </td>
+                            <td>
+                                <!--<i class="material-icons" *ngIf="process.es_sic==='S'">check_circle</i>-->
+                                <div style="width:100%; text-align: center;">
+                                    <input name="chkSIC" id="chkSIC" type="checkbox" (change)="onCheckedSIC(obj, $event,process)" checked *ngIf="process.es_sic=='S'">
+                                    <input name="chkSIC" id="chkSIC" type="checkbox" (change)="onCheckedSIC(obj, $event,process)" *ngIf="process.es_sic!='S'">
+                                </div>
+                            </td>
+                            <td>
+                                <!--<i class="material-icons" *ngIf="process.es_databalance==='S'">check_circle</i>-->
+                                <div style="width:100%; text-align: center;">
+                                    <input name="chkSIC" id="chkSIC" type="checkbox" (change)="onCheckedData(obj, $event,process)" checked *ngIf="process.es_databalance=='S'">
+                                    <input name="chkSIC" id="chkSIC" type="checkbox" (change)="onCheckedData(obj, $event,process)" *ngIf="process.es_databalance!='S'">
+                                </div>
+                            </td>
+                            <td>
+                                <div style="width:100%; text-align: center;">
+                                    <input name="chkQjs" id="chkQjs" type="checkbox" (change)="onCheckedQuejas($event, process)" checked *ngIf="process.es_quejas=='S'">
+                                    <input name="chkQjs" id="chkQjs" type="checkbox" (change)="onCheckedQuejas($event, process)" *ngIf="process.es_quejas!='S'">
+                                </div>
+                            </td>
+                            <td>
+                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger"
+                                    style="margin-right: 2px;" (click)="deleteProcess(process)"
+                                    pTooltip="Eliminar proceso" tooltipPosition="top"></button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <!--<ng-template pTemplate="summary">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            En total hay {{listProcess ? listProcess.length : 0 }} procesos.
+                        </div>
+                    </ng-template>-->
+                </p-table>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="Guardar" icon="pi pi-check"
+            (click)="saveProcess()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialogProcess()"></button>
+    </ng-template>
+</p-dialog>
+
+<!-- DIALOG PERMISOS ESPECIFICOS -->
+<p-dialog [(visible)]="viewDialogPermisos" [style]="{width: '600px'}" header="Permisos específicos por usuario y cargo"
+    [modal]="true" styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <!--<div fxLayout="column" fxLayoutAlign="space-around">
+            <div fxLayout="row" fxLayoutGap="10px">
+                <div fxFlex="40">
+                    <label for="id">Id del Usuario:</label>
+                    <input type="text" pInputText id="id" [readonly]="true" value="{{ userSelected }}"/>
+                </div>
+                <div fxFlex="60">
+                    <label for="codigo_cargo">Cargo:</label>
+                    <p-dropdown  appendTo="body" optionLabel="label" optionValue="value" (onChange)="onChangeCargo($event)" [(ngModel)]="selectedCargo" inputId="codigo_cargo" [options]="listUsuarioCargo" placeholder="Seleccionar..." lazy="true" required>
+                    </p-dropdown>
+                    <small class="p-error" *ngIf="!selectedCargo">Selecccione un cargo.</small>
+                </div>
+            </div>
+
+            <p-divider align="center">
+                <div class="p-d-inline-flex p-ai-center">
+                    <span>Procesos</span>
+                </div>
+            </p-divider>
+
+            <div>
+                <p-pickList [source]="listProcesos" [target]="listSelectedProcesos" [dragdrop]="true" sourceHeader="Lista de procesos" targetHeader="Procesos agregados"
+                    [responsive]="true" [sourceStyle]="{'height':'100px'}" [targetStyle]="{'height':'100px'}">
+                    <ng-template let-proceso pTemplate="item">
+                        <div>
+                            <div>{{proceso.id}} - {{proceso.name}}</div>
+                        </div>
+                    </ng-template>
+                </p-pickList>
+            </div>
+
+            <p-divider align="center">
+                <div class="p-d-inline-flex p-ai-center">
+                    <span>Tipos de documentos</span>
+                </div>
+            </p-divider>
+
+            <div fxLayout="row" fxLayoutGap="10px">
+                <div fxFlex="50">
+                    <label for="codigo_proceso">Proceso:</label>
+                    <p-dropdown  appendTo="body" optionLabel="name" optionValue="id" (onChange)="onChangeTipoDoc($event)" [(ngModel)]="selectedTipoDoc" inputId="codigo_proceso" [options]="listSelectedProcesos" placeholder="Seleccionar..." lazy="true" required>
+                    </p-dropdown>
+                    <small class="p-error" *ngIf="!selectedTipoDoc">Selecccione un proceso.</small>
+                </div>
+            </div>
+            <br>
+            <div>
+                <p-pickList [source]="listTipoDocumentos" [target]="listSelectedTipoDocumentos" [dragdrop]="true" sourceHeader="Lista de documentos" targetHeader="Documentos agregados"
+                    [responsive]="true" [sourceStyle]="{'height':'100px'}" [targetStyle]="{'height':'100px'}">
+                    <ng-template let-type pTemplate="item">
+                        <div>
+                            <div>{{type.nombre}}</div>
+                        </div>
+                    </ng-template>
+                </p-pickList>
+            </div>
+
+        </div>-->
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <!--<button pButton class="p-button-primary" label="Guardar" icon="pi pi-check"
+            (click)="savePermisos()"></button>-->
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times"
+            (click)="hideDialogPermisos()"></button>
+    </ng-template>
+</p-dialog>
+
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE
+        </div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;">
+        </div>
+    </div>
+</p-blockUI>
+
+<p-confirmDialog icon="pi pi-exclamation-triangle"></p-confirmDialog>

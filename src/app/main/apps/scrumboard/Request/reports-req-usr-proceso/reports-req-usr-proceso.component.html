@@ -1,0 +1,606 @@
+<div class="overlay" *ngIf="bloquearboton">
+   
+    <div class="spinner ">
+        <img src="../../../../../../assets/images/backgrounds/loader.gif"/>
+      </div>
+     
+    </div>
+<div class="mat-sidenav-container" style="overflow-y: scroll !important;">
+
+    <mat-accordion>
+        <mat-expansion-panel hideToggle >
+          <mat-expansion-panel-header>
+            <mat-panel-title style="color:red;" (click)="limpiarComponentes()">
+                REQUERIMIENTOS SOLICITADOS POR MI PROCESO    
+            </mat-panel-title>
+            <mat-panel-description>
+              
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          <p> </p>
+          <div class="centersteep">
+
+            <div class="main-content">
+                <div class="container-fluid">
+                    <div class="row">
+    
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="consultaform">
+                                        <mat-form-field appearance="outline" fxFlex="100">
+                                            <mat-label>Consultar por</mat-label>
+                                            <mat-select [(value)]="selectedConsulta" formControlName="addConsulta" required 
+                                                (selectionChange)="changeConsulta()">
+                                              
+                                                <mat-option *ngFor="let obj of listConsulta" [value]="obj.id"
+                                                    [ngStyle]="{'background-color': obj.color }">
+                                                    {{obj.value}}
+                                                </mat-option>
+                                            </mat-select>
+                                            <mat-error>Debe seleccionar la Consulta</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                               
+                            </div>
+                        </div>
+    
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+    
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="anioform">
+                                        <mat-form-field fxFlex="50" appearance="outline">
+                                            <mat-label>Fecha de Inicio:</mat-label>
+                                            <input matInput [matDatepicker]="picker" 
+                                                formControlName="fecha_inicio" style="color: black;" [(ngModel)]="selectedFechaInicio" (dateChange)="changeConsulta()" required>
+                                            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            
+                                            <mat-datepicker touchUi #picker></mat-datepicker>
+                                            <mat-error>Debe seleccionar la fecha</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                               
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+    
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="anioform">
+                                        <mat-form-field fxFlex="50" appearance="outline">
+                                            <mat-label>Fecha de Fin:</mat-label>
+                                            <input matInput [matDatepicker]="pickerFin" 
+                                               formControlName="fecha_fin" style="color: black;" [(ngModel)]="selectedFechaFin" (dateChange)="changeConsulta()"  required>
+                                            <mat-datepicker-toggle matSuffix [for]="pickerFin"></mat-datepicker-toggle>
+            
+                                            <mat-datepicker touchUi #pickerFin></mat-datepicker>
+                                            <mat-error>Debe seleccionar la fecha</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                               
+                            </div>
+                        </div>
+    
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+    
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+    
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="consultaform">
+                                        <mat-form-field appearance="outline" fxFlex="100">
+                                            <mat-label>Solicitado por</mat-label>
+                                            <mat-select #mySelProc [(value)]="selectProcesoUsuario" formControlName="addSolPor"  required  
+                                                multiple (selectionChange)="changeConsulta()">
+                                                <mat-option #allSelected (click)="toggleAllSelection()" [value]="-1">Todos</mat-option>
+                                                <mat-option *ngFor="let obj of listProcesoUsuario" [value]="obj.id_proceso"
+                                                    [ngStyle]="{'background-color': obj.color }">
+                                                    {{obj.nombre}}
+                                                </mat-option>
+                                            </mat-select>
+                                            <mat-error>Debe seleccionar el proceso</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FIN PERSPECTIVA-->
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+    
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+    
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="consultaform">
+                                        <mat-form-field appearance="outline" fxFlex="100">
+                                            <mat-label>Solicitado a</mat-label>
+                                            <mat-select #mySelSolA [(value)]="selectedproceso2" formControlName="addSolA"  required  
+                                                multiple (selectionChange)="changeConsulta()">
+                                                <mat-option #allSelected2 (click)="toggleAllSelection2()" [value]="-1">Todos</mat-option>
+                                                <mat-option *ngFor="let obj of listProcesoSolicitadoA" [value]="obj.id_proceso"
+                                                    [ngStyle]="{'background-color': obj.color }">
+                                                    {{obj.nombre}}
+                                                </mat-option>
+                                            </mat-select>
+                                            <mat-error>Debe seleccionar el proceso</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FIN OBJETIVO-->
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+    
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="consultaform">
+                                        <mat-form-field appearance="outline" fxFlex="100">
+                                            <mat-label>Tipo de Solicitud</mat-label>
+                                            <mat-select [(value)]="selectedTipo" formControlName="addTipo" required multiple
+                                                (selectionChange)="changeConsulta()">
+                                                <mat-option *ngFor="let obj of listTip" [value]="obj.id"
+                                                    [ngStyle]="{'background-color': obj.color }">
+                                                    {{obj.nombre}}
+                                                </mat-option>
+                                            </mat-select>
+                                            <mat-error>Debe seleccionar el Tipo de Solicitud</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FIN LINEA-->
+    
+                        <!-- INICIO FUENTE-->
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+    
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="consultaform">
+                                        <mat-form-field appearance="outline" fxFlex="100">
+                                            <mat-label>Fuente</mat-label>
+                                            <mat-select [(value)]="selectedFuente" formControlName="addFuente" required multiple
+                                                (selectionChange)="changeConsulta()">
+                                                <mat-option *ngFor="let obj of listFuente" [value]="obj.id"
+                                                    [ngStyle]="{'background-color': obj.color }">
+                                                    {{obj.nombre}}
+                                                </mat-option>
+                                            </mat-select>
+                                            <mat-error>Debe seleccionar una Fuente</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FIN FUENTE -->
+    
+                        <!-- INICIO ESTADO-->
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+    
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+    
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="consultaform">
+                                        <mat-form-field appearance="outline" fxFlex="100">
+                                            <mat-label>Estado</mat-label>
+                                            <mat-select #mySelEsta [(value)]="selectedEstado" formControlName="addEstado"  required  
+                                                multiple (selectionChange)="changeConsulta()">
+                                                <mat-option #allSelected3 (click)="toggleAllSelection3()" [value]="-1">Todos</mat-option>
+                                                <mat-option *ngFor="let obj of listEstados" [value]="obj.id"
+                                                    [ngStyle]="{'background-color': obj.color }">
+                                                    {{obj.estado}}
+                                                </mat-option>
+                                            </mat-select>
+                                            <mat-error>Debe seleccionar el estado</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FIN ESTADO -->
+                    </div>
+                    <hr style="height:3px;border:none;color:#969090;background-color:#969090;">
+    
+
+    
+                </div>
+            </div>
+        </div>
+
+
+        </mat-expansion-panel >
+        <mat-expansion-panel (opened)="panelOpenState = true"
+                             (closed)="panelOpenState = false"
+                             >
+          <mat-expansion-panel-header>
+            <mat-panel-title style="color: green" (click)="limpiarComponentes()">
+                REQUERIMIENTOS SOLICITADOS A MI PROCESO 
+            </mat-panel-title>
+            <mat-panel-description>
+              <!-- Currently I am {{panelOpenState ? 'open' : 'closed'}} -->
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          <p></p>
+
+
+
+
+
+          <div class="centersteep">
+
+            <div class="main-content">
+                <div class="container-fluid">
+                    <div class="row">
+    
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="consultaform">
+                                        <mat-form-field appearance="outline" fxFlex="100">
+                                            <mat-label>Consultar por</mat-label>
+                                            <mat-select [(value)]="selectedConsulta" formControlName="addConsulta" required 
+                                                (selectionChange)="changeConsulta()">
+                                              
+                                                <mat-option *ngFor="let obj of listConsulta" [value]="obj.id"
+                                                    [ngStyle]="{'background-color': obj.color }">
+                                                    {{obj.value}}
+                                                </mat-option>
+                                            </mat-select>
+                                            <mat-error>Debe seleccionar la Consulta</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                               
+                            </div>
+                        </div>
+    
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+    
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="anioform">
+                                        <mat-form-field fxFlex="50" appearance="outline">
+                                            <mat-label>Fecha de Inicio:</mat-label>
+                                            <input matInput [matDatepicker]="picker" 
+                                                formControlName="fecha_inicio" style="color: black;" [(ngModel)]="selectedFechaInicio" (dateChange)="changeConsulta()" required>
+                                            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            
+                                            <mat-datepicker touchUi #picker></mat-datepicker>
+                                            <mat-error>Debe seleccionar la fecha</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                               
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+    
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="anioform">
+                                        <mat-form-field fxFlex="50" appearance="outline">
+                                            <mat-label>Fecha de Fin:</mat-label>
+                                            <input matInput [matDatepicker]="pickerFin" 
+                                               formControlName="fecha_fin" style="color: black;" [(ngModel)]="selectedFechaFin" (dateChange)="changeConsulta()"  required>
+                                            <mat-datepicker-toggle matSuffix [for]="pickerFin"></mat-datepicker-toggle>
+            
+                                            <mat-datepicker touchUi #pickerFin></mat-datepicker>
+                                            <mat-error>Debe seleccionar la fecha</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                               
+                            </div>
+                        </div>
+    
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+    
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+    
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="consultaform">
+                                        <mat-form-field appearance="outline" fxFlex="100">
+                                            <mat-label>Solicitado por</mat-label>
+                                            <mat-select #mySelProc4 [(value)]="selectProcesoUsuario" formControlName="addSolPor"  required  
+                                                multiple (selectionChange)="changeConsulta()">                                                  
+                                                <mat-option #allSelected4 (click)="toggleAllSelection4()" [value]="-1">Todos</mat-option>
+                                                <mat-option *ngFor="let obj of listProcesoSolcitadoPorVarios" [value]="obj.id_proceso"
+                                                    [ngStyle]="{'background-color': obj.color }">
+                                                    {{obj.nombre}}
+                                                </mat-option>
+                                            </mat-select>
+                                            <mat-error>Debe seleccionar el proceso</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FIN PERSPECTIVA-->
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+    
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+    
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="consultaform">
+                                        <mat-form-field appearance="outline" fxFlex="100">
+                                            <mat-label>Solicitado a</mat-label>
+                                            <mat-select #mySelProc5 [(value)]="selectedproceso2" formControlName="addSolA"  required  
+                                                multiple (selectionChange)="changeConsulta()">
+                                                <mat-option #allSelected5 (click)="toggleAllSelection5()" [value]="-1">Todos</mat-option>
+                                                <mat-option *ngFor="let obj of listProcesoUsuario" [value]="obj.id_proceso"
+                                                    [ngStyle]="{'background-color': obj.color }">
+                                                    {{obj.nombre}}
+                                                </mat-option>
+                                            </mat-select>
+                                            <mat-error>Debe seleccionar el proceso</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FIN OBJETIVO-->
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+    
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="consultaform">
+                                        <mat-form-field appearance="outline" fxFlex="100">
+                                            <mat-label>Tipo de Solicitud</mat-label>
+                                            <mat-select [(value)]="selectedTipo" formControlName="addTipo" required multiple
+                                                (selectionChange)="changeConsulta()">
+                                                <mat-option *ngFor="let obj of listTip" [value]="obj.id"
+                                                    [ngStyle]="{'background-color': obj.color }">
+                                                    {{obj.nombre}}
+                                                </mat-option>
+                                            </mat-select>
+                                            <mat-error>Debe seleccionar el Tipo de Solicitud</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FIN LINEA-->
+    
+                        <!-- INICIO FUENTE-->
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+    
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                        <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="consultaform">
+                                        <mat-form-field appearance="outline" fxFlex="100">
+                                            <mat-label>Fuente</mat-label>
+                                            <mat-select [(value)]="selectedFuente" formControlName="addFuente" required multiple
+                                                (selectionChange)="changeConsulta()">
+                                                <mat-option *ngFor="let obj of listFuente" [value]="obj.id"
+                                                    [ngStyle]="{'background-color': obj.color }">
+                                                    {{obj.nombre}}
+                                                </mat-option>
+                                            </mat-select>
+                                            <mat-error>Debe seleccionar una Fuente</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FIN FUENTE -->
+    
+                        <!-- INICIO ESTADO-->
+                        <!-- FIN ESTADO -->
+                        <!-- NUEVO ESTADO-->
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-stats">
+    
+                                <div class="card-header card-header-warning card-header-icon">
+                                    <div class="card-icon" style="width: 5%; height: 100%;">
+                                    </div>
+                                    <form fxLayout="column" [formGroup]="consultaform">
+                                        <mat-form-field appearance="outline" fxFlex="100">
+                                            <mat-label>Estado</mat-label>
+                                            <mat-select #mySelProc8 [(value)]="selectedEstado" formControlName="addEstado"  required  
+                                                multiple (selectionChange)="changeConsulta()">                                                  
+                                                <mat-option #allSelected8 (click)="toggleAllSelection8()" [value]="-1">Todos</mat-option>
+                                                <mat-option *ngFor="let obj of listEstados" [value]="obj.id"
+                                                    [ngStyle]="{'background-color': obj.color }">
+                                                    {{obj.estado}}
+                                                </mat-option>
+                                            </mat-select>
+                                            <mat-error>Debe seleccionar el estado</mat-error>
+                                        </mat-form-field>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FIN NUEVO ESTADO -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        </mat-expansion-panel>
+      </mat-accordion>
+
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="card-body table-responsive">
+                <div class="example-header">
+                    <mat-form-field>
+                        <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Buscar..">
+                    </mat-form-field>
+                    
+                        <span style="color:black; font-size: 16px; text-align: center; padding-left: 20%; font-stretch: ultra-expanded;" > {{panelOpenState==false ? ' INFORMACIÓN     POR MI PROCESO' : '  INFORMACIÓN     A MI PROCESO'}} </span>
+                    
+                </div>
+                <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" style="font-size: 14px; 
+                    min-height: 48px;
+                    text-align: center;
+                    border-right: 1px solid black; width: 100%;" >
+            Select a Color>
+
+                    <!-- Checkbox Column -->
+                    <ng-container matColumnDef="descripcion">
+                        <th mat-header-cell *matHeaderCellDef>
+                            <h5 style="text-align: left;">Descripcion</h5>
+                        </th>
+                        <td mat-cell *matCellDef="let element"  class="mat-column" style="text-align: left; width: 30%;">
+                           <!--  <button mat-raised-button type="button" (click)="editar(element)"
+                                matTooltip="Detalle de la Actividad" [matTooltipPosition]="'above'" [ngStyle]="{'background-color': element.color_estado, color:'#FFFFFF' }">
+                                {{element.descripcion}}
+                            </button> -->
+                            {{element.descripcion}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="anexo">
+                        <th mat-header-cell *matHeaderCellDef [style.text-align]="center">
+                            <h5 style="text-align: center;">Anexo</h5>
+                        </th>
+                        <td mat-cell *matCellDef="let element"  class="mat-column"> <a href="{{element.anexo_entregable}}" target="_blank" *ngIf="element.anexo_entregable">Descargar</a> </td>
+                    </ng-container>
+
+                    <!-- Name Column -->
+                    <ng-container matColumnDef="estado">
+                        <th mat-header-cell *matHeaderCellDef>
+                            <h5 style="text-align: center;">Estado</h5>
+                        </th>
+                        <td mat-cell *matCellDef="let element"  class="mat-column" [style.text-align]="center">
+                            {{element.estado}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="entregable">
+                        <th mat-header-cell *matHeaderCellDef>
+                            <h5 style="text-align: center;">Entregable</h5>
+                        </th>
+                        <td mat-cell *matCellDef="let element"  class="mat-column" style="text-align: left;">
+                            {{element.entregable}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="fdesde">
+                        <th mat-header-cell *matHeaderCellDef>
+                            <h5 style="text-align: center;">F.desde</h5>
+                        </th>
+                        <td mat-cell *matCellDef="let element"  class="mat-column" [style.text-align]="center">
+                            {{element.fcreacion | date :  "dd/MM/yyyy"}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="fentregable">
+                        <th mat-header-cell *matHeaderCellDef>
+                            <h5 style="text-align: center;">F.Entrega</h5>
+                        </th>
+                        <td mat-cell *matCellDef="let element"  class="mat-column" [style.text-align]="center">
+                            {{element.fentrega | date :  "dd/MM/yyyy"}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="fmodificacion">
+                        <th mat-header-cell *matHeaderCellDef>
+                            <h5 style="text-align: center;">Fechas</h5>
+                        </th>
+                        <td mat-cell *matCellDef="let element"  class="mat-column" style="text-align: left;">
+                            <PRE>{{element.fechas}}</PRE> </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="estrategia">
+                        <th mat-header-cell *matHeaderCellDef>
+                            <h5 style="text-align: center;">Estrategia</h5>
+                        </th>
+                        <td mat-cell *matCellDef="let element"  class="mat-column" style="text-align: left;">
+                            {{element.estrategia}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="responsable">
+                        <th mat-header-cell *matHeaderCellDef>
+                            <h5 style="text-align: center;">Responsable</h5>
+                        </th>
+                        <td mat-cell *matCellDef="let element"  class="mat-column" [style.text-align]="center">
+                            {{element.responsable}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="recomendaciones">
+                        <th mat-header-cell *matHeaderCellDef>
+                            <h5 style="text-align: center;">Recomendacion</h5>
+                        </th>
+                        <td mat-cell *matCellDef="let element"  class="mat-column" style="text-align: left;">
+                            {{element.recomendaciones}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="reporte">
+                        <th mat-header-cell *matHeaderCellDef>
+                            <h5 style="text-align: center;">Reporte</h5>
+                        </th>
+                        <td mat-cell *matCellDef="let element"  class="mat-column">
+                            <button mat-raised-button type="button" (click)="visualizarPDF(element)" matTooltip="Visualizar Pdf"
+                            [matTooltipPosition]="'above'">
+                            <i class="material-icons">picture_as_pdf</i>
+                          </button>
+                            
+                        </td>
+                    </ng-container>
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+                        (click)="selection.toggle(row)">
+                    </tr>
+                </table>
+                <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>                                
+            </div>
+        </div>
+    </div>
+    
+
+</div>
+
+

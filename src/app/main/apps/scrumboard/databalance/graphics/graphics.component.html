@@ -1,0 +1,353 @@
+<div id="dashboard-analytics" class="page-layout blank">
+    <div class="row">
+        <div class="col-lg-2 col-md-3 col-sm-3" style="position: inherit;    background-color: #ffff; height: 1600px; 
+      overflow-y:scroll ;
+        border-color: rgba(0, 0, 0, 0.172);
+        border-style: groove;
+        border-top: 0px;">
+            <div style=" width: 100%; height: 800px;">
+                <div class="card card-stats">
+                    <div class="card-header card-header card-header-icon" >
+                        <div class="card-icon" style="width: 100%; height: 100%;">
+                         
+                        </div>
+                        <h2 style="text-align: center; font-size: 25px; color: black;">Gráficos</h2>
+                    </div>
+
+                </div>
+
+               
+                <button mat-raised-button type="button" color="accent" style="width: 100%;" (click)="mostarrplan()">
+                    Plan Anual
+                </button>
+                <br>
+                <br>
+                <button mat-raised-button type="button" color="accent" style="width: 100%;"
+                    (click)="mostrarPresupuesto()">
+                    Presupuesto
+                </button>
+                <br>
+                <br>
+                <button mat-raised-button type="button" color="accent" style="width: 100%;" (click)="mostrarPers()">
+                    Perspectivas
+                </button>
+                <br>
+                <br>
+                <button mat-raised-button type="button" color="accent" style="width: 100%;" (click)="mostrarHallazgo()">
+                    Hallazgos
+                </button>
+                <br>
+                <br>
+                <div class="card card-stats">
+                    <div class="card-header card-header card-header-icon background-color:red !important" >
+                        <div class="card-icon" style="width: 100%; height: 5px">
+                         
+                        </div>
+                        <h2 style="text-align: center; font-size: 25px; color: black;">Reportes</h2>
+                    </div>
+
+                </div>
+                <button mat-raised-button type="button" color="accent" style="width: 100%;" (click)="mostrarCons()">
+                    Rpt Consolidado Mensual
+                </button>
+                <br>
+                <br>
+                <button mat-raised-button type="button" color="accent" style="width: 100%;" (click)="mostrarAct()">
+                    Rpt Actividades
+                </button>
+                <br>
+                <br>
+                <button mat-raised-button type="button" color="accent" style="width: 100%;" (click)="mostrarPre()">
+                    Rpt Presupuesto
+                </button>
+                <br>
+                <br>
+                <button mat-raised-button type="button" color="accent" style="width: 100%;" (click)="mostrarCum()">
+                    Rpt Cumplimiento por Proceso
+                </button>
+                <br>
+                <br>
+                <button mat-raised-button type="button" color="accent" style="width: 100%;" (click)="mostrarCau()">
+                    Rpt Causas y Acciones Poa
+                </button>
+                <br>
+                <br>
+                <button mat-raised-button type="button" color="accent" style="width: 100%;" (click)="mostrarCaureq()">
+                    Rpt Causas y Acciones Req.
+                </button>
+                <br>
+                <br>
+                <button mat-raised-button type="button" color="accent" style="width: 100%;" (click)="mostrarExcGas()">
+                    Rpt Exceso de gastos
+                </button>
+            </div>
+        </div>
+        <div class="col-lg-10 col-md-9 col-sm-9">
+            <div class="row">
+                <div class="col-lg-2 col-md-6 col-sm-6">
+                    <div class="card card-stats">
+                        <div class="card-header card-header-warning card-header-icon" *ngIf='combos'>
+                            <div class="card-icon" style="width: 5%; height: 100%;">
+
+                            </div>
+                            <form fxLayout="column" [formGroup]="planform">
+                                <mat-form-field appearance="outline" fxFlex="100">
+                                    <mat-label>Plan</mat-label>
+                                    <mat-select [(value)]="selectedplan" formControlName="addplan" [disabled]="deshPlan"
+                                        required (selectionChange)="changePlan($event)">
+
+                                        <mat-option *ngFor="let obj of listplan" [value]="obj.id_plan"
+                                            [ngStyle]="{'background-color': obj.color }">
+                                            {{obj.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                    <mat-error>Debe seleccionar el plan</mat-error>
+                                </mat-form-field>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-sm-6" *ngIf='combos'>
+                    <div class="card card-stats">
+                        <div class="card-header card-header-success card-header-icon">
+                            <div class="card-icon" style="width: 5%; height: 100%;">
+
+                            </div>
+                            <form fxLayout="column" [formGroup]="anioform">
+                                <mat-form-field appearance="outline" fxFlex="100">
+                                    <mat-label>Periodo</mat-label>
+                                    <mat-select [(value)]="selectedanio" formControlName="addanio" [disabled]="deshAnio"
+                                        required (selectionChange)="changeAnio($event)">
+
+                                        <mat-option *ngFor="let obj of listanio" [value]="obj.id">
+                                            {{obj.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                    <mat-error>Debe seleccionar el año</mat-error>
+                                </mat-form-field>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+            </div>
+
+            <div class="row" *ngIf="plan">
+                <div class="main-widget col-md-6">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">Plan Estratégico</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPrincipal style="display: block;" [series]="chartOptionsPrincipal.series"
+                                [chart]="chartOptionsPrincipal.chart" [dataLabels]="chartOptionsPrincipal.dataLabels"
+                                [plotOptions]="chartOptionsPrincipal.plotOptions" [yaxis]="chartOptionsPrincipal.yaxis"
+                                [xaxis]="chartOptionsPrincipal.xaxis" [legend]="chartOptionsPrincipal.legend"
+                                [colors]="chartOptionsPrincipal.colors" [grid]="chartOptionsPrincipal.grid"
+                                [title]="chartOptionsPrincipal.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="main-widget col-md-6">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">Plan Operativo</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPrincipal style="display: block;" [series]="chartOptionsPrincipal0.series"
+                                [chart]="chartOptionsPrincipal0.chart" [dataLabels]="chartOptionsPrincipal0.dataLabels"
+                                [plotOptions]="chartOptionsPrincipal0.plotOptions"
+                                [yaxis]="chartOptionsPrincipal0.yaxis" [xaxis]="chartOptionsPrincipal0.xaxis"
+                                [legend]="chartOptionsPrincipal0.legend" [colors]="chartOptionsPrincipal0.colors"
+                                [grid]="chartOptionsPrincipal0.grid" [title]="chartOptionsPrincipal0.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" *ngIf="plan">
+                <div class="main-widget col-md-12">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">Avence por mes</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPrincipalMes style="display: block;"
+                                [series]="chartOptionsPrincipalMes.series" [chart]="chartOptionsPrincipalMes.chart"
+                                [dataLabels]="chartOptionsPrincipalMes.dataLabels"
+                                [plotOptions]="chartOptionsPrincipalMes.plotOptions"
+                                [yaxis]="chartOptionsPrincipalMes.yaxis" [xaxis]="chartOptionsPrincipalMes.xaxis"
+                                [legend]="chartOptionsPrincipalMes.legend" [colors]="chartOptionsPrincipalMes.colors"
+                                [grid]="chartOptionsPrincipalMes.grid" [title]="chartOptionsPrincipalMes.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" *ngIf="presupuesto">
+
+                <div class="main-widget col-md-6">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">Presupuesto por periodo</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPresupuesto style="display: block;"
+                                [series]="chartOptionsPresupuesto.series" [chart]="chartOptionsPresupuesto.chart"
+                                [dataLabels]="chartOptionsPresupuesto.dataLabels"
+                                [plotOptions]="chartOptionsPresupuesto.plotOptions"
+                                [yaxis]="chartOptionsPresupuesto.yaxis" [xaxis]="chartOptionsPresupuesto.xaxis"
+                                [legend]="chartOptionsPresupuesto.legend" [colors]="chartOptionsPresupuesto.colors"
+                                [grid]="chartOptionsPresupuesto.grid" [title]="chartOptionsPresupuesto.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-widget col-md-6">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">Presupuesto y saldo</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPresupuesto2 style="display: block;"
+                                [series]="chartOptionsPresupuesto2.series" [chart]="chartOptionsPresupuesto2.chart"
+                                [dataLabels]="chartOptionsPresupuesto2.dataLabels"
+                                [plotOptions]="chartOptionsPresupuesto2.plotOptions"
+                                [labels]="chartOptionsPresupuesto2.labels" [legend]="chartOptionsPresupuesto2.legend"
+                                [colors]="chartOptionsPresupuesto2.colors" [grid]="chartOptionsPresupuesto2.grid"
+                                [title]="chartOptionsPresupuesto2.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="row" *ngIf="presupuesto">
+                <div class="main-widget col-md-12">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">Presupuesto por proceso</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPresupuesto style="display: block;"
+                                [series]="chartOptionsPerspectiva.series" [chart]="chartOptionsPerspectiva.chart"
+                                [dataLabels]="chartOptionsPerspectiva.dataLabels"
+                                [plotOptions]="chartOptionsPerspectiva.plotOptions"
+                                [yaxis]="chartOptionsPerspectiva.yaxis" [xaxis]="chartOptionsPerspectiva.xaxis"
+                                [legend]="chartOptionsPerspectiva.legend" [colors]="chartOptionsPerspectiva.colors"
+                                [grid]="chartOptionsPerspectiva.grid" [title]="chartOptionsPerspectiva.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+            <div class="row" *ngIf="perspectivas">
+
+                <div class="main-widget col-md-6">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">Perspectiva</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPresupuesto style="display: block;"
+                                [series]="chartOptionsPerspectiva2.series" [chart]="chartOptionsPerspectiva2.chart"
+                                [dataLabels]="chartOptionsPerspectiva2.dataLabels"
+                                [plotOptions]="chartOptionsPerspectiva2.plotOptions"
+                                [yaxis]="chartOptionsPerspectiva2.yaxis" [xaxis]="chartOptionsPerspectiva2.xaxis"
+                                [legend]="chartOptionsPerspectiva2.legend" [colors]="chartOptionsPerspectiva2.colors"
+                                [grid]="chartOptionsPerspectiva2.grid" [title]="chartOptionsPerspectiva2.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-widget col-md-6">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">Completado global</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            <apx-chart #chartPresupuesto style="display: block;" [series]="ChartOptionsPers.series"
+                                [chart]="ChartOptionsPers.chart" [labels]="ChartOptionsPers.labels"
+                                [grid]="ChartOptionsPers.grid" [plotOptions]="ChartOptionsPers.plotOptions"
+                                [responsive]="ChartOptionsPers.responsive"></apx-chart>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="row" *ngIf="hallazgos1">
+                <div class="main-widget col-md-12">
+                    <div class="card" style="width: auto !important; height: auto !important;">
+                        <div class="card-header card-header-info"
+                            style="width: auto !important; height: auto !important;">
+                            <h2 class="card-title">Requerimientos y Hallazgos</h2>
+                        </div>
+                        <div class="card-body" style="width: auto !important; height: auto !important;">
+                            <br>
+                            
+                            <apx-chart #chartPresupuesto style="display: block;"
+                                [series]="chartOptionsHallazgo1.series" [chart]="chartOptionsHallazgo1.chart"
+                                [dataLabels]="chartOptionsHallazgo1.dataLabels"
+                                [plotOptions]="chartOptionsHallazgo1.plotOptions"
+                                [yaxis]="chartOptionsHallazgo1.yaxis" [xaxis]="chartOptionsHallazgo1.xaxis"
+                                [legend]="chartOptionsHallazgo1.legend" [colors]="chartOptionsHallazgo1.colors"
+                                [grid]="chartOptionsHallazgo1.grid" [title]="chartOptionsHallazgo1.title">
+                            </apx-chart>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <app-rpt-con-men *ngIf="consolidado"></app-rpt-con-men>
+
+            <app-rpt-por-act *ngIf="actividad"></app-rpt-por-act>
+
+            <app-rpt-de-pre *ngIf="presu"></app-rpt-de-pre>
+
+            <app-rpt-cum-pro *ngIf="cumplimiento"></app-rpt-cum-pro>
+
+            <app-rpt-cau-acc *ngIf="causa"></app-rpt-cau-acc>
+
+            <app-rpt-cau-acc-req *ngIf="causareq"></app-rpt-cau-acc-req>
+
+            <app-rpt-act-exc-gas *ngIf="excesogastos"></app-rpt-act-exc-gas>
+
+        </div>
+    </div>
+</div>

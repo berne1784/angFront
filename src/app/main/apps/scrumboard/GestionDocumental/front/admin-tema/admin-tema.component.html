@@ -1,0 +1,101 @@
+<div class="flex-container" fxFlex="auto" >
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px;">
+        <p-toast position="bottom-center"></p-toast>
+        <div fxLayout="row">
+
+        </div>
+        <div fxLayout="row">
+            <div class="mat-elevation-z4" style="padding: 10px;">
+                <p-toolbar styleClass="p-mb-4">
+                    <ng-template pTemplate="left">
+                        <div fxLayout="row" fxLayoutGap="10px">
+                            <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-success p-mr-2"
+                            (click)="openNew()"></button>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="right">
+
+                    </ng-template>
+                </p-toolbar>
+                <p-table #dt [value]="listTable" selectionMode="single"
+                    [rows]="10" [totalRecords]="totalRecords" [paginator]="true" [(selection)]="selectedObj"
+                    [rowHover]="true" styleClass="p-datatable-responsive-demo"
+                    currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros"
+                    [showCurrentPageReport]="true" [globalFilterFields]="['id','nombre']">
+                    <ng-template pTemplate="caption">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            <h5 class="p-m-0">{{nameTable}}</h5>
+                            <span class="p-input-icon-left">
+                                <i class="pi pi-search"></i>
+                                <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                    placeholder="Buscar..." />
+                            </span>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Id</th>
+                            <th>Nombre</th>
+                            <th></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-doc>
+                        <tr>
+                            <td style="padding: 0px !important;">{{doc.id}}</td>
+                            <td style="padding: 0px !important;">{{doc.nombre}}</td>
+                            <td>
+                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-info p-mr-2" (click)="openEdit(doc)" pTooltip="Editar" tooltipPosition="top" ></button>
+                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-warning" (click)="deleteRegistro(doc)" pTooltip="Eliminar" tooltipPosition="top" ></button>
+                            </td> 
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            En total hay {{doc ? doc.length : 0 }} Temas/Asuntos.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- DIALOG PARA CREACION -->
+
+
+<p-dialog [(visible)]="viewDialog" [style]="{width: '400px'}" header="{{isEdit ? 'Editar' : 'Nuevo'}}" [modal]="true"
+    styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <div fxLayout="column" fxLayoutAlign="space-around  stretch">
+            <div fxLayout="colum" fxLayoutGap="10px" [formGroup]="form1"  >             
+                <div>
+                    <label for="fecha_contrato">Tema / Asunto</label>
+                    <input type="text" pInputText id="tipologia" [(ngModel)]="registro.nombre" formControlName="name" style="text-transform: uppercase;"
+                        required autofocus />
+                    <small class="p-error" *ngIf="!name">Nombre es requerida.</small>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="{{isEdit ? 'Editar' : 'Guardar'}}" icon="pi pi-check"
+            (click)="save()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialog()"></button>
+    </ng-template>
+</p-dialog>
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE</div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;" >
+        </div>
+    </div>
+</p-blockUI>
+
+<p-confirmDialog icon="pi pi-exclamation-triangle"></p-confirmDialog>

@@ -1,0 +1,528 @@
+<!-- BOARDS -->
+<div id="boards" class="fuse-navy" style="background-color: white !important; "  fxLayout="column" fxLayoutAlign="start center" fxFlex>
+    <p-toast position="bottom-center"></p-toast>
+
+    <div class="board-list" fxFlex="0 0 auto" fxLayout="row wrap" fxLayoutAlign="center center" 
+    [@animateStagger]="{value:'50'}">
+        <!-- BOARD -->
+        <div class="board-list-item" *ngFor="let board of padre" style="background-color: #0064bf;" 
+                (click)="cambio(board)"
+                fxLayout="column" fxLayoutAlign="center center"
+                [@animate]="{value:'*',params:{y:'100%'}}" >
+            
+                <mat-icon class="s-56" *ngIf='board.image=="" '>{{board.icon}}</mat-icon> 
+            <img src='{{board.image}}' style="height: 50%;" alt="" *ngIf='board.image!="" '>
+            <div class="board-name" style="margin: -10px;"  >{{board.name}}</div>
+            
+        </div>
+        <!-- / BOARD -->
+    </div>
+</div>
+
+<p-dialog [(visible)]="docDialog" [style]="{width: '750px'}" header="Documentos" [modal]="true" styleClass="p-fluid" (onHide)="onHide($event)">
+    <ng-template pTemplate="content">
+        <p-tabView [(activeIndex)]="index" (onChange)="handleChange($event)">
+            <p-tabPanel header="DOCUMENTO">
+                <div fxLayout="column" fxLayoutAlign="space-around  ">
+                    <div fxLayout="row" fxLayoutGap="10px" *ngIf="isNewVersion">
+                        <div>
+                            <label for="document">Número Documento</label>
+                            <input type="text"  pInputText [(ngModel)]="numero_documento" required autofocus />
+                        </div>
+                        <div>
+
+                        </div>
+                        <div>
+                            <button pButton class="p-button-primary" label="Buscar" style="top: 22px;" icon="pi pi-check"  (click)="searchDocument()"></button>
+                        </div>
+                    </div>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="50" *ngIf="isNew">
+                            <label for="fecha_vencimiento">* Fecha Documento</label>
+                            <p-calendar  appendTo="body" [disabled]="readOnly" readonly="readOnly" inputId="fecha_documento"  [(ngModel)]="document.FECHA_DOCUMENTO" dateFormat="dd/mm/yy" showButtonBar="true" required autofocus></p-calendar>
+                            <small class="p-error" *ngIf="submitted && !document.FECHA_DOCUMENTO">Fecha de Documento es requerida.</small>
+                        </div>
+                        <div fxFlex="50" *ngIf="!isNewVersion">
+                            <label for="numero_documento">Número Documento</label>
+                            <input type="text" readonly="true" pInputText id="numero_documento" [(ngModel)]="document.NUM_DOCUMENTO" required/>
+                        </div>
+                    </div>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="75">
+                            <label for="document">Escoja el Flujo</label>
+                            <input type="text"  pInputText [(ngModel)]="nombre_flujo" required autofocus [readonly]="!checkedDoc"/>
+                            <small class="p-error" *ngIf="submitted && (!nombre_flujo && checkedDoc && checkedAuth)">Nombre de flujo es requerido.</small>
+                        </div>
+                        <div fxFlex="25">
+                            <button pButton class="p-button-primary" label="Buscar" style="top: 22px;" icon="pi pi-check" (click)="op.toggle($event)"></button>
+                            <div #actualTarget></div>
+                        </div>
+                    </div>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="25">
+                            <label for="codigo_proceso">* Tipo Documento</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="nombre" (onChange)="onChangeTipoDoc($event)" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="selectedTipDoc" inputId="tipo_documento" [options]="listTipoDoc" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <small class="p-error" *ngIf="submitted && !selectedTipDoc">Tipo de Documento es requerido.</small>
+                        </div>
+                        
+                        <div fxFlex="75">
+                            <label for="codigo_tema">* Nombre</label>
+                            <input type="text" [readonly]="readOnly" pInputText id="asunto" (blur)="onBlurSecuencia()" [(ngModel)]="document.ASUNTO"  placeholder="Ingrese un nombre" required/>
+                            <small class="p-error" *ngIf="submitted && !document.ASUNTO">Nombre es requerido.</small>
+                        </div>
+                    </div>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="25">
+                            <label for="codigo_proceso">Proceso</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="name" optionValue="id" (onChange)="onChangeProceso($event)" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="10" filter="true" [(ngModel)]="document.ID_PROCESO" inputId="codigo_proceso" [options]="listProcesos" placeholder="Seleccionar" lazy="true" required >
+                            </p-dropdown>
+                            <small class="p-error" *ngIf="submitted && !document.ID_PROCESO">Proceso es requerido.</small>
+                        </div>
+                        <div fxFlex="25" *ngIf="document.ID_PROCESO == 'JEF'">
+                            <label for="codigo_sucursal">Agencias/Ventanillas</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="NOMBRE" optionValue="ID" (onChange)="onChangeAgencia($event)" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="document.ID_SUCURSAL" inputId="codigo_sucursal" [options]="listOficinas" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                        </div>
+                        <div fxFlex="25">
+                            <label for="codigo_proceso">División</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="name" optionValue="id"  emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="10" filter="true" [(ngModel)]="document.ID_SUBPROCESO" inputId="codigo_division" [options]="listDivision" placeholder="Seleccionar Subproceso" lazy="true" >
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted && !document.ID_SUBPROCESO">Proceso es requerido.</small> -->
+                        </div>
+                        <div fxFlex="25">
+                            <label for="secuencia">Secuencia</label>
+                            <input type="text" [readonly]="false" pInputText id="secuencia" (blur)="onBlurSecuencia()" [(ngModel)]="document.SECUENCIA" placeholder="Secuencia Generada Automaticamente" required/>
+                        </div>
+                        <div fxFlex="25">
+                            <label for="secuencia">Versión actual</label>
+                            <input *ngIf="isNewVersion" type="text" readonly="true" pInputText [(ngModel)]="document.VERSION_COMPLETA" required autofocus />
+                            <input *ngIf="!isNewVersion" type="text" [readonly]="true" pInputText id="version" (blur)="onBlurSecuencia()" [(ngModel)]="document.VERSION" placeholder="Versión Actual" required/>
+                        </div>
+                    </div>
+                    <p-divider *ngIf="mostrarLibro"></p-divider>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="50" *ngIf="mostrarLibro">
+                            <label for="document">Libro</label>
+                            <input type="text" [readonly]="readOnly" pInputText id="libro" [(ngModel)]="document.LIBRO" placeholder="Indique el libro en donde se encuentra" required />
+                        </div>
+                    </div>
+                    <p-divider></p-divider>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="100">
+                            <label for="observaciones">Observaciones</label>
+                            <textarea id="observaciones" [rows]="3" [cols]="30" pInputTextarea autoResize="autoResize" [(ngModel)]="document.RESUMEN" required></textarea>
+                            <small class="p-error" *ngIf="submitted && !document.RESUMEN">Observaciones es requerido.</small>
+                        </div>
+                    </div>
+                    <p-divider></p-divider>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="50">
+                            <label for="codigo_permisos">Permisos</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="nombre" (onChange)="onChangePermisos($event)" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="selectedPermiso" inputId="codigo_permisos" [options]="listPermisosTmp" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <small class="p-error" *ngIf="submitted && !selectedPermiso">Permisos es requerido.</small>
+                        </div>
+                    </div>
+                    <p-divider></p-divider>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="100">
+                            <p-panel [toggleable]="false" [collapsed]="!checkedAuth" >
+                                <ng-template pTemplate="header">
+                                    <div fxLayout="row" fxLayoutGap="10px">
+                                        <label>AUTORIZACIONES</label>
+                                        <p-inputSwitch [(ngModel)]="checkedAuth" [disabled]="(selectedTipDoc.exige_flujo == 'S' || disableAddBtn || estado_tmp == '')"></p-inputSwitch>
+                                    </div>
+                                </ng-template>
+                                <div fxLayout="row" fxLayoutGap="10px">
+                                    <div fxFlex="30">
+                                        <div fxLayout="column" fxLayoutGap="10px">
+                                            <div fxFlex="100">
+                                                <label for="codigo_permisos">Tipo</label>
+                                                <p-dropdown appendTo="body" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="selectedTipoAuth" inputId="codigo_tipoAuth" [options]="listTipoAuth" placeholder="Seleccionar" lazy="true" required>
+                                                </p-dropdown>
+                                            </div>
+                                            <div fxFlex="100">
+                                                <label for="codigo_permisos">Usuario Flujo</label>    
+                                                <p-dropdown  optionLabel="name" appendTo="body" emptyFilterMessage="Sin resultados" inputId="usuario" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedUser" [options]="listUsers" placeholder="Seleccionar" lazy="true" required></p-dropdown>
+                                            </div>  
+                                            <div fxFlex="100">
+                                                <label for="codigo_permisos">Responsable de</label>    
+                                                <p-dropdown  appendTo="body" emptyFilterMessage="Sin resultados" inputId="responsable" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedresponsableDe" [options]="listResponsable" placeholder="Seleccionar" lazy="true" required></p-dropdown>
+                                            </div>      
+                                            <div fxFlex="100"> 
+                                                <button [disabled] = "disableAddBtn"  pButton class="p-button-primary" label="Añadir" icon="pi pi-check" (click)= "addFlujo()"></button>
+                                            </div>    
+                                        </div>                          
+                                    </div>  
+                                    <div fxFlex="70">
+                                        <p-orderList #orderlist controlsPosition="right" [value]="listFlow" [disabled]="selectedTipDoc.exige_flujo != 'S'" [dragdrop]="selectedTipDoc.exige_flujo == 'S'" (onReorder)="onReorder('')">
+                                            <ng-template let-flow pTemplate="item">
+                                                <div fxFlex="100">
+                                                    <div fxFlex="25">
+                                                        {{flow.nivel}}                
+                                                    </div>
+                                                    <div fxFlex="30">
+                                                        {{flow.rol}}       
+                                                    </div>
+                                                    <div fxFlex="25">
+                                                        {{flow.usuario_nivel}}
+                                                    </div>
+                                                    <div fxFlex="5">
+                                                        <span *ngIf="selectedTipoAuth == '1'" class="pi pi-caret-down" style="font-size: 2rem"></span>
+                                                        <span *ngIf="selectedTipoAuth == '2'" class="pi pi-sort" style="font-size: 2rem"></span>
+                                                    </div>
+                                                    <p-divider layout="vertical" *ngIf="selectedTipDoc.exige_flujo == 'S'"></p-divider>
+                                                    <div fxFlex="15" *ngIf="selectedTipDoc.exige_flujo == 'S'">
+                                                        <button style="z-index: 99999;" pButton pRipple icon="pi pi-trash" class="p-button-danger p-button-sm" (click)="deleteFile(flow)"></button>
+                                                    </div>  
+                                                </div>
+                                            </ng-template>
+                                        </p-orderList>
+                                    </div>
+                                </div>  
+                            </p-panel>
+                        </div>
+                    </div>
+                </div>
+            </p-tabPanel>
+            <p-tabPanel header="PROTECCIÓN Y ALMACENAMIENTO">
+                <div fxLayout="column" fxLayoutAlign="space-around  ">
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="100" *ngIf="isNew">
+                            <label for="fecha_vencimiento">Almacenamiento digital: </label>
+                            <input type="text" [readonly]="false" pInputText id="alm_dig" [(ngModel)]="ProAlm.ALM_DIG" required/>
+                            <!-- <small class="p-error" *ngIf="submitted && !ProAlm.FECHA_DOCUMENTO">Fecha de Documento es requerida.</small> -->
+                        </div>
+                    </div>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="100">
+                            <label for="numero_documento">Almacenamiento físico: </label>
+                            <input type="text" [readonly]="false" pInputText id="alm_fis" [(ngModel)]="ProAlm.ALM_FIS" required/>
+                        </div>
+                    </div>
+                    <div fxLayout="row" fxLayoutGap="10px" fxLayoutAlign="center center" >
+                        <div fxFlex="35">
+                            <label for="codigo_proceso">Protección de Registros</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedProtectReg" inputId="ProtReg" [options]="listProtectReg" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                        <div fxFlex="30">
+                            <label for="codigo_proceso">Ubicación de protección</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedUbiProtect" inputId="UbiProt" [options]="listUbiProtect" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                        <div fxFlex="35">
+                            <label for="codigo_proceso">Tiempo de retención</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedTieRet" inputId="TieRet" [options]="listTieRet" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                    </div>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="100">
+                            <label for="codigo_proceso">Disposición Final</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedDispFin" inputId="DispFin" [options]="listDispFin" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                    </div>
+                    <p-divider *ngIf="selectedTipDoc.id == 5"></p-divider>
+                    <div *ngIf="selectedTipDoc.id == 5" fxLayout="row" fxLayoutGap="10px" fxLayoutAlign="center center" >
+                        <div fxFlex="35">
+                            <label for="codigo_proceso">Identificación del proceso</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedIdentProce" inputId="IdentProce" [options]="listIdentProce" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                        <div fxFlex="30">
+                            <label for="codigo_proceso">¿Qué genera el proceso?</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedGenPro" inputId="GenPro" [options]="listGenPro" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                        <div fxFlex="35">
+                            <label for="codigo_proceso">Tipo de cliente</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedTIpCli" inputId="TipCli" [options]="listTIpCli" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                    </div>
+                    <div *ngIf="selectedTipDoc.id == 5" fxLayout="row" fxLayoutGap="10px" fxLayoutAlign="center center" >
+                        <div fxFlex="50">
+                            <label for="codigo_proceso">Tipo de proceso</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedTipPro" inputId="TipPro" [options]="listTipPro" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                        <div fxFlex="50">
+                            <label for="codigo_proceso">Línea de Negocio</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedLinNeg" inputId="LinNeg" [options]="listLinNeg" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                    </div>
+                </div>
+            </p-tabPanel>
+        </p-tabView>
+    </ng-template>
+    
+    <ng-template pTemplate="footer">
+        <button *ngIf="index==1 && !isNewVersion" pButton class="p-button-primary" label="Guardar Documento" icon="pi pi-check"  (click)="saveUploadDocument()"></button>
+        <button *ngIf="index==1 && isNewVersion" [disabled] = "numero_documento == ''" pButton class="p-button-primary" label="Guardar Versión" icon="pi pi-check"  (click)="saveUploadDocument()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialog()"></button>
+    </ng-template>
+</p-dialog>
+
+<p-dialog [(visible)]="docDialogPermisos" [style]="{width: '700px'}" header="Permisos Adicionales" [modal]="true" styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <div class="card">  
+            <p-table [value]="listPermisosCargos" selectionMode = "multiple" [(selection)]="selectedPermisosCargos" dataKey="id_cargo">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th style="width: 3rem">
+                            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                        </th>
+                        <th>Id</th>
+                        <th>Cargos</th>
+
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-cargo>
+                    <tr>
+                        <td>
+                            <p-tableCheckbox [value]="cargo"></p-tableCheckbox>
+                        </td>
+                        <td>{{cargo.id_cargo}}</td>
+                        <td>{{cargo.nombre}}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </ng-template>
+    
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="Seleccionar Cargos" icon="pi pi-check"  (click)="hideDialogPermisosCargos()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialogPermisosCargos()"></button>
+    </ng-template>
+</p-dialog>
+
+<p-dialog [(visible)]="docDialogNV" [style]="{width: '715px'}" style="background: red;" header="NUEVA VERSION" [modal]="true" styleClass="p-fluid">
+    <ng-template pTemplate="content" >
+        <p-tabView [(activeIndex)]="index">
+            <p-tabPanel header="Ingresar Datos">
+                <div fxLayout="column" fxLayoutAlign="space-around  ">
+                    <div fxLayout="row" fxLayoutGap="10px" >
+                        <div>
+                            <label for="document">Número Documento</label>
+                            <input type="text"  pInputText [(ngModel)]="numero_documento" required autofocus />
+                        </div>
+                        <div>
+
+                        </div>
+                        <div>
+                            <button pButton class="p-button-primary" label="Buscar" style="top: 22px;" icon="pi pi-check"  (click)="searchDocument()"></button>
+                        </div>
+                    </div>
+                    <p-divider></p-divider>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="25">
+                            <label for="codigo_proceso">Procesos</label>
+                            <p-dropdown  appendTo="body" [disabled]="true"  [readonly]="true" optionLabel="name" optionValue="id" (onChange)="onChangeProceso($event)" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="document.ID_PROCESO" inputId="codigo_proceso" [options]="listProcesos" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!--<small class="p-error" *ngIf="submitted && !doc.ID_PROCESO">Proceso es requerido.</small>-->
+                        </div>
+                        <div fxFlex="25" *ngIf="document.ID_PROCESO == 'JEF'">
+                            <label for="codigo_sucursal">Agencias/Ventanillas</label>
+                            <p-dropdown  appendTo="body" [readonly]="true" optionLabel="NOMBRE" optionValue="ID" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="document.ID_SUCURSAL" inputId="codigo_sucursal" [options]="listOficinas" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                        </div>
+                        <div fxFlex="25">
+                            <label for="codigo_proceso">Tipo Documento</label>
+                            <p-dropdown  appendTo="body" [readonly]="true" optionLabel="nombre" optionValue="id" (onChange)="onChangeTipoDoc($event)" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="document.ID_TIPODOCUMENTO" inputId="document.ID_TIPODOCUMENTO" [options]="listTipoDoc" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!--<small class="p-error" *ngIf="submitted && !doc.ID_PROCESO">Tipo de Documento es requerido.</small>-->
+                        </div>
+                        <div fxFlex="25">
+                            <label for="codigo_proceso">Documento Específico</label>
+                            <p-dropdown  appendTo="body" [readonly]="true" optionLabel="nombre" optionValue="id" (onChange)="onChangeProceso($event)" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="document.ID_DOC_ESPECIFICO" inputId="document_especifico" [options]="listDocEspTmp" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!--<small class="p-error" *ngIf="submitted && !doc.ID_PROCESO">Documento Especifico es requerido.</small>-->
+                        </div>
+                    </div>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="25">
+                            <label for="document">Libro</label>
+                            <input type="text" readonly="true" pInputText [(ngModel)]="document.LIBRO" required autofocus />
+                        </div>
+                        <div fxFlex="22">
+                            <label for="document">Versión Actual</label>
+                            <input type="text" readonly="true" pInputText [(ngModel)]="document.VERSION_COMPLETA" required autofocus />
+                        </div>
+                        <div fxFlex="26">
+                            <label for="tipo_version">Tipo Versión</label>
+                            <p-dropdown appendTo="body" [(ngModel)]="selectedTipoVersion" inputId="tipo_version" [options]="listTipoVersion" placeholder="Seleccionar" [virtualScroll]="false" required>
+                                <ng-template let-option pTemplate="item">
+                                    {{option.label}}
+                                </ng-template>
+                            </p-dropdown>
+                            <small class="p-error" *ngIf="submitted && !selectedTipoVersion">Tipo versión es requerido.</small>
+                        </div>
+                        <div fxFlex="27">
+                            <label for="codigo_permisos">Permisos</label>
+                        <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="nombre" (onChange)="onChangePermisos($event)" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="selectedPermiso" inputId="codigo_permisos" [options]="listPermisosTmp" placeholder="Seleccionar" lazy="true" required>
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="submitted && !selectedPermiso">Permisos es requerido.</small>
+                        </div>
+                    </div>
+                    <p-divider></p-divider>
+
+                    <div fxLayout="row" fxLayoutGap="10px" fxFlex="100" >
+                        <div fxFlex="25">
+                            <label for="fecha_vencimiento">Fecha Documento</label>
+                            <p-calendar  appendTo="body" inputId="fecha_documento"  [(ngModel)]="document.FECHA_DOCUMENTO" dateFormat="dd/mm/yy" showButtonBar="true" required></p-calendar>
+                            <small class="p-error" *ngIf="submitted && !document.FECHA_DOCUMENTO">Fecha de Documento es requerida.</small>
+                        </div>
+
+                        <div fxFlex="75">
+                            <label for="tema">Tema / Asunto</label>
+                            <input type="text" pInputText [(ngModel)]="document.ASUNTO" required autofocus />
+                            <small class="p-error" *ngIf="submitted && !document.ASUNTO">Tema/Asunto es requerido.</small>
+                        </div>
+
+                    </div>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="100">
+                            <label for="observaciones">Resumen General</label>
+                            <textarea id="observaciones" [rows]="5" [cols]="30" pInputTextarea autoResize="autoResize" [(ngModel)]="document.RESUMEN" required autofocus></textarea>                   
+                        </div>
+                    </div>
+                </div>
+                <small class="p-error" *ngIf="submitted && !document.RESUMEN">Resumen es requerido.</small>
+            </p-tabPanel>
+            <p-tabPanel header="PROTECCIÓN Y ALMACENAMIENTO">
+                <div fxLayout="column" fxLayoutAlign="space-around  ">
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="100" *ngIf="isNew">
+                            <label for="alm_dig">Almacenamiento digital: </label>
+                            <input type="text" readonly="false" pInputText id="alm_dig" [(ngModel)]="ProAlm.ALM_DIG" required/>
+                            <!-- <small class="p-error" *ngIf="submitted && !ProAlm.FECHA_DOCUMENTO">Fecha de Documento es requerida.</small> -->
+                        </div>
+                    </div>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="100">
+                            <label for="alm_fis">Almacenamiento físico: </label>
+                            <input type="text" readonly="false" pInputText id="alm_fis" [(ngModel)]="ProAlm.ALM_FIS" required/>
+                        </div>
+                    </div>
+                    <div fxLayout="row" fxLayoutGap="10px" fxLayoutAlign="center center" >
+                        <div fxFlex="35">
+                            <label for="ProtReg">Protección de Registros</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedProtectReg" inputId="ProtReg" [options]="listProtectReg" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                        <div fxFlex="30">
+                            <label for="UbiProt">Ubicación de protección</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedUbiProtect" inputId="UbiProt" [options]="listUbiProtect" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                        <div fxFlex="35">
+                            <label for="TieRet">Tiempo de retención</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedTieRet" inputId="TieRet" [options]="listTieRet" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                    </div>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div fxFlex="100">
+                            <label for="DispFin">Disposición Final</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedDispFin" inputId="DispFin" [options]="listDispFin" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                    </div>
+                    <p-divider *ngIf="selectedTipDoc.id == 5"></p-divider>
+                    <div *ngIf="selectedTipDoc.id == 5" fxLayout="row" fxLayoutGap="10px" fxLayoutAlign="center center" >
+                        <div fxFlex="35">
+                            <label for="IdentProce">Identificación del proceso</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedIdentProce" inputId="IdentProce" [options]="listIdentProce" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                        <div fxFlex="30">
+                            <label for="GenPro">¿Qué genera el proceso?</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedGenPro" inputId="GenPro" [options]="listGenPro" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                        <div fxFlex="35">
+                            <label for="TipCli">Tipo de cliente</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedTIpCli" inputId="TipCli" [options]="listTIpCli" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                    </div>
+                    <div *ngIf="selectedTipDoc.id == 5" fxLayout="row" fxLayoutGap="10px" fxLayoutAlign="center center" >
+                        <div fxFlex="50">
+                            <label for="TipPro">Tipo de proceso</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedTipPro" inputId="TipPro" [options]="listTipPro" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                        <div fxFlex="50">
+                            <label for="LinNeg">Línea de Negocio</label>
+                            <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="label" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="SelectedLinNeg" inputId="LinNeg" [options]="listLinNeg" placeholder="Seleccionar" lazy="true" required>
+                            </p-dropdown>
+                            <!-- <small class="p-error" *ngIf="submitted">Tipo de Documento es requerido.</small> -->
+                        </div>
+                    </div>
+                </div>
+            </p-tabPanel>
+        </p-tabView>
+
+    </ng-template>
+    
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="Registrar Versión" icon="pi pi-check"  (click)="saveUploadVersion()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialogNV()"></button>
+    </ng-template>
+</p-dialog>
+
+<p-overlayPanel #op [dismissable]="true"  [showCloseIcon]="true">
+    <ng-template pTemplate>
+        <p-table [value]="flujosDocumentos" selectionMode="single" dataKey="num_documento" responsiveLayout="scroll" (onRowSelect)="onRowSelect($event)" (onRowUnselect)="onRowUnselect($event)" [(selection)]="selectedDocumento">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Nombre</th>
+                </tr>
+                <tr>
+                    <th>
+                        <p-columnFilter type="text" field="nombre"></p-columnFilter>
+                    </th>
+                </tr> 
+            </ng-template>
+            <ng-template pTemplate="body" let-product>
+                <tr  [pSelectableRow]="product">
+                    <td>{{product.NOMBRE}}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </ng-template>
+</p-overlayPanel>
+
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE</div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;" >
+        </div>
+    </div>
+</p-blockUI>
+
+<p-confirmDialog [style]="{width: '450px'}" icon="pi pi-exclamation-triangle"></p-confirmDialog>

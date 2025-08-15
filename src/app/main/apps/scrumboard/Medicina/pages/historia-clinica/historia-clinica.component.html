@@ -1,0 +1,188 @@
+<div fxLayout="row" fxLayout.xs="column">
+    <div fxFlex="10" fxLayout="column" fxLayoutAlign="center center">
+        <button pButton type="button" label="Regresar" icon="pi pi-undo" iconPos="left"
+                [routerLink]="['/boards/60/pacientes']">
+        </button>
+    </div>
+    <div fxFlex="80" fxLayout="column" fxLayoutAlign="center center">
+        <h1 style="color: #0078c1;">Historia Clínica</h1>
+    </div>
+    <div fxFlex="10" fxLayout="column" fxLayoutAlign="center center">
+        <button pButton type="button" label="Ingreso" icon="pi pi-plus"
+                iconPos="left" class="p-button-warning"
+                *ngIf="paciente"
+                [routerLink]="['/boards/60/pacientes/ingreso',paciente?.CodigoEmpleado]">
+        </button>
+    </div>
+</div>
+<div fxLayout="row" fxLayoutGap="40px" fxLayout.xs="column" *ngIf="blocked==false">
+    <div fxFlex="100" fxLayout="column" [formGroup]="datosGenForm">
+        <p-panel header="Datos Generales" [toggleable]="true">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around">
+                
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="identificacion">Identificación:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="identificacion" formControlName="NumeroIdentificacion"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="apellidos">Apellidos:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="apellidos" formControlName="Apellidos"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="nombres">Nombres:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="nombres" formControlName="Nombres"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="fecha_nacimiento">Fecha Nacimiento:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="fecha_nacimiento" formControlName="FechaNacimiento"/>
+                    </div>
+                </div>
+                
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="tipo_sangre">Tipo Sangre:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="tipo_sangre" formControlName="TipoSangre"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="estado_civil">Estado Civil:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="estado_civil" formControlName="EstadoCivil"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="genero">Genero:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="genero" formControlName="Genero"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="nacionalidad">Nacionalidad:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="nacionalidad" formControlName="Nacionalidad"/>
+                    </div>
+                </div>
+                
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="proceso">Proceso:</label>
+                        <input type="text" readonly="true" pInputText 
+                            id="proceso" formControlName="Departamento"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="cargo">Cargo:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="cargo" formControlName="Cargo"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="fecha_ingreso">Fecha Ingreso:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="fecha_ingreso" formControlName="FechaIngreso"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="lugar_nacimiento">Lugar Nacimiento:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="lugar_nacimiento" formControlName="LugarNacimiento"/>
+                    </div>
+                </div>
+                
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="33">
+                        <label for="lugar_residencia">Lugar Residencia:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="lugar_residencia" formControlName="LugarResidencia"/>
+                    </div>
+                    <div fxFlex="33">
+                        <label for="calle_principal">Calle Principal:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="calle_principal" formControlName="CallePrincipal"/>
+                    </div>
+                    <div fxFlex="33">
+                        <label for="calle_secundaria">Calle Secundaria:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="calle_secundaria" formControlName="CalleSecundaria"/>
+                    </div>
+                </div>
+
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="numero_casa">Numero Casa:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="numero_casa" formControlName="NumeroCasa"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="sector">Sector:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="sector" formControlName="Sector"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="barrio">Barrio:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="barrio" formControlName="Barrio"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="referencia">Referencia:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="referencia" formControlName="Referencia"/>
+                    </div>
+                </div>
+
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="convencional">Convencional:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="convencional" formControlName="Convencional"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="celular">Celular:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="celular" formControlName="Celular"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="celular2">Celular 2:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="celular2" formControlName="Celular2"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="email">Email:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="email" formControlName="Email"/>
+                    </div>
+                </div>
+
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="33">
+                        <label for="tipo_discapacidad">Tipo Discapacidad:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="tipo_discapacidad" formControlName="TipoDiscapacidad"/>
+                    </div>
+                    <div fxFlex="33">
+                        <label for="porcentaje_discapacidad">Porcentaje Discapacidad:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="porcentaje_discapacidad" formControlName="PorcentajeDiscapacidad"/>
+                    </div>
+                    <div fxFlex="33">
+                        <label for="nro_carnet_conadis">Nro Carnet Conadis:</label>
+                        <input type="text" readonly="true" pInputText 
+                                id="nro_carnet_conadis" formControlName="NroCarnetConadis"/>
+                    </div>
+                </div>
+            </div>
+        </p-panel>
+    </div>
+</div>
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE</div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;" >
+        </div>
+    </div>
+</p-blockUI>
+
+<p-confirmDialog></p-confirmDialog>

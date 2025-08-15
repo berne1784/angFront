@@ -1,0 +1,216 @@
+<div class="overlay" *ngIf="bloquearboton">
+
+    <div class="spinner ">
+        <img src="../../../../../../assets/images/backgrounds/loader.gif" />
+    </div>
+
+</div>
+<div class="mat-sidenav-container" style="overflow-y: scroll !important;" *ngIf="!bloquearboton">
+    <mat-accordion>
+        <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    Queja Ingresada:
+                </mat-panel-title>
+                <mat-panel-description>
+                    {{datafromlocal.id_queja_cabecera}} <textarea [(ngModel)]="datafromlocal.descripcion_queja" class="editable-textarea" 
+                                                                    (keydown)="detenerPropagacion($event)" size="100%">
+                                                        </textarea>                                                                     
+                </mat-panel-description>
+            </mat-expansion-panel-header>
+            <div>
+                <label class="etiquetas">
+                    Código socio:
+                </label>
+                <h3> {{datafromlocal.codigo_socio}} </h3>
+            </div>
+            <div>
+                <label class="etiquetas">
+                    Identificación:
+                </label>
+                <h3> {{datafromlocal.identificacion}} </h3>
+            </div>
+            <div>
+                <label class="etiquetas">
+                    Nombre de la persona que presenta la queja:
+                </label>
+                <h3> {{datafromlocal.nombres}} </h3>
+            </div>
+            <div>
+                <label class="etiquetas">
+                    Celular:
+                </label>
+                <h3> {{datafromlocal.celular}} </h3>
+            </div>
+            <div>
+                <label class="etiquetas">
+                    Email:
+                </label>
+                <h3> {{datafromlocal.email}} </h3>
+            </div>
+            <div>
+                <label class="etiquetas">
+                    Fecha de Ingreso:
+                </label>
+                <h3> {{datafromlocal.fecha_queja}} </h3>
+            </div>
+            <div>
+                <label class="etiquetas">
+                    Servicio:
+                </label>
+                <h3> {{datafromlocal.servicio}} </h3>
+            </div>
+            <div *ngIf="datafromlocal.id_servicio == 'VEN' || datafromlocal.id_servicio == 'BDS'">
+                <label class="etiquetas">
+                    Persona atendió:
+                </label>
+                <h3> {{datafromlocal.persona_atendio}} </h3>
+            </div>
+            <div *ngIf="datafromlocal.id_servicio == 'VEN' || datafromlocal.id_servicio == 'BDS'">
+                <label class="etiquetas">
+                    Sucursal queja:
+                </label>
+                <h3> {{datafromlocal.codigo_sucursal_ing}} </h3>
+            </div>
+            <div *ngIf="datafromlocal.id_servicio == 'TDV'">
+                <label class="etiquetas">
+                    Tipo tarjeta:
+                </label>
+                <h3> {{datafromlocal.tipo_tarjeta}} </h3>
+            </div>
+            <div *ngIf="datafromlocal.id_servicio == 'TDV' || datafromlocal.id_servicio == 'ATM'">
+                <label class="etiquetas">
+                    Fecha transacción:
+                </label>
+                <h3> {{datafromlocal.fecha_tran}} </h3>
+            </div>
+            <div *ngIf="datafromlocal.id_servicio == 'TDV' || datafromlocal.id_servicio == 'ATM'">
+                <label class="etiquetas">
+                    Número tarjeta:
+                </label>
+                <h3> {{datafromlocal.num_tarjeta}} </h3>
+            </div>
+            <div *ngIf="datafromlocal.id_servicio == 'TDV' || datafromlocal.id_servicio == 'ATM'">
+                <label class="etiquetas">
+                    Causa queja:
+                </label>
+                <h3> {{datafromlocal.causa_queja}} </h3>
+            </div>
+            <div *ngIf="datafromlocal.id_servicio == 'TDV'">
+                <label class="etiquetas">
+                    País transacción:
+                </label>
+                <h3> {{datafromlocal.pais_tran}} </h3>
+            </div>
+            <div *ngIf="datafromlocal.id_servicio == 'TDV'">
+                <label class="etiquetas">
+                    Nombre del establecimiento/plataforma digital:
+                </label>
+                <h3> {{datafromlocal.establecimiento_tran}} </h3>
+            </div>
+            <div *ngIf="datafromlocal.id_servicio == 'ATM'">
+                <label class="etiquetas">
+                    Nombre/Ubicación del ATM:
+                </label>
+                <h3> {{datafromlocal.ubicacion_atm}} </h3>
+            </div>
+            <div *ngIf="datafromlocal.id_servicio == 'TDV' || datafromlocal.id_servicio == 'ATM'">
+                <label class="etiquetas">
+                    Valor transacción:
+                </label>
+                <h3> {{datafromlocal.valor_tran}} </h3>
+            </div>
+            <div>
+                <label class="etiquetas">
+                    Usuario Ingreso:
+                </label>
+                <h3> {{datafromlocal.usuario}} </h3>
+            </div>
+            <div>
+                <label class="etiquetas">
+                    Usuario Agencia:
+                </label>
+                <h3> {{datafromlocal.usuario_agencia}} </h3>
+            </div>
+        </mat-expansion-panel>
+    </mat-accordion>
+
+    <!-- <label class="etiquetas">
+        Queja que se esta asignando responsable:
+    </label>
+
+    <h2> {{datafromlocal.id_queja_cabecera}} - {{datafromlocal.descripcion_queja}}</h2> -->
+
+    <div class="centersteep">
+
+        <!-- HORIZONTAL STEPPER EXAMPLE -->
+        <mat-horizontal-stepper class="mat-elevation-z4" [linear]="true">
+
+            <mat-step [stepControl]="horizontalStepperStep1">
+
+                <form fxLayout="column" [formGroup]="horizontalStepperStep1">
+
+                    <ng-template matStepLabel>ASIGNACIÓN DEL RESPONSABLE</ng-template>
+
+                    <div fxFlex="1 0 auto" fxLayout="column">
+
+                        <ng-template matStepLabel>INGRESO DE LA QUEJA</ng-template>
+                        <mat-form-field appearance="outline" style fxFlex="40">
+                            <mat-label>Reponsable del Proceso:</mat-label>
+                            <mat-select [(value)]="tipoprocesoelected" (selectionChange)="changeProceso($event)">
+                                <mat-option *ngFor="let obj of listproceso" [value]="obj.id_proceso">
+                                    {{obj.nombre}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error>Campo Requerido</mat-error>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" style fxFlex="40" *ngIf="agencia">
+                            <mat-label>Asignar Agencia:</mat-label>
+                            <mat-select [(value)]="sucursalselected">
+                                <mat-option *ngFor="let obj of listsucursales" [value]="obj.codigo">
+                                    {{obj.nombre}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error>Campo Requerido</mat-error>
+                        </mat-form-field>
+
+                        <br>
+                        <div>
+                            <mat-form-field appearance="outline" fxFlex="50">
+                                <mat-label>Queja Similar:</mat-label>
+                                <mat-select [(value)]="quejasimilar">
+                                    <mat-option *ngFor="let obj of listSiNO" [value]="obj.val">
+                                        {{obj.des}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" fxFlex="50" style="padding-left: 20px;">
+                                <mat-label>Pontencialmente podría ocurrir:</mat-label>
+                                <mat-select [(value)]="quejaocurrir">
+                                    <mat-option *ngFor="let obj of listSiNO" [value]="obj.val">
+                                        {{obj.des}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                    </div>
+
+                    <div fxLayout="row" fxLayoutAlign="center center">
+
+                        <button mat-raised-button type="button" color="accent" (click)="finishHorizontalStepper()">
+                            Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </mat-step>
+
+        </mat-horizontal-stepper>
+
+
+    </div>
+</div>

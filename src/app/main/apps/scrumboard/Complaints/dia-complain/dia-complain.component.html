@@ -1,0 +1,94 @@
+<div class="overlay" *ngIf="bloquearboton">
+    <div class="spinner ">
+        <img src="../../../../../../assets/images/backgrounds/loader.gif" />
+    </div>
+</div>
+
+<div class="mat-sidenav-container" *ngIf="!bloquearboton">
+    <div class="centersteep">
+        <!-- HORIZONTAL STEPPER EXAMPLE -->
+        <mat-horizontal-stepper class="mat-elevation-z4" [linear]="true">
+            <mat-step [stepControl]="horizontalStepperStep1">
+                <ng-template matStepLabel>
+                    <div fxFlex="100">Completa esta información por favor</div>
+                </ng-template>
+                <form fxLayout="column" [formGroup]="horizontalStepperStep1">
+                    <label for="Ingresa una imagen o documento como respaldo"></label>
+                    <div fxFlex="100" fxLayout="column">
+                        <mat-label><div fxFlex="75">Ingresa una imagen o documento como respaldo</div>
+                            <div fxFlex="25">
+                                <div [class]="'img-default'" (click)="clickInputFile()" title="Selecciona una imagen"></div>
+                                <input [id]="'imageQuest'" class="stretched-link" formControlName="mao"
+                                    (change)="renderImage($event)" type="file" accept=".gif,.jpg,.png,.pdf,.doc,.docx,.xls" />
+                                <label for="Indica si el evento se termino a tiempo o fuera de tiempo"></label>
+                            </div>
+
+                            <div *ngIf="file_adjunto">
+                                <a href="https://serviciosenlinea.crea.fin.ec:8185/docsquejas/{{file_adjunto}}" target="_blank">{{file_adjunto}}</a>
+                            </div>
+                        </mat-label>
+                    </div>
+                    <!--  <mat-slide-toggle  formControlName="atiempo" >Habilita el interruptor si el evento se culminó a tiempo</mat-slide-toggle> -->
+                    <mat-label>Ingresa una solución</mat-label>
+                    <br>
+                    <textarea name="solucion" id="" cols="30" formControlName="solucion" #description name="description" rows="10" maxlength="500"></textarea>
+                    <mat-hint align="end"> {{description.value.length}} / 500</mat-hint>
+                    
+                    <!-- Elimnado por solicitud de requerimiento xmolina 01-2023 
+                    <mat-label>Respuesta a socio:</mat-label>
+                    <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group"
+                        formControlName="btRespQueja" (change)="changeRespQueja($event)">
+                        <mat-radio-button class="example-radio-button" *ngFor="let resp of listQuejasResp" [value]="resp.id">
+                            {{resp.descripcion}}
+                        </mat-radio-button>
+                    </mat-radio-group>
+                    <mat-form-field appearance="outline" fxFlex="100" *ngIf="mostrarOtros" class="obsAcc">
+                        <input matInput formControlName="obs_cliente" maxlength="50" placeholder="Información a enviar (max 50 caracteres):">
+                        <mat-error>Campo Requerido</mat-error>
+                    </mat-form-field>
+                    <div *ngIf="dato.ultima">
+                        <mat-label style="color: #039BE5">APROBACIÓN</mat-label>
+                        <div fxLayout="row" fxLayoutAlign="center center" class="disabled-div">
+                            <form #finForm id="finForm" name="finForm" fxLayout="column" fxFlex="100" style="border: thin solid #039BE5; border-radius: 5px; height: 110px;">
+                                <div class="space">&nbsp;</div>    
+                                <div fxFlex="100" fxLayout="column" style="height: 50px;"> 
+                                    <div>
+                                        <mat-form-field appearance="outline" fxFlex="50" class="ng-tns-c172-17">
+                                            <mat-label>Verificado Por:</mat-label>
+                                            <input matInput [ngModel]="currentUser.fullName" [ngModelOptions]="{standalone: true}" readonly="true" required>
+                                            <mat-error>Campo Requerido</mat-error>
+                                        </mat-form-field>
+                        
+                                        <mat-form-field  appearance="outline" fxFlex="50">
+                                            <mat-label>Fecha de Verificación:</mat-label>
+                                            <input matInput [ngModel]="fechaActual | date: 'dd/MM/yyyy'" [ngModelOptions]="{standalone: true}" readonly="true">
+                                            <mat-datepicker-toggle matSuffix disabled="true"></mat-datepicker-toggle>
+                        
+                                            <mat-datepicker touchUi #picker disabled="true"></mat-datepicker>
+                                            <mat-error>Campo Requerido</mat-error>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                <mat-form-field appearance="outline" fxFlex="100" class="obsFin">
+                                <mat-label>Observaciones</mat-label>
+                                
+                                <textarea matInput rows="1" disabled="true" style="max-height: 15px;" [ngModelOptions]="{standalone: true}" required placeholder="Ejemplo: ......">FINALIZADO CON ÉXITO</textarea>
+                                <mat-error>Campo Requerido</mat-error>
+                                </mat-form-field>
+                            </form>
+                        </div>
+                    </div> -->
+                    <div fxLayout="row" fxLayoutAlign="center center">
+                        <button mat-raised-button matStepperNext type="button" color="accent" (click)="guardar()" >
+                            Finalizar acción
+                        </button>
+                        <!--
+                        <button mat-raised-button matStepperNext type="button" color="accent" class="mat-success" (click)="guardarFinQueja()" *ngIf="dato.ultima">
+                            Finalizar queja
+                        </button> -->
+                    </div>
+                </form>
+            </mat-step>
+        </mat-horizontal-stepper>
+    </div>
+</div>

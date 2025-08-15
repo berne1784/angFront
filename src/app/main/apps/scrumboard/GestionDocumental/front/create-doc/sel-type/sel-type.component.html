@@ -1,0 +1,17 @@
+<!-- BOARDS -->
+<div id="boards" class="fuse-navy" style="background-color: white !important; "  fxLayout="column" fxLayoutAlign="start center" fxFlex>
+    <div class="board-list" fxFlex="0 0 auto" fxLayout="row wrap" fxLayoutAlign="center center" 
+    [@animateStagger]="{value:'50'}"> 
+        <!-- BOARD -->
+        <div class="board-list-item" *ngFor="let board of padre" style="background-color: #0064bf;" 
+                (click)="cambio(board)"
+                fxLayout="column" fxLayoutAlign="center center"
+                [@animate]="{value:'*',params:{y:'100%'}}" >
+            
+                <mat-icon class="s-56" *ngIf='board.image=="" '>{{board.icon}}</mat-icon> 
+            <img src='{{board.image}}' style="height: 50%;" alt="" *ngIf='board.image!="" '>
+            <div class="board-name" style="margin: -10px;"  >{{board.name}}</div>   
+        </div>
+        <!-- / BOARD -->
+    </div>
+</div>

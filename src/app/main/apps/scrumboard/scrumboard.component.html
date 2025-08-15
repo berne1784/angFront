@@ -1,0 +1,130 @@
+<!-- BOARDS -->
+<div id="boards" class="fuse-navy" style="background-image: url('../../../../assets/images/backgrounds/fondo_lineas.png');
+background-size: cover;
+background-position: center center;
+background-repeat: no-repeat;
+background-attachment: fixed;
+max-height: 585px; overflow-y: scroll !important;"  fxLayout="column" fxLayoutAlign="start center" fxFlex fusePerfectScrollbar>
+    <div class="header pt-44 pt-md-88" style="background-image: url(../../../../assets/images/backgrounds/header.png); background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 100%;" fxLayout="row" fxLayoutAlign="center center" fxFlex="0 0 auto"
+         [@animate]="{value:'*',params:{delay:'100ms'}}">         
+       <h1></h1>      
+    </div>
+
+
+
+    <div class="board-list" fxFlex="0 0 auto" fxLayout="row wrap" fxLayoutAlign="center center" 
+    [@animateStagger]="{value:'50'}" *ngIf="!mostrar"> 
+ 
+   <!-- BOARD -->
+   <div class="board-list-item" *ngFor="let board of padre" style="background-color: #0064bf;" 
+   
+        (click)="cambio(board)"
+        fxLayout="column" fxLayoutAlign="center center"
+        [@animate]="{value:'*',params:{y:'100%'}}" >        
+        <mat-icon class="s-56" *ngIf='board.image=="" '>{{board.icon}}</mat-icon> 
+       <img src='{{board.image}}' style="height: 50%;" alt="" *ngIf='board.image!="" '>
+       <div class="board-name" style="margin: -10px;"  >{{board.name}}
+        </div>       
+   </div>
+   <br>
+   <br>
+   <br>
+
+   <!-- / BOARD -->
+</div>
+
+
+
+
+    <!-- BOARD LIST -->
+    
+    <div class="board-list" fxFlex="0 0 auto" fxLayout="row wrap" fxLayoutAlign="center center" 
+         [@animateStagger]="{value:'50'}" *ngIf="mostrar">
+
+
+
+         
+        <!-- BOARD -->
+        <div class="board-list-item" *ngFor="let board of hijos" style="background-color: #0064bf;" matBadgeSize="large" matBadge="{{board.orden}}" matBadgePosition="before"  matBadgeColor="accent"
+             [routerLink]="'/boards/'+board.id+'/'+board.uri"
+             fxLayout="column" fxLayoutAlign="center center"
+             [@animate]="{value:'*',params:{y:'100%'}}"  matBadge="4" matBadgeOverlap="true"  matBadgeColor="accent" matBadgeSize="large" >
+           
+             <mat-icon class="s-56" *ngIf='board.image=="" '>{{board.icon}}</mat-icon> 
+            <img src='{{board.image}}' style="height: 50%;" alt="" *ngIf='board.image!="" '>
+            <div class="board-name" style="margin: -10px;"  >{{board.name}}</div>
+        </div>
+        <div class="board-list-item" *ngFor="let board of hijos2" style="background-color: #0064bf;" matBadgeSize="large" matBadge="{{board.orden}}" matBadgePosition="before"  matBadgeColor="accent"
+        (click)="cambio(0)"
+             fxLayout="column" fxLayoutAlign="center center"
+             [@animate]="{value:'*',params:{y:'100%'}}" >
+             <mat-icon class="s-56" *ngIf='board.image=="" '>{{board.icon}}</mat-icon> 
+            <img src='{{board.image}}' style="height: 50%;" alt="" *ngIf='board.image!="" '>
+            <div class="board-name" style="margin: -10px;"  >{{board.name}}</div>
+        </div>
+ 
+        <br>
+        <br>
+        <br>
+        <br>
+
+        <!-- / BOARD -->
+    </div>
+
+    <!-- / BOARD LIST -->
+
+    <br>
+    <br>
+    <div class="scrollToTop"  fxLayout="row" fxLayoutAlign="center center" fxFlex="0 0 auto"
+         [@animate]="{value:'*',params:{delay:'100ms'}}">
+         
+         <img src='../../../../assets/images/backgrounds/footer.png' alt="" >
+        
+    </div>
+    <div fxLayout="row" fxLayoutAlign="center stretch" fxFlex= "100" style="margin-bottom: 0px"
+   [@animate]="{value:'*',params:{delay:'100ms'}}">
+           <div style="align-self: flex-end !important;">
+               <img class="flag mr-8" src="../../../../assets/images/logos/somos-trato-justo.png" alt="" style="height: 300px;
+               width: 400px;" >
+           </div>
+       </div>
+</div>
+<style>
+    
+    .scrollToTop {
+    width: 100%;
+	/* display: none; */
+    height: 5%;
+  /*   line-height: 39px; */
+   background: rgb(248, 193,15) !important;
+   /* background-image: url('../../../../assets/images/backgrounds/footer.png'); */
+   /*  background: #06527D !important; */
+  
+    opacity: 0.95;
+	/* display: none; */
+    color: #fff;
+    position: fixed;
+/*     border-top: 1px solid #11100c;
+ */    border-radius: 0%;
+    bottom: 0px;
+    right: 0px;
+    z-index: 99;
+    text-align: center;
+    font-size: 18px;
+   
+
+   
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    
+   
+    height: 50px;
+/*     padding-bottom: 11px; */
+ 
+}
+</style>
+<!-- / BOARDS -->

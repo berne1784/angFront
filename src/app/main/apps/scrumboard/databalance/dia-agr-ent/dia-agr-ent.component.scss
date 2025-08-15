@@ -1,0 +1,50 @@
+.img-default,
+.img-default1,
+.img-default2,
+.img-default3,
+.img-default4{
+	background-image: url(../../../../../../assets/images/backgrounds/addjj.png);
+	max-height: 5em;
+	max-width: 8em;
+	height: 5em;
+    width: 8em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+    cursor: pointer;
+}
+input#imageQuest,
+input#imageQuest1,
+input#imageQuest2,
+input#imageQuest3,
+input#imageQuest4,
+input#imageQuestfa,
+input#imageQuestex{
+	display: none;
+}
+
+.img-defaultfa{
+      background-image: url(../../../../../../assets/images/backgrounds/addjj.png);
+	max-height: 5em;
+	max-width: 8em;
+	height: 5em;
+    width: 8em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+    cursor: pointer; 
+}
+.img-defaultex{
+      background-image: url(../../../../../../assets/images/backgrounds/addjj.png);
+	max-height: 5em;
+	max-width: 8em;
+	height: 5em;
+    width: 8em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+    cursor: pointer; 
+}
+.input#imageQuestfa{
+      display: none;
+}

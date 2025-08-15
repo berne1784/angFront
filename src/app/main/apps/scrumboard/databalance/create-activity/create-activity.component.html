@@ -1,0 +1,467 @@
+<div class="overlay" *ngIf="bloquearboton">
+   
+    <div class="spinner ">
+        <img src="../../../../../../assets/images/backgrounds/loader.gif"/>
+      </div>
+     
+    </div>
+<div class="mat-sidenav-container" style="overflow-y: scroll !important;" *ngIf="!bloquearboton">
+
+    <div class="centersteep">
+
+        <div class="main-content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="card card-stats">
+                            <div class="card-header card-header-warning card-header-icon">
+                                <div class="card-icon form-group" style="width: 5%; height: 100%;">
+                                    <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+
+                                </div>
+                                <form fxLayout="column" [formGroup]="planform">
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Elegir Plan</mat-label>
+                                        <mat-select [(value)]="selectedplan" formControlName="addplan" required [disabled]="mostrarplan"
+                                            (selectionChange)="changePlan($event)">
+                                            <mat-option *ngFor="let obj of listplan" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select> 
+                                        <mat-error>Debe seleccionar el plan</mat-error>
+                                    </mat-form-field>
+                                </form>
+                                
+                            </div>
+                            <div class="card-footer"  style="background-color: #4f5565 !important;">
+                                <div class="stats" >
+                                    <i class="material-icons text-danger">add</i>
+                                    <a href="#pablo">Crear un nuevo plan</a>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FIN PLAN-->
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="card card-stats">
+
+                            <div class="card-header card-header-success card-header-icon">
+                                <div class="card-icon" style="width: 5%; height: 100%;">
+                                    <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+
+                                </div>
+                                <form fxLayout="column" [formGroup]="anioform">
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Elegir Año</mat-label>
+                                        <mat-select [(value)]="selectedanio" formControlName="addanio" [disabled]="mostraranio" required 
+                                            (selectionChange)="changeAnio($event)">     
+                                                                               
+                                            <mat-option *ngFor="let obj of listanio" [value]="obj.id">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Debe seleccionar el año</mat-error>
+                                    </mat-form-field>
+                                </form>
+                            </div>
+                            <div class="card-footer" style="background-color: #4f5565 !important;">
+                                <div class="stats">
+                                    <i class="material-icons text-danger">add</i>
+                                    <a [routerLink]="" (click)="abrirModalAnio()">Crear un nuevo año</a>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FIN AÑO-->
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="card card-stats">
+
+                            <div class="card-header card-header-danger card-header-icon">
+                                <div class="card-icon" style="width: 5%; height: 100%;">
+                                    <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+
+                                </div>
+                                <form fxLayout="column" [formGroup]="persform">
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Perspectiva</mat-label>
+                                        <mat-select [(value)]="selectedperspectiva" formControlName="addpers" required [disabled]="mostrarperspectiva"
+                                            (selectionChange)="changePerspectiva($event)">
+                                            <mat-option *ngFor="let obj of listperspectiva" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Debe seleccionar la perspectiva</mat-error>
+                                    </mat-form-field>
+                                </form>
+                            </div>
+                            <div class="card-footer" style="background-color: #4f5565 !important;">
+                                <div class="stats">
+                                    <i class="material-icons text-danger">add</i>
+                                    <a href="#pablo">Crear una nueva perspectiva</a>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FIN PERSPECTIVA-->
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="card card-stats">
+
+                            <div class="card-header card-header-info card-header-icon">
+                                <div class="card-icon" style="width: 5%; height: 100%;">
+                                    <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+
+                                </div>
+                                <form fxLayout="column" [formGroup]="objetivoForm">
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Elegir Objetivo</mat-label>
+                                        <mat-select [(value)]="selectedObjetivo" formControlName="addobjetivo" required   [disabled]="mostrarobjetivo"
+                                            (selectionChange)="changeObjetivo($event)">
+                                            <mat-option *ngFor="let obj of listObjetivo" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Debe seleccionar el Objetivo</mat-error>
+                                    </mat-form-field>
+                                </form>
+                            </div>
+                            <div class="card-footer" style="background-color: #4f5565 !important;">
+                                <div class="stats">
+                                    <i class="material-icons text-danger">add</i>
+                                    <a href="#pablo">Crear un nuevo objetivo</a>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FIN OBJETIVO-->
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="card card-stats">
+
+                            <div class="card-header card-header-warning card-header-icon">
+                                <div class="card-icon" style="width: 5%; height: 100%;">
+                                    <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+                                </div>
+                                <form fxLayout="column" [formGroup]="lineaForm">
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Elegir Linea</mat-label>
+                                        <mat-select [(value)]="selectedLinea" formControlName="addLinea" required [disabled]="mostrarlinea"
+                                            (selectionChange)="changeLinea($event)">
+                                            <mat-option *ngFor="let obj of listLinea" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Debe seleccionar la linea</mat-error>
+                                    </mat-form-field>
+                                </form>
+                            </div>
+                            <div class="card-footer" style="background-color: #4f5565 !important;">
+                                <div class="stats">
+                                    <i class="material-icons text-danger">add</i>
+                                    <a href="#pablo">Crear una nueva linea</a>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FIN LINEA-->
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="card card-stats">
+
+                            <div class="card-header card-header-danger card-header-icon">
+                              <!--   <div class="card-icon">
+                                    <i class="material-icons">looks_one</i>
+                                </div> -->
+                                <p class="card-category"># Actividad</p>
+                                <h1 class="card-title">{{data}}</h1>
+                            </div>
+                            <div class="card-footer" >
+                                <div class="stats">
+                                    <i class="material-icons text-danger">info</i>
+                                    <h3>Secuencia generada automáticamnete</h3>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr style="height:3px;border:none;color:#969090;background-color:#969090;">
+                
+                <!-- ********************FIN ENCABEZADO ****************************-->
+                <div class="row">
+                   
+                    <div class="col-lg-3 col-md-6 col-sm-6">
+                        <h2 style="
+                        color: #0064bf; font-weight: bold;"> Datos Generales</h2>
+
+                        <div class="card card-stats">
+                            <div class="card-header card-header-danger card-header-icon">
+                                <form fxLayout="column" [formGroup]="ingresoForm">
+                                    <label class="label1">Responsable</label>
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Elegir responsable</mat-label>
+                                        <mat-select [(value)]="selectedResponsable" formControlName="responsable"
+                                            required (selectionChange)="changeResponsable($event)">
+                                            <mat-option *ngFor="let obj of listResponsable" [value]="obj.id_proceso"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+                                    <!--*****************FIN CAMPO 1*********************-->
+                                    <label class="label1">Descripción</label>
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Ingresa una descripción</mat-label>
+                                        <textarea matInput formControlName="descripcion" required maxlength="500" #description name="descripcion" style="color: black;"
+                                            placeholder=""></textarea>
+                                            <mat-hint align="end"> {{description.value.length}} / 500</mat-hint>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+                                    <!--*****************FIN CAMPO 2*********************-->
+                                    <label class="label1">Entregable</label>
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Ingresa el entregable</mat-label>
+                                        <textarea matInput formControlName="entregable" required maxlength="1000" #entregable name="entregable" style="color: black;"
+                                            placeholder=""></textarea>
+                                            <mat-hint align="end"> {{entregable.value.length}} / 1000</mat-hint>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+                                    <!--*****************FIN CAMPO 3*********************-->
+                                    <label class="label1">Indicador</label>
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Ingresa el indicador</mat-label>
+                                        <textarea matInput formControlName="indicador" required maxlength="500" #indicador name="indicador" style="color: black;"
+                                            placeholder=""></textarea>
+                                            <mat-hint align="end"> {{indicador.value.length}} / 500</mat-hint>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+                                    <!--*****************FIN CAMPO 4*********************-->
+                                </form>
+                            </div>
+                            <div class="card-footer" style="background-color: #4f5565 !important;">
+                                footer
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6" style="border-right: solid; border-color:#4f5565">
+                        
+                        <div class="card card-stats">
+                            <div class="card-header card-header-danger card-header-icon">
+                                <form fxLayout="column" [formGroup]="ingresoForm2">
+                                    
+                                    
+                                    <label class="label1">Tipo de medida</label>
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Elegir medida</mat-label>
+                                        <mat-select [(value)]="selectedMedida" formControlName="medida"
+                                            required (selectionChange)="changeMedida($event)">
+                                            <mat-option *ngFor="let obj of listMedida" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+                                    <!--*****************FIN CAMPO 5*********************-->
+                                    <label class="label1">Ponderación</label>
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Elija la ponderación</mat-label>
+                                        <mat-select [(value)]="selectedPeso" formControlName="peso"
+                                            required (selectionChange)="changePeso($event)">
+                                            <mat-option *ngFor="let obj of listPeso" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+                                    <!--*****************FIN CAMPO 6*********************-->
+                                    <label class="label1">Tipo de Actividad</label>
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Ingresa el tipo actividad</mat-label>
+                                        <mat-select [(value)]="selectedTipoActividad" formControlName="tipoActividad"
+                                            required (selectionChange)="changeTipoActividad($event)">
+                                            <mat-option *ngFor="let obj of listTipoActividad" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+                                   
+                                    <!--*****************FIN CAMPO 7*********************-->
+                                    <label class="label1" *ngIf="bloqueacampos">Intercambio</label>
+                                    <mat-form-field appearance="outline" fxFlex="100" *ngIf="bloqueacampos">
+                                        <mat-label>Elige la tabla de intercambio</mat-label>
+                                        <mat-select [(value)]="selectedIntercambio" formControlName="intercambio"
+                                            (selectionChange)="changeIntercambio($event)">
+                                            <mat-option *ngFor="let obj of listIntercambio" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+                                    <!--*****************FIN CAMPO 8*********************-->
+                                    <label class="label1">Relación para medir</label>
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Elige la relación</mat-label>
+                                        <mat-select [(value)]="selectedRelacion" formControlName="relacion"
+                                            required (selectionChange)="changeRelacion($event)">
+                                            <mat-option *ngFor="let obj of listRelacion" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+                                    <!--*****************FIN CAMPO 9*********************-->
+                                    <label class="label1" *ngIf="bloqueacampos">Condiciones estratégicas</label>
+                                    <mat-form-field appearance="outline" fxFlex="100" *ngIf="bloqueacampos">
+                                        <mat-label>Elige las condiciones</mat-label>
+                                        <mat-select [(value)]="selectedCondicion" formControlName="condicion"
+                                             (selectionChange)="changeCondicion($event)">
+                                            <mat-option *ngFor="let obj of listCondicion" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+                                    <!--*****************FIN CAMPO 10*********************-->
+                                    <label class="label1">Clasificación actividad</label>
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Elige las condiciones</mat-label>
+                                        <mat-select [(value)]="selectedClasificacion" formControlName="clasificacion"
+                                            required (selectionChange)="changeClasificacion($event)">
+                                            <mat-option *ngFor="let obj of listClasificacion" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+                                    <!--*****************FIN CAMPO 11*********************-->
+                                    <label class="label1">Medición</label>
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Elige la medición</mat-label>
+                                        <mat-select [(value)]="selectedMedicion" formControlName="medicion"
+                                            required (selectionChange)="changeMedicion($event)">
+                                            <mat-option *ngFor="let obj of listMedicion" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+                                    <!--*****************FIN CAMPO 12*********************-->
+                                </form>
+                            </div>
+                            <div class="card-footer" style="background-color: #4f5565 !important;">
+                                footer
+                            </div>
+
+                        </div>
+                        
+                    </div>  
+                    
+
+                    <div class="col-lg-6 col-md-6 col-sm-6">
+                        
+                        <h2 style="
+                        color: #0064bf; width: 50%; font-weight: bold;"> Detalle de la actividad</h2>
+                        <br>
+                        <br>
+                        <div class="row">
+                           
+                            <form fxLayout="row" [formGroup]="tableForm" style="width: 100%;">
+                                
+                                <div fxFlex="auto" fxLayout="row">
+
+                                    <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;">
+                                        <mat-label>Presupuesto de la Actividad</mat-label>
+                                        <input matInput formControlName="valor" (keyup)="calculaPrespuesto()" currencyMask   [options]="{ prefix: '$ ', thousands: '.', decimal: ',' }"/>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+                                <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;">
+                                    <mat-label>Elige el mes de Inicio</mat-label>
+                                    <mat-select [(value)]="selectedInicio" formControlName="mesInicio"
+                                        required (selectionChange)="changeInicio($event)">
+                                        <mat-option *ngFor="let obj of meses" [value]="obj.id"
+                                            [ngStyle]="{'background-color': obj.color }">
+                                            {{obj.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+                                <mat-form-field appearance="outline" fxFlex="100">
+                                    <mat-label>Elige el mes Final</mat-label>
+                                    <mat-select [(value)]="selectedFin" formControlName="mesFin"
+                                        required (selectionChange)="changeFin($event)">
+                                        <mat-option *ngFor="let obj of meses2" [value]="obj.id"
+                                            [ngStyle]="{'background-color': obj.color }">
+                                            {{obj.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+                            </div>
+                            </form>
+                            
+                        </div>
+                        
+                        <div class="row">
+                            
+                        <div class="card card-stats">
+                            <div class="card-header card-header-danger card-header-icon">
+                                <div class="card-body table-responsive" >
+                                    <table class="table table-hover" >
+                                        <thead class="text-info">
+                                          <th *ngFor="let head of headProductos" scope="col" style="font-size: 12px;">{{head}} </th>
+                                        </thead>
+                                        <tbody style="color: black;">
+                                          <tr mdbTableCol *ngFor="let elemento of mesestabla; index as i">
+                                              
+                                              <td style="font-size: 14px;">{{elemento.inicio}}</td>
+                                              <td style="font-size: 14px;">{{elemento.fin}}</td>
+                                              <td><input matInput value="{{elemento.meta}}" type="number"  required id="mao" (keyup)="cambioMeta($event    ,i)" (change)="cambioMeta($event    ,i)" style="font-size: 14px; border:groove"></td>
+                                              <td style="font-size: 14px;">{{elemento.logro}}</td>
+                                              <td style="font-size: 14px;"><mat-select value='{{elemento.entregable}}' [disabled] = "elemento.estadodet != 'PEN'"
+                                                required (selectionChange)="changEntregable($event,i)">
+                                                <mat-option *ngFor="let obj of listEntregable" [value]="obj.id"
+                                                    [ngStyle]="{'background-color': obj.color }">
+                                                    {{obj.nombre}}
+                                                </mat-option>
+                                              </mat-select></td>
+                                              <td><input matInput value="{{elemento.presupuesto}}" type="number" required  (change)="cambioPresupuesto($event    ,i)"  style="font-size: 14px; border:groove" [readonly]= "mostrarCampos"></td>
+                                              <td style="font-size: 14px;">{{elemento.gasto}}<input matInput  required readonly></td>                                              
+                                          </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="card-footer" style="background-color: #4f5565 !important;">
+                                
+                            </div>
+                            <button mat-raised-button type="button" color="accent" (click)="save()" >
+                                Guardar
+                            </button>
+                            <button mat-raised-button type="button" color="warn" (click)="delete()" *ngIf="mostrarEdit" >
+                                Eliminar
+                            </button>
+                        </div>
+                    </div>
+                    </div>
+
+                    
+                </div>
+            </div>
+        </div>

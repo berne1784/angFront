@@ -1,0 +1,143 @@
+<div class="flex-container" fxFlex="auto" >
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px;">
+        <p-toast position="bottom-center"></p-toast>
+        <div fxLayout="row">
+
+        </div>
+        <div fxLayout="row">
+            <div class="mat-elevation-z4" style="padding: 10px;">
+                <p-toolbar styleClass="p-mb-4">
+                    <ng-template pTemplate="left">
+                        <div fxLayout="row" fxLayoutGap="10px">
+                            <button pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-success p-mr-2"
+                            (click)="openNew()"></button>
+                        </div>
+                        <div fxLayout="row" fxLayoutGap="10px">
+                            <button pButton pRipple label="Editar" icon="pi pi-plus" class="p-button-warning p-mr-2"
+                            (click)="openEdit()"></button>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="right">
+
+                    </ng-template>
+                </p-toolbar>
+                <p-table #dt [value]="listTable" selectionMode="single"
+                    [rows]="10" [totalRecords]="totalRecords" [paginator]="true" [(selection)]="selectedObj"
+                    [rowHover]="true" styleClass="p-datatable-responsive-demo"
+                    currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros"
+                    [showCurrentPageReport]="true" [globalFilterFields]="['id','nombre']">
+                    <ng-template pTemplate="caption">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            <h5 class="p-m-0">{{nameTable}}</h5>
+
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Id</th>
+                            <th>Nombre</th>
+                            <th></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-doc>
+                        <tr>
+                            <td style="padding: 0px !important;">{{doc.id}}</td>
+                            <td style="padding: 0px !important;">{{doc.id_proceso}}</td>
+                            <td>
+                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-info p-mr-2" (click)="openEdit(doc)" pTooltip="Editar" tooltipPosition="top" ></button>
+                                <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-warning" (click)="deleteRegistro(doc)" pTooltip="Eliminar" tooltipPosition="top" ></button>
+                            </td> 
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            En total hay {{doc ? doc.length : 0 }} Documentos Especificos.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- DIALOG PARA CREACION -->
+
+
+<p-dialog [(visible)]="viewDialog" [style]="{width: '600px'}" header="{{isEdit ? 'Editar' : 'Nuevo'}}" [modal]="true">
+    <ng-template pTemplate="content">
+        <div fxLayout="column">     
+            <div fxLayout="row" fxLayoutGap="10px">
+                <div fxFlex="25">
+                    <label for="codigo_proceso">Proceso</label>
+                    <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="name"  (onChange)="onChangeProceso($event)" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="selectedObj" inputId="codigo_proceso" [options]="listProcesos" placeholder="Seleccionar" lazy="true" required>
+                    </p-dropdown>
+                    <small class="p-error" *ngIf="submitted && !doc.cod_proceso">Proceso es requerido.</small>
+                </div>
+            </div>      
+            <div>
+                <label for="fecha_contrato">Tipo Documento</label>
+                <p-pickList [source]="listTipoDoc" [target]="list2" dragdrop="true"
+                [responsive]="true" [sourceStyle]="{'height':'100px'}" [targetStyle]="{'height':'100px'}" (onMoveToTarget)="onMoveToTarget($event)">
+                    <ng-template let-car pTemplate="item">
+                        <div>
+                            <div>{{car.name}}</div>
+                        </div>
+                    </ng-template>
+                </p-pickList>
+            </div> 
+            <div fxLayout="row" fxLayoutGap="10px">
+                <div fxFlex="50">
+                    <label for="codigo_proceso1">Tipo Documento</label>
+                    <p-dropdown  appendTo="body" [readonly]="readOnly" optionLabel="name" (onChange)="onChangeTipo($event)" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="selectedTipDoc" inputId="codigo_proceso1" [options]="list2" placeholder="Seleccionar" lazy="true" required>
+                    </p-dropdown>
+                    <small class="p-error" *ngIf="submitted && !doc.cod_proceso">Proceso es requerido.</small>
+                </div>
+            </div>           
+            <div>
+                <label for="fecha_contrato">Documento Especifico</label>
+                <p-pickList [source]="listDocEsp" [target]="list3" dragdrop="true" 
+                [responsive]="true" [sourceStyle]="{'height':'100px'}" [targetStyle]="{'height':'100px'}" (onMoveToTarget)="onMoveToTarget2($event)" (onMoveAllToTarget)="onMoveAllToTarget2($event)">
+                    <ng-template let-car pTemplate="item">
+                        <div>
+                            <div>{{car.name}}</div>
+                        </div>
+                    </ng-template>
+                </p-pickList>
+            </div>
+
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="{{isEdit ? 'Editar' : 'Guardar'}}" icon="pi pi-check"
+            (click)="save()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialog()"></button>
+    </ng-template>
+</p-dialog>
+
+<p-dialog [(visible)]="viewDialogEdt" [style]="{width: '600px'}" header="{{isEdit ? 'Editar' : 'Nuevo'}}" [modal]="true">
+    <ng-template pTemplate="content">
+
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="{{isEdit ? 'Editar' : 'Guardar'}}" icon="pi pi-check"
+            (click)="save()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialog()"></button>
+    </ng-template>
+</p-dialog>
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE</div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;" >
+        </div>
+    </div>
+</p-blockUI>
+
+<p-confirmDialog icon="pi pi-exclamation-triangle"></p-confirmDialog>

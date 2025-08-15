@@ -1,0 +1,418 @@
+<div class="flex-container" fxFlex="auto" fxLayout="row">
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px">
+      <p-toast position="bottom-center"></p-toast>
+      <div fxLayout="row" style="width: 100%; text-align: -webkit-center">
+        <div style=" color: #000000; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder; width: 100%;" >
+          <span style="color: #0078c1"
+            ><b>IDENTIFICACION DE EVENTO DE RIESGO</b></span>
+        </div>
+      </div>
+  
+      <div style="width: 100%; text-align: center">
+        <button
+          mat-raised-button
+          type="button"
+          style="background-color: #0064bf; color: white"
+          [routerLink]="'/boards/82/riesgosintegrales'"
+        >
+          <mat-icon class="s-56">arrow_back</mat-icon> REGRESAR
+        </button>
+      </div>
+      <br />
+  
+      <div fxLayout="row">
+        <div class="card">
+            <p-table #dt [(value)]="listrie"
+            columnResizeMode="expand" [paginator]="true" styleClass="p-datatable-striped" [rows]="20"
+             [showCurrentPageReport]="true" [tableStyle]="{'width':'100%','overflow':'auto!important'}"
+             [autoLayout]="true" columnResizeMode="expand"
+             currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+             [rowsPerPageOptions]="[20,30,40]">
+                <ng-template pTemplate="header">
+                  <tr>
+                      <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                        <h5 style="text-align: center;">FECHA DE REGISTRO</h5></th>
+                      <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                            <h5 style="text-align: center;">ID RIESGO</h5></th>
+                      <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                        <h5 style="text-align: center;">RESPONSABLE DEL RIESGO</h5></th>
+                      <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                        <h5 style="text-align: center;">TIPO DE RIESGO</h5></th>
+                      <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                        <h5 style="text-align: center;">OBSERVACIONES DEL EVENTO DE RIESGO</h5></th>
+                      <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                        <h5 style="text-align: center;">GESTIONAR2</h5></th>
+                  </tr>
+                </ng-template>
+                
+                <ng-template pTemplate="body" let-riesgo>
+                  <tr>
+                      <td style="text-align: center;vertical-align: middle;">{{riesgo.fecha_riesgo}}</td>
+                      <td style="text-align: center;vertical-align: middle;">{{riesgo.id_tipo_riesgo}}</td>
+                      <td style="text-align: center;vertical-align: middle;">{{riesgo.usuario}}</td>
+                      <td style="text-align: center;vertical-align: middle;">{{riesgo.desc_tipo_riesgo}}</td>
+                      <td style="text-align: center;vertical-align: middle; overflow-x: scroll;">{{riesgo.evento_riesgo}}</td>
+                      <td style="text-align: center;vertical-align: middle;">
+                        <button
+                          mat-raised-button
+                          type="button"
+                          style="background-color: #0064bf; color: white"
+                          (click)="abrirFormulario(riesgo)">
+                          <mat-icon>edit</mat-icon>
+                        </button>
+                      </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                  <div class="p-d-flex p-ai-center p-jc-between">
+                      En total hay {{listrie ? listrie.length : 0 }} registros.
+                  </div>
+              </ng-template> 
+                <ng-template pTemplate="emptymessage">
+                    <tr style="background-color: #F8F8F8;">
+                        <td colspan="7">No existen resgistros.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+<!-- DIALOG PARA CREACION -->
+<p-dialog [(visible)]="viewDialog" [style]="{width: '500px'}" [contentStyle]="{minHeight: '320px'}" header="Identificación de Evento de Riesgo" [modal]="true"
+    styleClass="p-fluid" [maximizable]="true">
+    <ng-template pTemplate="content">
+        <div fxLayout="column" fxLayoutAlign="space-around" [formGroup]="form1">
+
+            <div fxLayout="row" fxLayoutGap="10px">
+                <div fxFlex="100">
+                    <label class="etiquetas">Descripción del Riesgo</label> 
+                    <input type="text" pInputText id="descripcion_riesgo" formControlName="descripcion_riesgo"
+                      required autofocus minlength="5" maxlength="200" [(ngModel)]="descripcionRiesgo"/>
+                    <small class="p-error" *ngIf="checkError('descripcion_riesgo', 'required')">Descripción del Riesgo es requerido.</small>
+                    <small class="p-error" *ngIf="checkError('descripcion_riesgo', 'minlength')">Descripción del Riesgo debe tener mínimo 5 caracteres.</small>
+                    <small class="p-error" *ngIf="checkError('descripcion_riesgo', 'maxlength')">Descripción del Riesgo debe tener máximo 200 caracteres.</small>
+                    <br>
+                    <br>
+
+                    <label class="etiquetas">Subproceso</label>
+                    <mat-form-field appearance="outline" style="width: 100%">
+                      <mat-label>Subproceso</mat-label>
+                      <mat-select
+                        [(value)]="idSubProcesoSeleccionado"
+                        required
+                        #tooltip="matTooltip"
+                        matTooltip="Info about the action">
+                        <mat-option *ngFor="let obj of listaSubprocesos" [value]="obj.subproceso" (click)="seleccionSubProceso()">
+                          {{ obj.subproceso }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                    <small class="p-error" *ngIf="idSubProcesoSeleccionado==''? true:false">Debe seleccionar el Subproceso</small>
+                    <br>
+                    <br>
+                    <label class="etiquetas">Proceso</label>
+                    <input type="text" pInputText id="proceso" [(value)]="procesoSeleccionado" formControlName="proceso" style="text-transform: uppercase;"
+                    minlength="3" maxlength="150" required />
+                    <label class="etiquetas">Tipo de Proceso</label>
+                    <input type="text" pInputText id="tipoProceso"  [(value)]="tipoProcesoSeleccionado" formControlName="tipoProceso" style="text-transform: uppercase;"
+                    minlength="3" maxlength="150" required/>
+                    <label class="etiquetas">Linea de Negocio</label>
+                    <input type="text" pInputText id="lineaNegocio"  [(value)]="lineaProcesoSeleccionado" formControlName="lineaNegocio" style="text-transform: uppercase;"
+                    minlength="3" maxlength="150" required/>
+                    <label class="etiquetas">Responsable del Proceso</label>
+                    <input type="text" pInputText id="responsableProceso"  [(value)]="responsableProcesoSeleccionado" formControlName="responsableProceso" style="text-transform: uppercase;"
+                    minlength="3" maxlength="150" required/>
+                    <br>
+                    <br>
+                    <label class="etiquetas">Clasifición Nivel 1</label>
+                        <mat-form-field appearance="outline" style="width: 100%">
+                          <mat-label>Clasifición Nivel 1</mat-label>
+                          <mat-select
+                            [(value)]="nivel1Seleccionado"
+                            
+                            required
+                            #tooltip="matTooltip"
+                            matTooltip="Info about the action">
+                            <mat-option *ngFor="let obj of listaClasificacicon1" [value]="obj.nivel1" (click)="seleccionNivel1()">
+                              {{ obj.nivel1 }}
+                            </mat-option>
+                          </mat-select>
+                        </mat-form-field>
+                        <small class="p-error" *ngIf="nivel1Seleccionado==''? true:false">Debe seleccionar clasificacion nivel 1</small>
+                        <br>
+                        <br>
+                        <label class="etiquetas">Clasifición Nivel 2</label>
+                        <mat-form-field appearance="outline" style="width: 100%">
+                          <mat-label>Clasifición Nivel 2</mat-label>
+                          <mat-select
+                            [(value)]="nivel2Seleccionado"
+                            [disabled]="banderanivel2==true"
+                            required
+                            #tooltip="matTooltip"
+                            matTooltip="Info about the action">
+                            <mat-option *ngFor="let obj of listaClasificacicon2" [value]="obj.nivel2" (click)="seleccionNivel2()">
+                              {{ obj.nivel2 }}
+                            </mat-option>
+                          </mat-select>
+                        </mat-form-field>
+                        <small class="p-error" *ngIf="nivel2Seleccionado==''? true:false">Debe seleccionar clasificacion nivel 2</small>
+                        <br>
+                        <br>
+                        <label class="etiquetas">Clasifición Nivel 3</label>
+                        <mat-form-field appearance="outline" style="width: 100%">
+                          <mat-label>Clasifición Nivel 3</mat-label>
+                          <mat-select
+                            [(value)]="nivel3Seleccionado"
+                            [disabled]="banderanivel3==true"
+                            required
+                            #tooltip="matTooltip"
+                            matTooltip="Info about the action">
+                            <mat-option *ngFor="let obj of listaClasificacicon3" [value]="obj.nivel3">
+                              {{ obj.nivel3 }}
+                            </mat-option>
+                          </mat-select>
+                        </mat-form-field>
+                        <small class="p-error" *ngIf="nivel3Seleccionado==''? true:false">Debe seleccionar clasificacion nivel 3</small>
+                        <br>
+                        <br>
+                        <label class="etiquetas">Factor de Riesgo</label>
+                        <mat-form-field appearance="outline" style="width: 100%">
+                          <mat-label>Factor de Riesgo</mat-label>
+                          <mat-select
+                            [(value)]="factorRiesgoSeleccionado"
+                            required
+                            #tooltip="matTooltip"
+                            matTooltip="Info about the action">
+                            <mat-option *ngFor="let obj of listaFactorRiesgo" [value]="obj.descripcion">
+                              {{ obj.descripcion }}
+                            </mat-option>
+                          </mat-select>
+                        </mat-form-field>
+                        <small class="p-error" *ngIf="factorRiesgoSeleccionado==''? true:false">Debe seleccionar un Factor de Riesgo</small>
+                        <br>
+                        <label class="etiquetas">POSIBLES CAUSA</label>
+                        <br>
+                        <br>
+                        <label for="">
+                            A considerar:
+                        </label>
+                        <p>
+                            1) En base al evento de riesgo describir la o las posibles causas que pueden u originaron el
+                            evento de riesgo descrito.
+                        </p>
+                        <p>
+                            2) Necesita agregar al menos una causa.
+                        </p>
+
+                        <br>
+                        <div *ngFor="let field of fields">
+                            <mat-form-field appearance="outline" fxFlex="100">
+                                <mat-label>Posible Causa</mat-label>
+                                <input matInput formControlName="{{field.id}}" required minlength="5" maxlength="300">
+                                <mat-error>El campo es requerido y debe ingresar un minimo de 5 caracteres</mat-error>
+                            </mat-form-field>
+                        </div>
+                        <div fxLayout="row" fxLayoutAlign="center center">
+                            <button mat-raised-button type="button" color="accent" (click)="agregacampo(2)">
+                                + 
+                            </button>
+                            <button mat-raised-button type="button" color="accent" (click)="deletecampo(2)">
+                                - 
+                            </button>
+                        </div>
+                        <br>
+                          <label class="etiquetas"> POSIBLES CONSECUENCIAS</label>
+                          <br>
+                          <br>
+                          
+                              <label for="">
+                                  A considerar:
+                              </label>
+                              <p>
+                                  1) Tomando como referencia el evento de riesgo, describir la consecuencia o consecuencias
+                                  que en caso de materializarse el evento puede afectar a CREA.
+      
+                              </p>
+                              <p>
+                                  2) Necesita agregar al menos una consecuencia.
+      
+                              </p>
+      
+                              <br>
+                              <div *ngFor="let field of fieldscon">
+                                  <mat-form-field appearance="outline" fxFlex="100">
+                                      <mat-label>Consecuencia</mat-label>
+      
+                                      <input matInput formControlName="{{field.id}}" required minlength="5" maxlength="300">
+      
+                                      <mat-error>El campo es requerido y debe ingresar un minimo de 5 caracteres</mat-error>
+                                  </mat-form-field>
+                              </div>
+                          
+                          <div fxLayout="row" fxLayoutAlign="center center">
+                              <button mat-raised-button type="button" color="accent" (click)="agregacampo(3)">
+                                  + 
+                              </button>
+                              <button mat-raised-button type="button" color="accent" (click)="deletecampo(3)">
+                                  - 
+                              </button>
+                          </div>
+                          <br>
+                          
+                          <label class="etiquetas">
+                            ¿Considera que deriva en riesgo legal?
+                        </label>
+                        <mat-radio-group name="opciones">
+                            <mat-radio-button required (change)="radioChange($event)" *ngFor="let op of deriva"
+                                name="opciones" [value]="op.val" style="margin: 10px">
+                                {{op.des}}
+                            </mat-radio-button>
+                        </mat-radio-group>
+                        <br>
+                        <small class="p-error" *ngIf="selectRadio==0? true:false">Debe seleccionar si se considera o no un riesgo legal</small>
+    
+                        <div *ngIf="banderaDeriva">
+                          <label class="etiquetas">Tipo de afectación del Riesgo Legal</label>
+                          <mat-form-field appearance="outline" style="width: 100%">
+                            <mat-label>Tipo de afectación del Riesgo Legal</mat-label>
+                            <mat-select
+                              [(value)]="afectacionesSeleccionado"
+                              required
+                              #tooltip="matTooltip"
+                              matTooltip="Info about the action">
+                              <mat-option *ngFor="let obj of listaAfectaciones" [value]="obj.descripcion">
+                                {{ obj.descripcion }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                          <br>
+                          <small class="p-error" *ngIf="afectacionesSeleccionado=='' true:false">Debe seleccionar una afectación Riesgo Legal</small>
+
+                          <div style="width: 100%">
+                              <label class="etiquetas">Riesgo de Documentación</label>
+                              <br>
+                              <mat-checkbox (change)="onChangeDocumentacion()" [checked]="banderaRiesgoDocumentacion">
+                              </mat-checkbox>
+                              <br>
+                              <div *ngIf="banderaRiesgoDocumentacion">
+                                <label for="observacion_riesgo_documental">Observación Riesgo de Documentación</label>
+                                <input type="text" pInputText id="observacion_riesgo_documental"  formControlName="observacion_riesgo_documental" style="text-transform: uppercase;"
+                                minlength="5" maxlength="200" required [(ngModel)]="observacionDocumentacion"/>
+                                <small class="p-error" *ngIf="checkError('observacion_riesgo_documental', 'required')">Observación Riesgo de Documentación es requerido.</small>
+                                <small class="p-error" *ngIf="checkError('observacion_riesgo_documental', 'minlength')">Observación Riesgo de Documentación debe tener mínimo 5 caracteres.</small>
+                                <small class="p-error" *ngIf="checkError('observacion_riesgo_documental', 'maxlength')">Observación Riesgo de Documentación debe tener máximo 200 caracteres.</small>
+                                <br>
+                              </div>
+                          </div>
+
+                          <div style="width: 100%">
+                            <label class="etiquetas">Riesgo de Legislación</label>
+                            <br>
+                            <mat-checkbox (change)="onChangeLegislacion()" [checked]="banderaRiesgoLegislacion">
+                            </mat-checkbox>
+                            <br>
+                            <div *ngIf="banderaRiesgoLegislacion">
+                              <label for="observacion_riesgo_legislacion">Observación Riesgo de Legislación</label>
+                              <input type="text" pInputText id="observacion_riesgo_legislacion"  formControlName="observacion_riesgo_legislacion" style="text-transform: uppercase;"
+                              minlength="5" maxlength="200" required [(ngModel)]="observacionLegislacion"/>
+                              <small class="p-error" *ngIf="checkError('observacion_riesgo_legislacion', 'required')">Observación Riesgo de Legislación es requerido.</small>
+                              <small class="p-error" *ngIf="checkError('observacion_riesgo_legislacion', 'minlength')">Observación Riesgo de Legislación debe tener mínimo 5 caracteres.</small>
+                              <small class="p-error" *ngIf="checkError('observacion_riesgo_legislacion', 'maxlength')">Observación Riesgo de Legislación debe tener máximo 200 caracteres.</small>
+                            </div>
+                          </div>
+
+                          <div style="width: 100%">
+                            <label class="etiquetas">Riesgo de Capacidad</label>
+                            <br>
+                            <mat-checkbox (change)="onChangeCapacidad()" [checked]="banderaRiesgoCapacidad">
+                            </mat-checkbox>
+                            <br>
+                            <div *ngIf="banderaRiesgoCapacidad">
+                              <label for="observacion_riesgo_capacidad">Observación Riesgo de Capacidad</label>
+                              <input type="text" pInputText id="observacion_riesgo_capacidad"  formControlName="observacion_riesgo_capacidad" style="text-transform: uppercase;"
+                              minlength="5" maxlength="200" required [(ngModel)]="observacionCapacidad"/>
+                              <small class="p-error" *ngIf="checkError('observacion_riesgo_capacidad', 'required')">Observación Riesgo de Capacidad es requerido.</small>
+                              <small class="p-error" *ngIf="checkError('observacion_riesgo_capacidad', 'minlength')">Observación Riesgo de Capacidad debe tener mínimo 5 caracteres.</small>
+                              <small class="p-error" *ngIf="checkError('observacion_riesgo_capacidad', 'maxlength')">Observación Riesgo de Capacidad debe tener máximo 200 caracteres.</small>
+                            </div>
+                          </div>
+                        </div>
+                        <br>
+                        <br>
+
+                        <div>
+                                <label class="etiquetas">Objetivos estratégicos afectados</label>
+                                <mat-form-field appearance="outline" style="width: 100%">
+                                  <mat-label>Objetivos estratégicos afectados</mat-label>
+                                  <mat-select
+                                    [(value)]="objetivoSeleccionado"
+                                    required
+                                    #tooltip="matTooltip"
+                                    matTooltip="Info about the action">
+                                    <mat-option *ngFor="let obj of listaObjetivos" [value]="obj.descripcion">
+                                      {{ obj.descripcion }}
+                                    </mat-option>
+                                  </mat-select>                                  
+                                </mat-form-field>
+                                <small class="p-error" *ngIf="banderaObjetivos">Debe agregar por lo menos un objetivo</small>
+
+                                <div fxLayout="row" fxLayoutAlign="center center">
+                                  <button mat-raised-button type="button" color="accent" (click)="agregacampo(4)">
+                                      AGREGAR OBJETIVO 
+                                  </button>
+                                  <button mat-raised-button type="button" color="accent" (click)="deletecampo(4)">
+                                      QUITAR OBJETIVO 
+                                  </button>
+                                </div>
+                                <br>
+                                <div *ngIf="!banderaObjetivos">
+                                  <label>Objetivos</label>
+                                  <div *ngFor="let field of fieldsObjetivos">
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <input matInput formControlName="{{field.id}}">
+                                    </mat-form-field>
+                                  </div>
+                                </div>
+
+                        </div>
+
+                          <label class="etiquetas">Partes Interesadas Afectadas</label>
+                          <mat-form-field appearance="outline" style="width: 100%">
+                            <mat-label>Partes Interesadas Afectadas</mat-label>
+                            <mat-select
+                              [(value)]="parteAfectadaSeleccionado"
+                              required
+                              #tooltip="matTooltip"
+                              matTooltip="Info about the action">
+                              <mat-option *ngFor="let obj of listaPartesInteresadas" [value]="obj.descripcion">
+                                {{ obj.descripcion }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                          <small class="p-error" *ngIf="parteAfectadaSeleccionado==''? true:false">Debe seleccionar una partes Interesada Afectada</small>
+
+                </div>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="Guardar" icon="pi pi-check"
+            (click)="guardar()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="cancelar()"></button>
+    </ng-template>
+</p-dialog>
+
+  
+<p-blockUI [blocked]="blocked">
+  <div fxLayout="column">
+      <div class="circulo"></div>
+      <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE</div>
+      <div style="align-self: center;">
+          <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;" >
+      </div>
+  </div>
+</p-blockUI>

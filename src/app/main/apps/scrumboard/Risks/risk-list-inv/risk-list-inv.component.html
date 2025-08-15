@@ -1,0 +1,128 @@
+<div class="mat-sidenav-container" *ngIf="!bloquearboton">
+
+    <div class="centersteep">
+
+        <div class="main-content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="card card-stats">
+
+                            <div class="card-header card-header-info card-header-icon">
+                                <div class="card-icon" style="width: 5%; height: 100%;">
+                                    <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+
+                                </div>
+                                <!--
+                                <form fxLayout="column" [formGroup]="objetivoForm">
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Elegir Estatus</mat-label>                                        
+                                        <mat-select [(value)]="selectedestatus" formControlName="addobjetivo" required
+                                            (selectionChange)="changeEstatus($event)">                                            
+                                            <mat-option *ngFor="let obj of listEstatus" [value]="obj.id_estado_riesgo"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Debe seleccionar el estatus</mat-error>
+                                    </mat-form-field>
+                                </form>-->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <hr style="height:3px;border:none;color:#969090;background-color:#969090;">
+
+                <!-- ********************FIN ENCABEZADO ****************************-->
+
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <div class="card-body table-responsive">
+                            <div class="example-header">
+                                <mat-form-field>
+                                    <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Buscar..">
+                                </mat-form-field>
+                            </div>
+                            <table mat-table [dataSource]="dataSource6" class="mat-elevation-z8"
+                                style="font-size: 14px; border-right: 1px solid black;">
+                                <!-- Checkbox Column -->
+                                <ng-container matColumnDef="id">
+                                    <th mat-header-cell *matHeaderCellDef [style.text-align]="center" style="width:7% !important;">
+                                        <h5 style="text-align: center;">Id</h5>
+                                    </th>
+                                    <td mat-cell *matCellDef="let element" class="mat-column"
+                                        [style.text-align]="center" style="width:7% !important;">
+                                        {{element.id}} </td>
+                                </ng-container>
+
+                                <!-- Name Column -->
+                                <ng-container matColumnDef="nombre">
+                                    <th mat-header-cell *matHeaderCellDef style="width:20% !important;">
+                                        <h5 style="text-align: center;">Nombre</h5>
+                                    </th>
+                                    <td mat-cell *matCellDef="let element" class="mat-column"
+                                        [style.text-align]="center" style="width:20% !important;">
+                                        {{element.nombre}} </td>
+                                </ng-container>
+
+                                <!-- Symbol Column -->
+                                <ng-container matColumnDef="descripcion">
+                                    <th mat-header-cell *matHeaderCellDef width ="25%">
+                                        <h5 style="text-align: center;">Descripcion</h5>
+                                    </th>
+                                    <td mat-cell *matCellDef="let element" class="mat-column"> {{element.descripcion}} </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="ip">
+                                    <th mat-header-cell *matHeaderCellDef style="width:10% !important;">
+                                        <h5 style="text-align: center;">IP</h5>
+                                    </th>
+                                    <td mat-cell *matCellDef="let element" class="mat-column"
+                                        [style.background-color]="element.colorries" style="width:10% !important;">
+                                        {{element.ip}} </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="hostname">
+                                    <th mat-header-cell *matHeaderCellDef width ="10%">
+                                        <h5 style="text-align: center;">Hostname</h5>
+                                    </th>
+                                    <td mat-cell *matCellDef="let element" class="mat-column"> {{element.hostname}} </td>
+                                </ng-container>
+
+                                <!--
+                                <ng-container matColumnDef="ubicacion">
+                                    <th mat-header-cell *matHeaderCellDef>
+                                        <h5 style="text-align: center;">Ubicacion</h5>
+                                    </th>
+                                    <td mat-cell *matCellDef="let element" class="mat-column">
+                                        <span *ngIf="element.s_riesgo_sdi=='1'">
+                                            SI
+                                        </span>
+                                        <span *ngIf="element.s_riesgo_sdi=='0'">
+                                            NO
+                                        </span>
+                                    </td>
+                                    <td mat-cell *matCellDef="let element" class="mat-column">
+                                        "{{element.s_riesgo_sdi}}==1?'SI':'NO'"
+                                    </td>
+                                </ng-container>
+                                -->
+                                <ng-container matColumnDef="custodio">
+                                    <th mat-header-cell *matHeaderCellDef>
+                                        <h5 style="text-align: center;">Custodio</h5>
+                                    </th>
+                                    <td mat-cell *matCellDef="let element" class="mat-column"> {{element.custodio}} </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+                                    (click)="selection.toggle(row)">
+                                </tr>   
+                            </table>
+                            <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+                        </div>
+                    </div>
+                </div>
+
+            </div>

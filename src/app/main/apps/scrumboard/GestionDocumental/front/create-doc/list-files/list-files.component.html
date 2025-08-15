@@ -1,0 +1,45 @@
+<p-card>
+	<ng-template pTemplate="title">
+		
+	</ng-template>
+	<ng-template pTemplate="subtitle">
+		
+	</ng-template>
+	<ng-template pTemplate="content">
+        <div class="container" style="z-index: 100;">
+            <p-orderList #orderlist controlsPosition="right" [value]="listFiles" [dragdrop]="true" [listStyle]="{'max-height':'30rem', 'z-index':'1000'}" (onReorder)="onReorder($event)">
+                <ng-template let-file pTemplate="item">
+                    <div class="product-item" style="border-bottom: groove;">
+                        <div class="image-container">
+                                <img src="assets/images/backgrounds/adj.png" [alt]="file.name" class="product-image" />
+                        </div>
+                        <div class="product-list-detail">
+                            <h5 class="p-mb-2">{{file.name}}</h5>
+
+                        </div>
+                        <div class="product-list-action">
+                            <h6 class="p-mb-2">{{file.order}}</h6>
+                            <span [class]="'product-badge status-' + file.name.toLowerCase()">{{file.order == '1' ? 'PRINCIPAL' : 'ANEXO'}}</span>
+                        </div>
+                        <p-divider layout="vertical"></p-divider>
+                        <div style="z-index: 99999;"  class="product-delete-icon">
+                            <button *ngIf="file.name.substring(file.name.lastIndexOf('.'),file.name.length) == '.pdf'" pButton pRipple icon="pi pi-eye" class="p-button-rounded p-button-success p-mr-2" (click)="showPdf('',file)"></button>
+                            <!--<button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger p-mr-2" (click)="deleteFile(file)"></button>-->
+                            <p-fileUpload #fileUpload icon="pi pi-pencil "  mode="basic" name="Files[]" customUpload="true" (uploadHandler)="uploadFile($event,fileUpload, file)" [auto]="true"></p-fileUpload>
+                        </div>
+                    </div>
+                </ng-template>
+            </p-orderList>
+        </div>
+	</ng-template>
+	<ng-template pTemplate="footer">
+        <div class="p-grid p-nogutter p-justify-between">
+            <p-button label="Atras" (onClick)="prevPage()" icon="pi pi-angle-left"></p-button>
+            <p-button label="Siguiente" (onClick)="nextPage()" icon="pi pi-angle-right" iconPos="right"></p-button>
+        </div>
+	</ng-template>
+</p-card>
+
+<div id='pdf-div' class='pdf-view'></div>
+
+

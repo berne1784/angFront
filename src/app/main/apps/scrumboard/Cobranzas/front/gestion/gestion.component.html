@@ -1,0 +1,239 @@
+<p-tabView styleClass="tabview-custom">
+    <p-tabPanel>
+        <ng-template pTemplate="header">
+            <i class="pi pi-calendar"></i>
+            <span>Gestión</span>
+        </ng-template>
+        <div class="grid">
+            <div class="col-4">
+                <div class="text-align: left p-3 border-round-sm font-bold">
+                    <p-selectButton [options]="stateOptions" [(ngModel)]="value" optionLabel="label" optionValue="value" (onChange)="cambioOpcion()"></p-selectButton>
+                </div>
+                <div >
+                    <button *ngIf="value === 'automatico'" pButton class="p-button-primary" label="Comenzar" icon="pi pi-check" (click)="comenzarGestion()"></button>
+                    <input  pInputText type="text" placeholder="Numero de Identificación" [(ngModel)]="num_id_ingre" />
+                    <button *ngIf="value === 'manual'"pButton class="p-button-primary" label="Obtener" icon="pi pi-check" (click)="obtenerCredito()"></button>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="progress-container">
+                    <div class="progress-bar" [style.width.%]="(numerador / denominador) * 100"></div>
+                    <div class="progress-text">{{ numerador }} / {{ denominador }}</div>
+                  </div>
+                  
+            </div>
+            <div class="col-4">
+            </div>
+        </div>        
+
+        <p></p>       
+        <label for="numero_credito">Créditos: </label>
+        <p-dropdown [disabled]="false" appendTo="body" optionLabel="numero_credito"
+            optionValue="numero_credito" (onChange)="onChangeCredito($event)" emptyFilterMessage="Sin resultados"
+            autofocusFilter="true" [virtualScroll]="true" itemSize="10" filter="true"
+            [(ngModel)]="num_cred_esco" inputId="numero_credito" [options]="listcreditos"
+            placeholder="Seleccionar el crédito" lazy="true" required>
+        </p-dropdown>
+
+        <p></p>
+
+        <div class="grid">
+            <div class="col-4">
+                <div class="text-align: left p-3 border-round-sm bg-primary font-bold">
+                    <span class="bolded">Nombres: </span><span>{{nombres}}</span><p></p>
+                    <span class="bolded">Identificación: </span><span>{{identificacion}}</span><p></p>
+                    <span class="bolded">Número Crédito: </span><span>{{numero_credito}}</span><p></p>
+                    <span class="bolded">Tipo Crédito: </span><span>{{tipo_credito}}</span><p></p>
+                    <span class="bolded">Tipo Garantía: </span><span>{{tipo_garantia}}</span><p></p>
+                    <span class="bolded">Es Garante (otros créditos): </span><span>{{validacion_garante}}</span><p></p>
+                    <span class="bolded">Es Codeudor (otros créditos): </span><span>{{validacion_codeudor}}</span><p></p>
+                    <span class="bolded">Saldo Ahorros: </span><span>{{saldo_ahorros}}</span><p></p>
+                    <span class="bolded">Días vencidos: </span><span>{{diasmora_actual}}</span><p></p>
+                    <span class="bolded">Estado Crédito: </span><span>{{estado_credito}}</span><p></p>
+                    <span class="bolded">Agencia: </span><span>{{agencia}}</span><p></p>
+                    <span class="bolded">Saldo Capital: </span><span>{{saldo_capital}}</span><p></p>
+                    <span class="bolded">Días Promedio: </span><span>{{dias_promedio}}</span><p></p>
+                    <span class="bolded">Cuenta atada: </span><span>{{cuenta}}</span><p></p>
+                    <span class="bolded">Fecha credito: </span><span>{{fecha_credito}}</span><p></p>
+                    <span class="bolded">Oficial gestiona: </span><span>{{oficial_gestiona}}</span><p></p>
+                    <span class="bolded">Fecha cuota: </span><span>{{fecha_cuota}}</span><p></p>
+                </div>
+            </div>
+            <div class="col-5">
+                <p-table [columns]="columasTel" [value]="tablaTelefonos" [tableStyle]="{ 'min-width': '50rem' }"
+                    [rows]="15" [totalRecords]="totalRegTel" [paginator]="true"
+                    [rowHover]="true" [showCurrentPageReport]="true" 
+                    currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros">
+                    <ng-template pTemplate="header" let-columns>
+                        <tr>
+                            <th *ngFor="let col of columns">
+                                {{ col.header }}
+                            </th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-rowData let-columns="columns">
+                        <tr>
+                            <td *ngFor="let col of columns">
+                                {{ rowData[col.field] }}
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+            <div class="col-3">
+                <div class="text-align: left p-3 border-round-sm bg-primary font-bold">
+                    <span class="bolded">Calificación inicial: </span><span>{{calificacion_inicial}}</span><p></p>
+                    <span class="bolded">Calificación actual: </span><span>{{calificacion_actual}}</span><p></p>
+                    <span class="bolded">Calificación proyectada: </span><span>{{calificacion_proyectada}}</span><p></p>
+                    <span class="bolded">Provisión inicial: </span><span>{{provision_inicial}}</span><p></p>
+                    <span class="bolded">Provisión actual: </span><span>{{provision_actual}}</span><p></p>
+                    <span class="bolded">Provisión proyectada: </span><span>{{provision_proyectada}}</span><p></p>
+                    <span class="bolded">Cuotas Canceladas: </span><span>{{cuotas_canceladas}}</span><p></p>
+                    <span class="bolded">Cuotas Faltantes: </span><span>{{cuotas_faltantes}}</span><p></p>
+                    <span class="bolded">Cuotas Vencidas: </span><span>{{cuotas_vencidas}}</span><p></p>
+                    <span class="bolded">Capital Vencido: </span><span>{{capital_vencido}}</span><p></p>
+                    <span class="bolded">Interes Vencido: </span><span>{{interes_vencido}}</span><p></p>
+                    <span class="bolded">Mora Vencido: </span><span>{{mora_vencido}}</span><p></p>
+                    <span class="bolded">Número SIC: </span><span>{{numero_sic}}</span><p></p>
+                </div>
+            </div>
+        </div>        
+
+        <p></p>
+        <div class="grid">
+            <div class="col-5">
+                <label for="codigo_gestion">Gestión: </label>
+                <p-dropdown [disabled]="false" appendTo="body" optionLabel="descripcion"
+                    optionValue="codigo_gestion" (onChange)="onChangeGestion($event)" emptyFilterMessage="Sin resultados"
+                    autofocusFilter="true" [virtualScroll]="true" itemSize="10" filter="true"
+                    [(ngModel)]="id_gestion" inputId="codigo_gestion" [options]="listGestiones"
+                    placeholder="Seleccionar la gestión" lazy="true" required>
+                </p-dropdown>
+                <p-calendar *ngIf="id_gestion === '1'" [(ngModel)]="fecha_comp" [showTime]="true" [showSeconds]="true" placeholder="Seleccionar fecha compromiso"></p-calendar>
+                <input *ngIf="id_gestion === '1'" pInputText type="text" placeholder="Monto compromiso" [(ngModel)]="monto_comp" />
+                <textarea rows="3" cols="50" placeholder="Observaciones" pInputTextarea [(ngModel)]="observaciones"></textarea>
+                <button pButton class="p-button-primary" label="Guardar Gestión" icon="pi pi-cog" (click)="guardarGestion()"></button>
+            </div>
+            <div class="col-3">
+            </div>
+            <div class="col-4">
+                <label for="codigo_gestion">Nuevo Teléfono: </label>
+                <p-inputSwitch [(ngModel)]="checked" (onChange)="onChangeNuevoTel($event)"></p-inputSwitch>
+                <div class="card flex justify-content-center">
+                    <p-dropdown *ngIf="checked === true" [options]="relaciones" [(ngModel)]="selectedRelacion" optionLabel="name" 
+                    [showClear]="true" placeholder="Seleccione la relación" (onChange)="onChangeRelacion($event)"></p-dropdown>
+                    <input *ngIf="checked === true" type="text" pInputText [(ngModel)]="nuevoTel" />
+                </div>
+            </div>
+        </div>
+    </p-tabPanel>
+    <p-tabPanel header="Header II">
+        <ng-template pTemplate="header">
+            <i class="pi pi-user"></i>
+            <span>Tabla de Pagos</span>
+        </ng-template>
+            <div class="card">
+                <p-table [columns]="cols" [value]="listPagos" [tableStyle]="{ 'min-width': '50rem' }"
+                    [rows]="15" [totalRecords]="totalRecords" [paginator]="true"
+                    [rowHover]="true" [showCurrentPageReport]="true" 
+                    currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros">
+                    <ng-template pTemplate="header" let-columns>
+                        <tr>
+                            <th *ngFor="let col of columns">
+                                {{ col.header }}
+                            </th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-rowData let-columns="columns">
+                        <tr>
+                            <td *ngFor="let col of columns">
+                                {{ rowData[col.field] }}
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+    </p-tabPanel>
+    <p-tabPanel header="Header III">
+        <ng-template pTemplate="header">
+            <i class="pi pi-search"></i>
+            <span>Tabla de Amortización</span>
+        </ng-template>
+        <div class="card">
+            <p-table [columns]="columnas" [value]="tablaAmortiza" [tableStyle]="{ 'min-width': '50rem' }"
+                [rows]="15" [totalRecords]="totalRegistros" [paginator]="true"
+                [rowHover]="true" [showCurrentPageReport]="true" 
+                currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros">
+                <ng-template pTemplate="header" let-columns>
+                    <tr>
+                        <th *ngFor="let col of columns">
+                            {{ col.header }}
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-columns="columns">
+                    <tr>
+                        <td *ngFor="let col of columns">
+                            {{ rowData[col.field] }}
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </p-tabPanel>
+
+    <p-tabPanel header="Header III">
+        <ng-template pTemplate="header">
+            <i class="pi pi-table"></i>
+            <span>Tabla de Cuotas Vencidas</span>
+        </ng-template>
+        <div class="card">
+            <p-table [columns]="colums" [value]="tablaCuotasVen" [tableStyle]="{ 'min-width': '50rem' }"
+                [rows]="15" [totalRecords]="totalReg" [paginator]="true"
+                [rowHover]="true" [showCurrentPageReport]="true" 
+                currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros">
+                <ng-template pTemplate="header" let-columns>
+                    <tr>
+                        <th *ngFor="let col of columns">
+                            {{ col.header }}
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-columns="columns">
+                    <tr>
+                        <td *ngFor="let col of colums">
+                            {{ rowData[col.field] }}
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </p-tabPanel>
+    <p-tabPanel header="Header II">
+        <ng-template pTemplate="header">
+            <i class="pi pi-user"></i>
+            <span>Histórico de Gestiones</span>
+        </ng-template>
+            <div class="card">
+                <p-table [columns]="cols1" [value]="listGestionesHist" [tableStyle]="{ 'min-width': '50rem' }"
+                    [rows]="15" [totalRecords]="totalRecords" [paginator]="true"
+                    [rowHover]="true" [showCurrentPageReport]="true" 
+                    currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros">
+                    <ng-template pTemplate="header" let-columns>
+                        <tr>
+                            <th *ngFor="let col of columns">
+                                {{ col.header }}
+                            </th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-rowData let-columns="columns">
+                        <tr>
+                            <td *ngFor="let col of columns">
+                                {{ rowData[col.field] }}
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+    </p-tabPanel>
+</p-tabView>

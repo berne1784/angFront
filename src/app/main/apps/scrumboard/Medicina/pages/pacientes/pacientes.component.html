@@ -1,0 +1,76 @@
+<div class="flex-container" fxFlex="auto" fxLayout="row" *ngIf="blocked==false">
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px;">
+        <p-toast position="bottom-center"></p-toast>
+        <div fxLayout="row" style="width: 100%; text-align: -webkit-center;">
+            <div style="color: #000000; margin:  25px 0 25px 5px; font-size: 22px; font-weight: bolder;width: 100%;">
+                <span style="color: #0078c1;"><b>{{titlePage}}</b></span>
+            </div>
+        </div>
+        <div fxLayout="row">
+            <div class="mat-elevation-z4">
+                
+                <p-table #dt [value]="listPacientes" selectionMode="single" [loading]="loading"
+                    [rows]="10" [totalRecords]="totalRecords" [paginator]="true"
+                    [rowHover]="true" styleClass="p-datatable-responsive-demo"
+                    currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros"
+                    [showCurrentPageReport]="true" [globalFilterFields]="['NumeroIdentificacion','Apellidos', 'Nombres']">
+                    <ng-template pTemplate="caption">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            <h5 class="p-m-0">{{nameTable}}</h5>
+                            <span class="p-input-icon-left">
+                                <i class="pi pi-search"></i>
+                                <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                    placeholder="Buscar..." />
+                            </span>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Identificación</th>
+                            <th>Apellidos</th>
+                            <th>Nombres</th>
+                            <th>Proceso</th>
+                            <th>Cargo</th>
+                            <th></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-paciente>
+                        <tr>
+                            <td>{{paciente.NumeroIdentificacion}}</td>
+                            <td>{{paciente.Apellidos}}</td>
+                            <td>{{paciente.Nombres}}</td>
+                            <td>{{paciente.Departamento}}</td>
+                            <td>{{paciente.Cargo}}</td>
+                            <td>
+                                <button pButton pRipple icon="pi pi-book" class="p-button-rounded p-button-info" 
+                                        style="margin-right: 2px;" pTooltip="Historia Clínica" tooltipPosition="top" 
+                                        [routerLink]="['/boards/60/pacientes/historia', paciente.CodigoEmpleado]"></button>
+                                <button pButton pRipple icon="pi pi-plus" class="p-button-rounded p-button-secondary" 
+                                        style="margin-right: 2px;" pTooltip="Nueva Consulta" tooltipPosition="top"
+                                        [routerLink]="['/boards/60/pacientes/consulta', paciente.CodigoEmpleado]"></button>
+                            </td> 
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            En total hay {{listPacientes ? listPacientes.length : 0 }} Pacientes.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE</div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;" >
+        </div>
+    </div>
+</p-blockUI>
+
+<p-confirmDialog></p-confirmDialog>

@@ -1,0 +1,451 @@
+<div class="flex-container" fxFlex="auto" fxLayout="row">   
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px;">
+        <p-toast position="bottom-center"></p-toast>
+        <div fxLayout="row">
+            <div style="color: #000000; margin:  25px 0 25px 5px; font-size: 22px; font-weight: bolder;">{{titlePage}}</div>
+        </div>
+        <div fxLayout="row">
+            <div class="mat-elevation-z4">
+                <p-toolbar styleClass="p-mb-4">
+                    <ng-template pTemplate="left">
+                        <button *ngIf="rolSol == 'solicitud'" pButton pRipple label="Nuevo" icon="pi pi-plus" class="p-button-success p-mr-2" (click)="openNew()"></button>
+                    </ng-template>
+            
+                    <ng-template pTemplate="right">
+                        <button *ngIf="false" pButton pRipple label="Archivar" icon="pi pi-upload" class="p-button-help" (click)="archivarContract()" [disabled]="!selectedContracts || !selectedContracts.length"></button>
+                    </ng-template>
+                    
+                    <!-- Cambio para generar reporte consolidado de contratos -->
+                    <ng-template pTemplate="right">
+                        <button pButton pRipple label="Generar Reporte" icon="pi pi-download" class="p-button-info" (click)="generarReporte()"></button>
+                    </ng-template>
+
+                </p-toolbar>
+            
+                <p-table #dt [value]="contracts" [lazy]="true" (onLazyLoad)="loadContratos($event)" selectionMode="single" [rows]="7" [totalRecords]="totalRecords" [paginator]="true" [globalFilterFields]="['CON_FECHA','ID_PROCESO','TCON_ID']"
+                    [(selection)]="selectedContracts" [rowHover]="true"
+                    currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros" [showCurrentPageReport]="true">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th style="width: 2%">
+                                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                            </th>
+                            <th style="width: 8%">Fecha Contrato</th>
+                            <th style="width: 14%">Contrato</th>
+                            <th style="width: 14%">Proceso</th>
+                            <th style="width: 16%">Tipo de contrato</th>
+                            <th style="width: 8%">Vencimiento</th>
+                            <th style="width: 20%">Proveedor</th>
+                            <th style="width: 14%">Estado</th>
+                            <th style="width: 4%"></th>
+                        </tr>
+                        <tr>
+                            <th></th>
+                            <th>
+                                <p-calendar clearLabel='Limpiar' (onSelect)="filterDate($event,dt, 'CON_FECHA')" (onClearClick)="dt.filter('', 'CON_FECHA', 'equals')" [showButtonBar]="true" styleClass="p-column-filter" placeholder="Todos" [readonlyInput]="true" dateFormat="dd/mm/yy" [showClear]="true"></p-calendar>
+                            </th>
+                            <th><p-columnFilter type="text" field="CON_NUMERO" matchMode="contains"></p-columnFilter></th>
+                            <th>
+                                <p-columnFilter field="ID_PROCESO" matchMode="in" [showMenu]="true">
+                                    <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                        <p-dropdown [ngModel]="value" [options]="listProcesos" (onChange)="filter($event.value)" placeholder="Todos" [showClear]="false">
+                                            <ng-template let-option pTemplate="item">
+                                                <span>{{option.label}}</span>
+                                            </ng-template>
+                                        </p-dropdown>
+                                    </ng-template>
+                                </p-columnFilter>
+                            </th>
+                            <th>
+                                <p-columnFilter field="TCON_ID" matchMode="equals" [showMenu]="true">
+                                    <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                        <p-dropdown [ngModel]="value" lazy="true" filter="true" [virtualScroll]="true" itemSize="30" [options]="listTipoContratos" (onChange)="filter($event.value)" placeholder="Todos" [showClear]="false">
+                                            <ng-template let-option pTemplate="item">
+                                                <span>{{option.label}}</span>
+                                            </ng-template>
+                                        </p-dropdown>
+                                    </ng-template>
+                                </p-columnFilter>
+                            <th>
+                                <p-calendar (onSelect)="filterDate($event,dt, 'CON_FECHA_VENCE')" (onClearClick)="dt.filter('', 'date', 'equals')" [showButtonBar]="true" styleClass="p-column-filter" placeholder="Todos" [readonlyInput]="true" dateFormat="dd/mm/yy"></p-calendar>
+                            </th>                            
+                            <th>
+                                <p-columnFilter field="ID_PROVEEDOR" matchMode="equals" [showMenu]="true">
+                                    <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                        <p-dropdown [ngModel]="value" lazy="true" filter="true" [virtualScroll]="true" itemSize="30" [autosize]="true" [options]="listProveedores" (onChange)="filter($event.value)" placeholder="Todos" [showClear]="false">
+                                            <ng-template let-option pTemplate="item">
+                                                <span>{{option.label}}</span>
+                                            </ng-template>
+                                        </p-dropdown>
+                                    </ng-template>
+                                </p-columnFilter>
+                            </th>
+                            <th>
+                                <p-columnFilter field="CON_EST_ID" matchMode="equals" [showMenu]="true">
+                                    <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                        <p-dropdown [ngModel]="value" lazy="true" filter="true" [options]="statuses" (onChange)="filter($event.value)" placeholder="Todos" [showClear]="false">
+                                            <ng-template let-option pTemplate="item">
+                                                <span>{{option.label}}</span>
+                                            </ng-template>
+                                        </p-dropdown>
+                                    </ng-template>
+                                </p-columnFilter>
+                            </th>
+                            <th>
+
+                            </th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-contract>
+                        <tr>
+                            <td>
+                                <p-tableCheckbox [value]="contract"></p-tableCheckbox>
+                            </td>
+                            <td>{{contract.CON_FECHA | date: 'dd/MM/yyyy'}}</td>
+                            <td>{{contract.CON_NUMERO}}</td>
+                            <td>{{searchName(listProcesos,contract.ID_PROCESO)}}</td>
+                            <td>{{searchName(listTipoContratos,contract.TCON_ID)}}</td>
+                            <td>{{contract.CON_FECHA_VENCE  | date:'dd/MM/yyyy'}}</td>
+                            <td>{{searchName(listProveedores,contract.ID_PROVEEDOR)}}</td>
+                            <td><span [class]="'product-badge status-' + (contract.CON_EST_ID ? contract.CON_EST_ID : '')">{{searchName(statuses,contract.CON_EST_ID)}}</span></td>
+                            <td>
+                                <button pButton pRipple icon="pi pi-eye" class="p-button-rounded p-button-info p-mr-2" (click)="verContract(contract)" pTooltip="Ver" tooltipPosition="top" ></button>
+                                <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-secondary" (click)="openEdit(contract)" pTooltip="Editar" tooltipPosition="top" *ngIf= "((contract.CON_EST_ID == '1')||(contract.CON_EST_ID == '3'))"></button>
+                            </td> 
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            En total hay {{contracts ? contracts.length : 0 }} contratos.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+     </div>
+</div>
+
+<p-dialog [(visible)]="obsSolDialog" [style]="{width: '450px'}" header="Observaciones" [modal]="true" styleClass="p-fluid">
+    <ng-template pTemplate="content">
+            <div fxLayout="column" fxLayoutAlign="space-around  stretch">
+                <div fxLayout="row" fxLayoutGap="10px" >
+                    <p-table #dt [value]="listObsSol" selectionMode="single" [rows]="7" [paginator]="true" [globalFilterFields]="['CON_FECHA','ID_PROCESO','TCON_ID']"
+                        [rowHover]="true" dataKey="observacion.CODIGO"
+                        currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros" [showCurrentPageReport]="true">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th>Fecha Observación</th>
+                                <th>Observación</th>
+                                <th>Estado</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-observacion>
+                            <tr>
+                                <td>{{observacion.fcreacion}}</td>
+                                <td>{{observacion.observaciones}}</td>
+                                <td>{{searchName(statuses,observacion.status.value)}}</td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                En total hay {{listObsSol ? listObsSol.length : 0 }} Observaciones.
+                            </div>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </div>
+    </ng-template>
+    
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="Cerrar" icon="pi pi-times" (click)="hideObsSolDialog()"></button>
+    </ng-template>
+</p-dialog>
+
+<p-dialog [(visible)]="productDialog" [style]="{width: '700px'}" header="Contrato" [modal]="true" styleClass="p-fluid">
+    <ng-template pTemplate="content">
+            <div fxLayout="column" fxLayoutAlign="space-around  stretch" fxLayoutGap="10px grid">
+                <div fxLayout="row" fxLayoutGap="10px" >
+                    <div>
+                        <label for="tittle">Título</label>
+                        <input type="text" [readonly]="readOnly" pInputText id="tittle" [(ngModel)]="contract.CON_TITULO" required autofocus />
+                        <small class="p-error" *ngIf="submitted && !contract.CON_TITULO">Título es requerido.</small>
+                    </div>
+                    <div *ngIf="((contract.CON_EST_ID == '4')||(contract.CON_EST_ID == '5'))">
+                        <label for="contract">Contrato</label>
+                        <input type="text" readonly="{{isNew}}" pInputText id="contract" [(ngModel)]="contract.CON_NUMERO" required autofocus />
+                    </div>
+                    <div *ngIf="isNew">
+                        <label for="fecha_contrato">Fecha Contrato</label>
+                        <p-calendar appendTo="body" [disabled]="true" inputId="fecha_contrato" [(ngModel)]="contract.CON_FECHA"  dateFormat="dd/mm/yy" showButtonBar="true" required></p-calendar>
+                        <small class="p-error" *ngIf="submitted && !contract.CON_FECHA">Fecha de contrato es requerida.</small>
+                    </div>
+                    <div *ngIf="isNew">
+                        <label for="fecha_vencimiento">Fecha Vencimiento</label>
+                        <p-calendar  appendTo="body" [disabled]="readOnly" readonly="readOnly" inputId="fecha_vencimiento" [(ngModel)]="contract.CON_FECHA_VENCE"  dateFormat="dd/mm/yy" showButtonBar="true" required></p-calendar>
+                        <small class="p-error" *ngIf="submitted && !contract.CON_FECHA_VENCE">Fecha de Vencimiento es requerida.</small>
+                    </div>
+                    <div>
+                        <label for="tipo_contrato">Tipo Contrato</label>
+                        <p-dropdown #list appendTo="body" [readonly]="readOnly" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="contract.TCON_ID" inputId="tipo_contrato" [options]="listTipoContratos" placeholder="Seleccionar" [virtualScroll]="false" required>
+                            <ng-template let-option pTemplate="item">
+                                {{option.label}}
+                            </ng-template>
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="submitted && !contract.TCON_ID">Tipo Contrato es requerido.</small>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label for="codigo_proveedor">Proveedor:</label>
+                        <p-dropdown  appendTo="body" [readonly]="readOnly" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="contract.ID_PROVEEDOR" inputId="codigo_proveedor" [options]="listProveedores" placeholder="Seleccionar" lazy="true" required>
+                            <ng-template let-option pTemplate="item">
+                                {{option.label}}
+                            </ng-template>
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="submitted && !contract.ID_PROVEEDOR">Proveedor es requerido.</small>
+                    </div>     
+                    <!-- Cambio para seleccionar el tipo de proveedor -->
+                    <div fxFlex="100">
+                        <label for="codigo_tipo_proveedor">Tipo Prov.:</label>
+                        <p-dropdown  appendTo="body" [readonly]="readOnly" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="false" filter="true" [(ngModel)]="contract.ID_TIPO_PROVEEDOR" inputId="codigo_tipo_proveedor" [options]="listTipoProveedor" placeholder="Seleccionar" lazy="true" required>
+                            <ng-template let-option pTemplate="item">
+                                {{option.label}}
+                            </ng-template>
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="submitted && !contract.ID_TIPO_PROVEEDOR">Tipo Proveedor es requerido.</small>
+                    </div> 
+                    <div fxFlex="100">
+                        <label for="codigo_proceso">Proceso</label>
+                        <p-dropdown  appendTo="body" [readonly]="readOnly" (onChange)="onChangeProceso($event)" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="contract.ID_PROCESO" inputId="codigo_proceso" [options]="listProcesos" placeholder="Seleccionar" lazy="true" required>
+                            <ng-template let-option pTemplate="item">
+                                {{option.label}}
+                            </ng-template>
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="submitted && !contract.ID_PROCESO">Proceso es requerido.</small>
+                    </div>
+                    <div fxFlex="100">
+                        <label for="codigo_administrador">Líder</label>
+                        <p-dropdown  appendTo="body" [readonly]="readOnly" emptyFilterMessage="Sin resultados" autofocusFilter="true" [virtualScroll]="true" itemSize="30" filter="true" [(ngModel)]="contract.ID_ADMINISTRADOR" inputId="codigo_administrador" [options]="listAdministradores" placeholder="Seleccionar" [virtualScroll]="false" required>
+                            <ng-template let-option pTemplate="item">
+                                {{option.label}}
+                            </ng-template>
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="submitted && !contract.ID_ADMINISTRADOR">Administrador es requerido.</small>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label for="anticipo">Anticipo</label>
+                        <p-dropdown appendTo="body" [readonly]="readOnly" [(ngModel)]="contract.CON_ANTICIPO" inputId="anticipo" [options]="listAnticipo" placeholder="Seleccionar" [virtualScroll]="false" required>
+                            <ng-template let-option pTemplate="item">
+                                {{option.label}}
+                            </ng-template>
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="submitted && !contract.CON_ANTICIPO">Anticipo es requerido.</small>
+                    </div>
+
+                    <div fxFlex="100">
+                        <label for="garantia">Garantia</label>
+                        <p-dropdown appendTo="body" [readonly]="readOnly" [(ngModel)]="contract.CON_GARANTIA" inputId="garantia" [options]="listGarantia" placeholder="Seleccionar" [virtualScroll]="false" required>
+                            <ng-template let-option pTemplate="item">
+                                {{option.label}}
+                            </ng-template>
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="submitted && !contract.CON_GARANTIA">Garantia es requerido.</small>
+                    </div>
+
+                    <div fxFlex="100">
+                        <label for="critico">Contrato Critico</label>
+                        <p-dropdown appendTo="body" [readonly]="readOnly" [(ngModel)]="contract.CON_CRITICO" inputId="critico" [options]="listCritico" placeholder="Seleccionar" [virtualScroll]="false" required>
+                            <ng-template let-option pTemplate="item">
+                                {{option.label}}
+                            </ng-template>
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="submitted && !contract.CON_CRITICO">Contrato Critico es requerido.</small>
+                    </div>
+                
+                    <div fxFlex="100">
+                        <label for="price">Valor Total Contrato</label>
+                        <p-inputNumber  id="price" [disabled]="readOnly" [(ngModel)]="contract.CON_VALOR_TOTAL" mode="currency" currency="USD" locale="en-US" required></p-inputNumber>
+                        <small class="p-error" *ngIf="submitted && !contract.CON_VALOR_TOTAL">Valor Total es requerido.</small>
+                    </div>
+                </div>
+                
+                <div fxLayout="row" fxLayoutGap="10px" *ngIf="((contract.CON_EST_ID == '2') || (contract.CON_EST_ID == '5') || (contract.CON_EST_ID == '6'))">
+                    <div fxFlex="100">
+                        <label for="riesgo_documentacion">Riesgo de documentación</label>
+                        <p-dropdown appendTo="body" [readonly]="readOnlyRiesgo" [(ngModel)]="contract.RIESGO_DOCUMENTACION" inputId="riesgo_documentacion" [options]="listRiesgoDocumentacion" placeholder="Seleccionar" [virtualScroll]="false" required>
+                            <ng-template let-option pTemplate="item">
+                                {{option.label}}
+                            </ng-template>
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="submitted && !contract.RIESGO_DOCUMENTACION">Campo es requerido.</small>
+                    </div>
+
+                    <div fxFlex="100">
+                        <label for="riesgo_legislacion">Riesgo de legislación</label>
+                        <p-dropdown appendTo="body" [readonly]="readOnlyRiesgo" [(ngModel)]="contract.RIESGO_LEGISLACION" inputId="riesgo_legislacion" [options]="listRiesgoLegislacion" placeholder="Seleccionar" [virtualScroll]="false" required>
+                            <ng-template let-option pTemplate="item">
+                                {{option.label}}
+                            </ng-template>
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="submitted && !contract.RIESGO_LEGISLACION">Campo es requerido.</small>
+                    </div>
+
+                    <div fxFlex="100">
+                        <label for="riesgo_capacidad">Riesgo de capacidad</label>
+                        <p-dropdown appendTo="body" [readonly]="readOnlyRiesgo" [(ngModel)]="contract.RIESGO_CAPACIDAD" inputId="riesgo_capacidad" [options]="listRiesgoCapacidad" placeholder="Seleccionar" [virtualScroll]="false" required>
+                            <ng-template let-option pTemplate="item">
+                                {{option.label}}
+                            </ng-template>
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="submitted && !contract.RIESGO_CAPACIDAD">Campo es requerido.</small>
+                    </div>
+                
+                </div>
+
+                <div fxLayout="row" fxLayoutGap="10px" *ngIf="((contract.CON_EST_ID == '2') || (contract.CON_EST_ID == '5') || (contract.CON_EST_ID == '6'))">
+                    <div fxFlex="100">
+                        <label for="riesgo_legal">Riesgo legal</label>
+                        <textarea id="riesgo_legal" [rows]="2" [cols]="30" pInputTextarea [readonly]="readOnlyRiesgo"
+                                    autoResize="autoResize" [(ngModel)]="contract.RIESGO_LEGAL" required></textarea>                             
+                        <small class="p-error" *ngIf="submitted && !contract.RIESGO_LEGAL">Campo es requerido.</small>
+                    </div>
+                </div>
+
+                <p-divider></p-divider>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label for="observaciones">Observaciones</label>
+                        <textarea id="observaciones" [rows]="5" [cols]="30" pInputTextarea autoResize="autoResize" [(ngModel)]="contract.CON_SOL_OBSERVACIONES" required autofocus></textarea>                             
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxLayout="column" fxFlex="20">                 
+                        <div>
+                            <button id="btnObs" pButton class="p-button-primary" label="Ver observaciones" icon="pi pi-eye" (click)="showObsSolDialog()"></button>
+                        </div>
+                    </div>
+                </div>
+                <p-divider></p-divider>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <p-panel header="Documentos" collapsed="false" [toggleable]="true">
+                            <div fxLayout="row" fxLayoutGap="10px">
+                                <div fxFlex="25">
+                                    <label for="tipo_documento">Tipo Documento</label>
+                                    <p-dropdown appendTo="body" [readonly]="readOnly" [(ngModel)]="selectedTipoDocument" inputId="tipo_documento" [options]="listTipoDocuments" placeholder="Seleccionar" [virtualScroll]="false">
+                                        <ng-template let-option pTemplate="item">
+                                            {{option.label}}
+                                        </ng-template>
+                                    </p-dropdown>   
+                                </div>
+                                <div fxFlex="25">
+                                    <label></label>
+                                    <p-fileUpload #fileUpload [auto]="true" [disabled]="readOnly || !selectedTipoDocument" mode="basic" chooseLabel="Cargar" name="documentsFiles[]" customUpload="true" (uploadHandler)="uploadsDocuments($event,fileUpload)" ></p-fileUpload>
+                                </div>  
+                                <div fxFlex="50">
+                                    <p-table [value]="listDocumentsUpload">
+                                        <ng-template pTemplate="header">
+                                            <tr>
+                                                <th>Documento</th>
+                                                <th>Archivo</th>
+                                                <th></th>
+                                            </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="body" let-document>
+                                            <tr>
+                                                <td style="padding: 0px !important;">{{document.tipo_documento.label}}</td>
+                                                <td *ngIf="isNew" style="padding: 0px !important;">{{document.filename}}</td>
+                                                <td *ngIf="isNew==false" style="padding: 0px !important;"><button pButton class="p-button-rounded p-button-success p-mr-2" [disabled] = "document.path == undefined" label="Ver" icon="pi pi-eye"  (click)="visualizarDoc(document.path, document.filename)"></button></td>
+                                                <td *ngIf="!(isNew==false && isEdit==false)" style="padding: 0px !important;"><button pButton class="p-button-rounded p-button-warning" icon="pi pi-trash" label="Quitar"  (click)="quitarArchivo(document)"></button></td>
+                                            </tr>
+                                        </ng-template>
+                                    </p-table>
+                                </div>
+                            </div>  
+                        </p-panel>
+
+                       <!--  <p-panel header="Contrato" collapsed="false" *ngIf="hideUploadCon == false" [toggleable]="true">
+                            <div fxLayout="row" fxLayoutGap="10px">
+                                <div fxFlex="25">
+                                    <label></label>
+                                    <p-fileUpload #fileUpload [auto]="true" [disabled]="hideBtnCon" mode="basic" chooseLabel="Cargar Contrato" name="Files[]" customUpload="true" (uploadHandler)="uploadsConFiles($event,fileUpload)" ></p-fileUpload>
+                                </div> 
+                                <div fxFlex="50">
+                                    <p-table [value]="listFileUpload">
+                                        <ng-template pTemplate="header">
+                                            <tr>
+                                                <th>Documento</th>
+                                                <th>Archivo</th>
+                                                <th></th>
+                                            </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="body" let-document>
+                                            <tr>
+                                                <td style="padding: 0px !important;">{{document.tipo_documento.label}}</td>
+                                                <td *ngIf="isNew" style="padding: 0px !important;">{{document.filename}}</td>
+                                                <td *ngIf="isNew==false" style="padding: 0px !important;"><button pButton class="p-button-rounded p-button-success p-mr-2" [disabled] = "document.path == undefined" label="Ver" icon="pi pi-eye"  (click)="verArchivo(document.path, document.filename)"></button></td>
+                                                <td *ngIf="!(isNew==false && isEdit==false)" style="padding: 0px !important;"><button pButton class="p-button-rounded p-button-warning" icon="pi pi-trash" label="Quitar"  (click)="quitarArchivo(document)"></button></td>
+                                            </tr>
+                                        </ng-template>
+                                    </p-table>
+                                </div> 
+                            </div>  
+                        </p-panel> -->
+
+                        <p-panel header="Contrato Digitalizado" collapsed="false" *ngIf="hideUploadDig == false" [toggleable]="true">
+                            <div fxLayout="row" fxLayoutGap="10px">
+                                <div fxFlex="25">
+                                    <label></label>
+                                    <p-fileUpload #fileUpload [auto]="true" [disabled]="hideBtnDig" mode="basic" chooseLabel="Cargar Digitalizado" name="FilesDig[]" customUpload="true" (uploadHandler)="uploadsDigFiles($event,fileUpload)" ></p-fileUpload>
+                                </div> 
+                                <div fxFlex="50">
+                                    <p-table [value]="listFileDigUpload">
+                                        <ng-template pTemplate="header">
+                                            <tr>
+                                                <th>Documento</th>
+                                                <th>Archivo</th>
+                                                <th></th>
+                                            </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="body" let-document>
+                                            <tr>
+                                                <td style="padding: 0px !important;">{{document.tipo_documento.label}}</td>
+                                                <td *ngIf="isNew" style="padding: 0px !important;">{{document.filename}}</td>
+                                                <td *ngIf="isNew==false" style="padding: 0px !important;"><button pButton class="p-button-rounded p-button-success p-mr-2" [disabled] = "document.path == undefined" label="Ver" icon="pi pi-eye"  (click)="visualizarDoc(document.path, document.filename)"></button></td>
+                                                <td *ngIf="!(isNew==false && isEdit==false)" style="padding: 0px !important;"><button pButton class="p-button-rounded p-button-warning" icon="pi pi-trash" label="Quitar"  (click)="quitarArchivo(document)"></button></td>
+                                            </tr>
+                                        </ng-template>
+                                    </p-table>
+                                </div> 
+                            </div>  
+                        </p-panel>
+                    </div>
+                </div>
+            </div>
+    </ng-template>
+    
+    <ng-template pTemplate="footer">
+        <button *ngIf="hideBtnDev==false"  pButton class="p-button-danger" label="Devolver" icon="pi pi-check"  (click)="setEstado('3')"></button>
+        <button *ngIf="hideBtnDig==false"  pButton class="p-button-primary" label="Guardar Digitalizado" icon="pi pi-check"  (click)="setEstado('5')"></button>
+        <button *ngIf="hideBtnArch==false"  pButton class="p-button-primary" label="Archivar" icon="pi pi-folder-open"  (click)="setEstado('6')"></button>
+        <!-- <button *ngIf="hideBtnElab==false"  pButton class="p-button-primary" label="Guardar Contrato" icon="pi pi-check"  (click)="setEstado('4')"></button> -->
+        <button *ngIf="hideBtnSend==false"  pButton class="p-button-primary" label="Enviar" icon="pi pi-check"  (click)="setEstado('2')"></button>
+        <button *ngIf="hideBtnSave==false"  pButton class="p-button-primary" label="Guardar" icon="pi pi-check"  (click)="saveContract()"></button>
+        <button *ngIf="isEdit"  pButton class="p-button-primary" label="Editar" icon="pi pi-check"  (click)="saveContract()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialog()"></button>
+    </ng-template>
+</p-dialog>
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE</div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;" >
+        </div>
+    </div>
+</p-blockUI>
+
+<p-confirmDialog [style]="{width: '450px'}" icon="pi pi-exclamation-triangle"></p-confirmDialog>

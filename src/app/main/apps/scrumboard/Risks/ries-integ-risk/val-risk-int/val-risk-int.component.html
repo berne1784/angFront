@@ -1,0 +1,96 @@
+<div class="flex-container" fxFlex="auto" fxLayout="row">
+  <div fxLayout="column" fxFlex="auto" style="padding: 10px">
+    <p-toast position="bottom-center"></p-toast>
+    <div fxLayout="row" style="width: 100%; text-align: -webkit-center">
+      <div style=" color: #000000; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder; width: 100%;" >
+        <span style="color: #0078c1"
+          ><b>VALIDACION DE EVENTO DE RIESGO</b></span>
+      </div>
+    </div>
+
+    <div style="width: 100%; text-align: center">
+      <button
+        mat-raised-button
+        type="button"
+        style="background-color: #0064bf; color: white"
+        [routerLink]="'/boards/82/riesgosintegrales'"
+      >
+        <mat-icon class="s-56">arrow_back</mat-icon> REGRESAR
+      </button>
+    </div>
+    <br />
+
+    <div fxLayout="row">
+      <div class="card">
+          <p-table #dt [(value)]="listrie"
+          columnResizeMode="expand" [paginator]="true" styleClass="p-datatable-striped" [rows]="20"
+           [showCurrentPageReport]="true" [tableStyle]="{'width':'100%','overflow':'auto!important'}"
+           [autoLayout]="true" columnResizeMode="expand"
+           currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+           [rowsPerPageOptions]="[20,30,40]">
+              <ng-template pTemplate="header">
+                <tr>
+                    <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                      <h5 style="text-align: center;">FECHA DE REGISTRO</h5></th>
+                    <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                      <h5 style="text-align: center;">RESPONSABLE DEL RIESGO</h5></th>
+                    <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                      <h5 style="text-align: center;">TIPO DE RIESGO</h5></th>
+                    <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                      <h5 style="text-align: center;">OBSERVACIONES DEL EVENTO DE RIESGO</h5></th>
+                    <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                      <h5 style="text-align: center;">APROBAR</h5></th>
+                    <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                      <h5 style="text-align: center;">RECHAZAR</h5></th>
+                    <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                      <h5 style="text-align: center;">OBSERVACIONES</h5></th>
+                    <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                      <h5 style="text-align: center;">GUARDAR</h5></th>
+                </tr>
+              </ng-template>
+              
+              <ng-template pTemplate="body" let-riesgo>
+                <tr>
+                    <td style="text-align: center;vertical-align: middle;">{{riesgo.fecha_riesgo}}</td>
+                    <td style="text-align: center;vertical-align: middle;">{{riesgo.usuario}}</td>
+                    <td style="text-align: center;vertical-align: middle;">{{riesgo.desc_tipo_riesgo}}</td>
+                    <td style="text-align: center;vertical-align: middle; overflow-x: scroll;">{{riesgo.evento_riesgo}}</td>
+                    <td style="text-align: center;vertical-align: middle;">
+                      <mat-checkbox (change)="onChangeAprobar(riesgo)" [checked]="riesgo.aprobar">
+                      </mat-checkbox>
+                    </td>
+                    <td style="text-align: center;vertical-align: middle;">
+                      <mat-checkbox (change)="onChangeRechazar(riesgo)" [checked]="riesgo.rechazar">
+                      </mat-checkbox>
+                    </td>
+                    <td style="text-align: center;vertical-align: middle;">                      
+                      <textarea rows="5" cols="30" pInputTextarea [(ngModel)]="riesgo.comentario">
+                      </textarea>
+                    </td>
+                    <td style="text-align: center;vertical-align: middle;">
+                      <button
+                        mat-raised-button
+                        type="button"
+                        style="background-color: #0064bf; color: white"
+                        (click)="guardarRiesgoValidacion(riesgo)">
+                        <mat-icon>save icon</mat-icon>
+                      </button>
+                    </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="summary">
+                <div class="p-d-flex p-ai-center p-jc-between">
+                    En total hay {{listrie ? listrie.length : 0 }} registros.
+                </div>
+            </ng-template>  
+              <ng-template pTemplate="emptymessage">
+                  <tr style="background-color: #F8F8F8;">
+                      <td colspan="7">No existen resgistros.</td>
+                  </tr>
+              </ng-template>
+          </p-table>
+      </div>
+    </div>
+  </div>
+</div>
+

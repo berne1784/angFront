@@ -1,0 +1,310 @@
+<div fxFlex="auto" fxLayout="row" *ngIf="blocked==false">
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px;">
+        <p-toast position="bottom-center"></p-toast>        
+        <div fxLayout="row">
+            <div style="color: #000000; margin:  25px 0 25px 5px; font-size: 22px; font-weight: bolder;">{{titlePage}}
+            </div>           
+        </div>
+        <div  fxLayout="row">
+            <div  fxLayout="col" style="width: 50%;">
+                <label for="selectEstado">Filtro de Estados</label>
+                <p-multiSelect [options]="tipos" id="selectEstado" [(ngModel)]="selectedTipo" defaultLabel="Escoja uno o varios estados" optionLabel="name" display="chip"  (onChange)="filterTipo($event)" optionValue="code"></p-multiSelect>
+            </div>
+        </div>
+        <div fxLayout="row">
+            <div class="mat-elevation-z4">
+                <!--sortField="documento.num_documento" sortMode="single"-->
+                <p-table [value]="documents" sortMode="multiple" [multiSortMeta]="[{field: 'documento.fecha_creacion', order: -1}, {field: 'documento.num_documento', order: -1}]" 
+                (onSort)="onSort()" [loading]="loading" [rowHover]="true" loadingIcon="pi pi-star pi-spin"
+                [(selection)]="listDocsSelected" dataKey="documento.num_documento">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th style="width:5%;">Tipo Flujo</th>
+                            <th>Fecha Creación</th>
+                            <th>Número documento</th>
+                            <th>Tipo</th>
+                            <th>Asunto</th>
+                            <th>Autor</th>
+                            <th>Aprobaciones</th>
+                            <th style="width:5%;">Visualizar</th>
+                            <!-- <th style="width:5%;">Editar</th> -->
+                            <th>Acción</th> 
+                            <th style="text-align: center !important;"><button type="button" class="p-button-success" pButton
+                                pRipple label="APROBAR"
+                                pTooltip="Aprobar seleccionados" (click)="cambiarEstadoAPR('APR');"></button></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-version let-rowIndex="rowIndex">
+                        <tr>
+                            <td *ngIf="rowGroupMetadata[version.documento.num_documento].index === rowIndex"
+                                [attr.rowspan]="rowGroupMetadata[version.documento.num_documento].size">
+                                <span *ngIf="version.documento.tipo_flujo == '1'" class="pi pi-lock"
+                                    style="font-size: 1.5rem"></span>
+                                <span *ngIf="version.documento.tipo_flujo == '2'" class="pi pi-unlock"
+                                    style="font-size: 1.5rem"></span>
+                            </td>
+                            <td *ngIf="rowGroupMetadata[version.documento.num_documento].index === rowIndex"
+                                [attr.rowspan]="rowGroupMetadata[version.documento.num_documento].size">
+                                {{version.documento.fecha_creacion}}</td>
+                            <td *ngIf="rowGroupMetadata[version.documento.num_documento].index === rowIndex"
+                                [attr.rowspan]="rowGroupMetadata[version.documento.num_documento].size">
+                                {{version.documento.num_documento}}</td>
+                            <td *ngIf="rowGroupMetadata[version.documento.num_documento].index === rowIndex"
+                                [attr.rowspan]="rowGroupMetadata[version.documento.num_documento].size">
+                                {{version.documento.tipo_documento}}</td>
+                            <td *ngIf="rowGroupMetadata[version.documento.num_documento].index === rowIndex"
+                                [attr.rowspan]="rowGroupMetadata[version.documento.num_documento].size">
+                                {{version.documento.asunto}}</td>
+                            <td *ngIf="rowGroupMetadata[version.documento.num_documento].index === rowIndex"
+                                [attr.rowspan]="rowGroupMetadata[version.documento.num_documento].size">
+                                {{version.documento.nombre_usuario_creacion}}</td>
+                            <td>
+                                <div fxLayout="column" fxLayoutAlign="space-around">
+                                    <div fxLayout="row" fxLayoutGap="20px">
+                                        <div fxFlex="10">
+                                            <span *ngIf="version.estado == 'APR'" class="pi pi-check-circle"
+                                                style="font-size: 1.5rem"></span>
+                                            <span *ngIf="version.estado == 'REC'" class="pi pi-exclamation-circle"
+                                                style="font-size: 1.5rem"></span>
+                                            <span *ngIf="version.estado == 'PEN'" class="pi pi-circle-off"
+                                                style="font-size: 1.5rem"></span>
+                                        </div>
+                                        <div fxFlex="90">
+                                            <span class="p-text-bold p-ml-2">{{version.usuario_nivel}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td *ngIf="rowGroupMetadata[version.documento.num_documento].index === rowIndex"
+                                [attr.rowspan]="rowGroupMetadata[version.documento.num_documento].size">
+                                <button type="button" class="p-button-info p-button-rounded p-button-sm" pButton pRipple
+                                    icon="pi pi-search" style="margin-right: 2px;" pTooltip="Ver documento"
+                                    (click)="viewDocument(version.documento,'')"></button>
+                            </td>
+                            
+                            <td *ngIf="rowGroupMetadata[version.documento.num_documento].index === rowIndex"
+                                [attr.rowspan]="rowGroupMetadata[version.documento.num_documento].size">
+                                <button type="button" class="{{rowGroupMetadata[version.documento.num_documento].status=='APROBADO' ? 'approved-button' : rowGroupMetadata[version.documento.num_documento].status=='RECHAZADO' ? 'refused-button' : 'p-button-primary'}} p-button-outlined p-button-sm" pButton
+                                    pRipple [label]="rowGroupMetadata[version.documento.num_documento].status"
+                                    pTooltip="Accion" (click)="viewDetailDocument(version)"></button>
+                            </td>
+                            <td *ngIf="(rowGroupMetadata[version.documento.num_documento].index === rowIndex) && rowGroupMetadata[version.documento.num_documento].status=='POR APROBAR'"
+                                [attr.rowspan]="rowGroupMetadata[version.documento.num_documento].size" style="text-align: center !important;">
+                                <p-tableCheckbox [pSelectableRow]="version" [value]="version"></p-tableCheckbox>
+                            </td>
+                            <td *ngIf="(rowGroupMetadata[version.documento.num_documento].index === rowIndex) && rowGroupMetadata[version.documento.num_documento].status!='POR APROBAR'"
+                                [attr.rowspan]="rowGroupMetadata[version.documento.num_documento].size">
+                                &nbsp;
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+ <p-dialog #pdfView id="containerID" (onShow)="showDialogMaximized($event,pdfView)" (onHide)="saveModification()" [(visible)]="docDialog" header="Documento"
+    [modal]="false" maximizable="false">
+    <ng-template pTemplate="content">
+         <div id='pdf-div2' class='pdf-view' style="width: 100%; max-height: 100%;"></div> 
+    </ng-template>
+</p-dialog> 
+
+<!-- PDF VIEW-->
+<p-dialog [(visible)]="docDialog2" position="bottom" [style]="{width: '95%'}" [modal]="true" [draggable]="false">
+    <ng-template pTemplate="header">
+        <div class="toolbar d-flex">
+            <span class="my-icon" [ngClass]="{ active: isOutlineShown }"
+                [inlineSVG]="'/assets/icon/baseline-toc-24px.svg'" (click)="toggleOutline()" title="Navegación"></span>
+            <span class="my-icon" [inlineSVG]="'/assets/icon/baseline-rotate_left-24px.svg'" (click)="rotate(-90)"
+                title="Girar a la izquierda"></span>
+            <span class="my-icon" [inlineSVG]="'/assets/icon/baseline-rotate_right-24px.svg'" (click)="rotate(90)"
+                title="Girar a la derecha"></span>
+            <span class="my-icon pi pi-search-plus" [inlineSVG]="'/assets/icon/baseline-zoom_in-24px.svg'"
+                (click)="incrementZoom(0.1)" title="Ampliar"></span>
+            <span class="my-icon pi pi-search-minus" [inlineSVG]="'/assets/icon/baseline-zoom_out-24px.svg'"
+                (click)="incrementZoom(-0.1)" title="Reducir"></span>
+            <span class="my-icon" [ngClass]="{ active: fitToPage }"
+                [inlineSVG]="'/assets/icon/baseline-insert_drive_file-24px.svg'" (click)="fitPage()"
+                title="Ajustar"></span>
+            <span class="my-icon" [ngClass]="{ active: showAll }"
+                [inlineSVG]="'/assets/icon/baseline-multi-pages-24px.svg'" (click)="showAll = !showAll"
+                title="Mostrar todo"></span>
+
+            <ng-container *ngIf="!showAll">
+                <span class="my-icon ml-auto" [inlineSVG]="'/assets/icon/baseline-navigate_before-24px.svg'"
+                    (click)="incrementPage(-1)" title="Página anterior"></span>
+                <div>
+                    <input type="number" class="page-num" placeholder="Page" [(ngModel)]="page"
+                        pattern="-?[0-9]*(\.[0-9]+)?" />
+                    <span *ngIf="pdf">of {{ pdf.numPages }}</span>
+                </div>
+                <span class="my-icon" [inlineSVG]="'/assets/icon/baseline-navigate_next-24px.svg'"
+                    (click)="incrementPage(1)" title="Página siguiente"></span>
+            </ng-container>
+
+            <label class="my-icon ml-auto" [inlineSVG]="'/assets/icon/baseline-search-24px.svg'" for="searchbox"
+                title="Search.."></label>
+            <input #queryInp type="text" id="searchbox" name="searchbox" class="searchbox mr-5" placeholder="Buscar..."
+                [value]="pdfQuery" (input)="searchQueryChanged($event.target.value)"
+                (keyup.enter)="searchQueryChanged(queryInp.value)" />
+        </div>
+    </ng-template>
+    <ng-template pTemplate="content">
+        <div class="pdf-body">
+            <div *ngIf="isOutlineShown" class="outline">
+                <ul *ngFor="let item of outline" class="outline-list">
+                    <li>
+                        <a (click)="navigateTo(item.dest)"> {{ item.title }} </a>
+
+                        <ul *ngFor="let child of item.items">
+                            <li>
+                                <a (click)="navigateTo(child.dest)"> {{ child.title }} </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div *ngIf="!isLoaded && !error && progressData" id="progress">
+                <div class="bg">
+                    <div class="bar" [style.width]="(progressData.loaded / progressData.total) * 100 + '%'"></div>
+                </div>
+                <span>{{ getInt((progressData.loaded / progressData.total) * 100) }}%</span>
+            </div>
+        </div>
+        <pdf-viewer [src]="pdfSrc" [(page)]="page" [rotation]="rotation" [original-size]="originalSize"
+            [fit-to-page]="fitToPage" (after-load-complete)="afterLoadComplete($event)" [zoom]="zoom"
+            [show-all]="showAll" [stick-to-page]="stickToPage" [render-text]="renderText" [show-borders]="true"
+            [external-link-target]="'blank'" [autoresize]="autoresize" (error)="onError($event)"
+            (on-progress)="onProgress($event)" (page-rendered)="pageRendered($event)"></pdf-viewer>
+    </ng-template>
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-warning" label="Cerrar" icon="pi pi-times" (click)="hideDialog()"></button>
+    </ng-template>
+</p-dialog>
+<!-- PDF VIEW-->
+
+<!-- VIEW DETALLE DOCUMENTO -->
+<p-dialog [(visible)]="docDialogDetail" [style]="{width: '700px'}" header="APROBAR DOCUMENTOS" [modal]="true"
+    styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <div fxLayout="row">
+            <div class="mat-elevation-z4">
+                <p-table [value]="listDocumentos">
+                    <ng-template pTemplate="caption">
+                        <div class="p-d-flex">
+                            <span class="p-input-icon-left p-ml-auto">
+                                DOCUMENTO PRINCIPAL
+                            </span>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Nombre del archivo</th>
+                            <th>Visualizar</th>
+                            <th>Fecha del Documento</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-version let-rowIndex="rowIndex">
+                        <tr>
+                            <td>{{version.filename}}</td>
+                            <td>
+                                <button type="button" class="p-button-info p-button-rounded p-button-sm" pButton pRipple
+                                    icon="pi pi-search" style="margin-right: 2px;" pTooltip="Ver documento"
+                                    (click)="viewDocument(version,'')"></button>
+                            </td>
+                            <td>{{version.fecha_documento| date:'yyyy-MM-dd'}}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+        <div fxLayout="row">
+            <div class="mat-elevation-z4">
+                <p-table [value]="listAnexos">
+                    <ng-template pTemplate="caption">
+                        <div class="p-d-flex">
+                            <span class="p-input-icon-left p-ml-auto">
+                                ANEXOS
+                            </span>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Nombre del archivo</th>
+                            <th>Visualizar</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-version let-rowIndex="rowIndex">
+                        <tr>
+                            <td>{{version.filename}}</td>
+                            <td>
+                                <button type="button" class="p-button-info p-button-rounded p-button-sm" pButton pRipple
+                                    icon="pi pi-search" style="margin-right: 2px;" pTooltip="Ver documento"
+                                    (click)="viewDocument(version,'')"></button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+        <div fxLayout="row">
+            <div class="mat-elevation-z4">
+                <p-table [value]="listObservaciones">
+                    <ng-template pTemplate="caption">
+                        <div class="p-d-flex">
+                            <span class="p-input-icon-left p-ml-auto">
+                                RESUMEN DE OBSERVACIONES
+                            </span>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Acción</th>
+                            <th>Observación</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-observaciones let-rowIndex="rowIndex">
+                        <tr>
+                            <td>{{observaciones.usuario}}</td>
+                            <td>{{observaciones.estado}}</td>
+                            <td>{{observaciones.observaciones}}</td>
+                            <td>{{observaciones.fecha}}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button *ngIf="btnAPR" pButton class="p-button-primary" label="APROBAR" icon="pi pi-check"
+            (click)="cambiarEstado('APR')"></button>
+        <button *ngIf="btnREC" pButton class="p-button-danger" label="RECHAZAR" icon="pi pi-times"
+            (click)="cambiarEstado('REC')"></button>
+        <button *ngIf="btnRCT" pButton class="p-button-info" label="RECTIFICAR" icon="pi pi-check"
+            (click)="cambiarEstado('RCT')"></button>
+        <button *ngIf="btnREF" pButton class="p-button-warning" label="REFUTAR" icon="pi pi-times"
+            (click)="cambiarEstado('REF')"></button>
+        <button *ngIf="btnENR" pButton class="p-button-success" label="ENVIAR RECORDATORIO" icon="pi pi-calendar"
+            (click)="enviarRecordatorios('ENR')"></button>
+        <!--<button pButton class="p-button-warning" label="CANCELAR" icon="pi pi-times" (click)="hideDialogDetail()"></button>-->
+    </ng-template>
+</p-dialog>
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE
+        </div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;">
+        </div>
+    </div>
+</p-blockUI>
+
+<p-confirmDialog [style]="{width: '450px'}" icon="pi pi-exclamation-triangle"></p-confirmDialog>

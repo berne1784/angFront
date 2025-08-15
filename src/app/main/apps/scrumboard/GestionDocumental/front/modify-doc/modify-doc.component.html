@@ -1,0 +1,425 @@
+
+<div class="flex-container" fxFlex="auto" fxLayout="row" *ngIf="blocked==false">
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px;">
+        <p-toast position="bottom-center"></p-toast>
+        <div fxLayout="row">
+            <div style="color: #000000; margin:  25px 0 25px 5px; font-size: 22px; font-weight: bolder;">{{titlePage}}
+            </div>
+        </div>
+        <div fxLayout="row">
+            <div class="mat-elevation-z4">
+                <p-table #dt [value]="documents" dataKey="id_documento" [loading]="loading"
+                selectionMode="single" [rows]="20" [totalRecords]="totalRecords" [paginator]="true" 
+                [(selection)]="selectedDocuments" [rowHover]="true" sortMode="multiple" [multiSortMeta]="[{field: 'num_documento', order: 1}]"
+                currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros" [showCurrentPageReport]="true"
+                (onFilter)="onFilter($event, dt)">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="fecha_documento" style="background-color: #E9EBF0;">Fecha documento<p-sortIcon field="fecha_documento"></p-sortIcon></th>
+                        <th pSortableColumn="id_proceso" style="background-color: #E9EBF0;">Proceso<p-sortIcon field="id_proceso"></p-sortIcon></th>
+                        <th pSortableColumn="id_tipodocumento" style="background-color: #E9EBF0;">Tipo de documento<p-sortIcon field="id_tipodocumento"></p-sortIcon></th>
+                        <th pSortableColumn="num_documento" style="width:15%; background-color: #E9EBF0;">Número documento<p-sortIcon field="num_documento"></p-sortIcon></th>
+                        <th pSortableColumn="asunto" style="width:17%; background-color: #E9EBF0;">Asunto<p-sortIcon field="asunto"></p-sortIcon></th>
+                        <th pSortableColumn="estado" style="width:10%; background-color: #E9EBF0;">Estado<p-sortIcon field="estado"></p-sortIcon></th>
+                        <th pSortableColumn="version" style="width:7%; background-color: #E9EBF0;">Ultima versión<p-sortIcon field="version"></p-sortIcon></th>
+                        <th style="width:6%; background-color: #E9EBF0;"></th>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #F8F8F8;">
+                            <p-calendar clearLabel='Limpiar' (onSelect)="filterDate($event,dt, 'fecha_documento')"
+                                (onClearClick)="dt.filter('', 'fecha_documento', 'equals')" [showButtonBar]="true"
+                                styleClass="p-column-filter" placeholder="Todos" [readonlyInput]="true"
+                                dateFormat="yy-mm-dd" [showClear]="true"></p-calendar>
+                        </th>
+                        <th style="background-color: #F8F8F8;">
+                            <p-columnFilter field="id_proceso" matchMode="equals" [showMenu]="true">
+                                <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                    <p-dropdown [ngModel]="value" lazy="true" filter="true" [virtualScroll]="true"
+                                        itemSize="30" [options]="listProcesos"
+                                        (onChange)="filter($event.value)" placeholder="Todos" [showClear]="false">
+                                        <ng-template let-option pTemplate="item">
+                                            <span>{{option.label}}</span>
+                                        </ng-template>
+                                    </p-dropdown>
+                                </ng-template>
+                            </p-columnFilter>
+                        </th>
+                        <th style="background-color: #F8F8F8;">
+                            <p-columnFilter field="id_tipodocumento" matchMode="equals" [showMenu]="true">
+                                <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                    <p-dropdown [ngModel]="value" lazy="true" filter="true" [virtualScroll]="true"
+                                        itemSize="30" [options]="listTipoDocumentos"
+                                        (onChange)="filter($event.value)" placeholder="Todos" [showClear]="false">
+                                        <ng-template let-option pTemplate="item">
+                                            <span>{{option.label}}</span>
+                                        </ng-template>
+                                    </p-dropdown>
+                                </ng-template>
+                            </p-columnFilter>
+                        </th>
+                        <th style="background-color: #F8F8F8;">
+                            <p-columnFilter type="text" field="num_documento" matchMode="contains"></p-columnFilter>
+                        </th>
+                        <th style="background-color: #F8F8F8;">
+                            <p-columnFilter type="text" field="asunto" matchMode="contains"></p-columnFilter>
+                        </th>
+                        <th style="background-color: #F8F8F8;">
+                            <p-columnFilter field="estado" matchMode="equals" [showMenu]="true">
+                                <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                    <p-dropdown [ngModel]="value" lazy="true" filter="true" [virtualScroll]="true"
+                                        itemSize="30" [options]="listEstadosDoc"
+                                        (onChange)="filter($event.value)" placeholder="Todos" [showClear]="false">
+                                        <ng-template let-option pTemplate="item">
+                                            <span [class]="'product-badge status-' + option.value">{{option.label}}</span>
+                                        </ng-template>
+                                    </p-dropdown>
+                                </ng-template>
+                            </p-columnFilter>
+                        </th>
+                        <th style="background-color: #F8F8F8;"></th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-document>
+                    <tr style="background-color: #F8F8F8;">
+                        <td>{{document.fecha_documento}}</td>
+                        <td>{{searchName(listProcesos,document.id_proceso)}}</td>
+                        <td>{{searchName(listTipoDocumentos,document.id_tipodocumento)}}</td>
+                        <td>{{document.num_documento}}</td>
+                        <td>{{document.asunto}}</td>
+                        <td><span [class]="'product-badge status-' + document.estado">{{searchName(listEstadosDoc,document.estado)}}</span></td>
+                        <td><span [class]="'product-badge status-1'">{{document.version}}</span></td>
+                        <td>
+                            <button type="button" class="p-button-info p-button-rounded p-button-lg" pButton pRipple icon="pi pi-search" style="margin-right: 2px;" pTooltip="Ver documento" (click)="viewDocument(document)"></button>
+                            <button type="button" class="p-button-secondary p-button-rounded p-button-lg" pButton pRipple icon="pi pi-file" style="margin-right: 2px;" pTooltip="Detalles documento" (click)="viewDetailDocument(document)"></button>
+                            <button type="button" class="p-button-warning p-button-rounded p-button-lg" pButton pRipple icon="pi pi-pencil" style="margin-right: 2px;" pTooltip="Modificar documento" (click)="viewDetailDocumentModify(document, currentUser)"></button>                            
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <table style="width:100%">
+                        <tr>
+                            <th style="width:2%; background-color: #fbfbfb;"></th>
+                            <th colspan="4" style="width:50%;">
+                                <div *ngIf="existsData">
+                                    <button mat-raised-button (click)="generarReportePDF()" *ngIf="filteredValues" >PDF
+                                        <mat-icon  title="Exportar como PDF">picture_as_pdf</mat-icon>
+                                        <span class="example-spacer"></span>
+                                    </button>
+                                    &nbsp;
+                                    <button mat-raised-button (click)="generarReporteExcel()" *ngIf="filteredValues">Excel
+                                        <mat-icon  title="Exportar como XLS">save_alt</mat-icon>
+                                        <span class="example-spacer"></span>
+                                    </button>
+                                </div>
+                            </th>
+                            <th colspan="4" style="text-align: right;">
+                                <div class="p-d-flex p-ai-center p-jc-between">
+                                    En total hay {{documents ? documents.length : 0 }} documentos.
+                                </div>
+                            </th>
+                            <th style="width:2%; background-color: #fbfbfb;"></th>
+                        </tr>
+                    </table>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="5">No se encontraron documentos cargados por su usuario.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PDF VIEW-->
+<p-dialog [(visible)]="docDialog" position="bottom" [style]="{width: '95%'}" [modal]="true" [draggable]="false" >
+    <ng-template pTemplate="header">
+        <div class="toolbar d-flex">
+            <span class="my-icon" [ngClass]="{ active: isOutlineShown }"
+                [inlineSVG]="'/assets/icon/baseline-toc-24px.svg'" (click)="toggleOutline()"
+                title="Navegación"></span>
+            <span class="my-icon" [inlineSVG]="'/assets/icon/baseline-rotate_left-24px.svg'" (click)="rotate(-90)"
+                title="Girar a la izquierda"></span>
+            <span class="my-icon" [inlineSVG]="'/assets/icon/baseline-rotate_right-24px.svg'" (click)="rotate(90)"
+                title="Girar a la derecha"></span>
+            <span class="my-icon pi pi-search-plus" [inlineSVG]="'/assets/icon/baseline-zoom_in-24px.svg'"
+                (click)="incrementZoom(0.1)" title="Ampliar"></span>
+            <span class="my-icon pi pi-search-minus" [inlineSVG]="'/assets/icon/baseline-zoom_out-24px.svg'"
+                (click)="incrementZoom(-0.1)" title="Reducir"></span>
+            <span class="my-icon" [ngClass]="{ active: fitToPage }"
+                [inlineSVG]="'/assets/icon/baseline-insert_drive_file-24px.svg'" (click)="fitPage()"
+                title="Ajustar"></span>
+            <span class="my-icon" [ngClass]="{ active: showAll }"
+                [inlineSVG]="'/assets/icon/baseline-multi-pages-24px.svg'" (click)="showAll = !showAll"
+                title="Mostrar todo"></span>
+
+            <ng-container *ngIf="!showAll">
+                <span class="my-icon ml-auto" [inlineSVG]="'/assets/icon/baseline-navigate_before-24px.svg'"
+                    (click)="incrementPage(-1)" title="Página anterior"></span>
+                <div>
+                    <input type="number" class="page-num" placeholder="Page" [(ngModel)]="page"
+                        pattern="-?[0-9]*(\.[0-9]+)?" />
+                    <span *ngIf="pdf">of {{ pdf.numPages }}</span>
+                </div>
+                <span class="my-icon" [inlineSVG]="'/assets/icon/baseline-navigate_next-24px.svg'"
+                    (click)="incrementPage(1)" title="Página siguiente"></span>
+            </ng-container>
+
+            <label class="my-icon ml-auto" [inlineSVG]="'/assets/icon/baseline-search-24px.svg'" for="searchbox"
+                title="Search.."></label>
+            <input #queryInp type="text" id="searchbox" name="searchbox" class="searchbox mr-5" placeholder="Buscar..."
+                [value]="pdfQuery" (input)="searchQueryChanged($event.target.value)"
+                (keyup.enter)="searchQueryChanged(queryInp.value)" />
+        </div>
+    </ng-template>
+    <ng-template pTemplate="content">
+        <div class="pdf-body">
+            <div *ngIf="isOutlineShown" class="outline">
+                <ul *ngFor="let item of outline" class="outline-list">
+                    <li>
+                        <a (click)="navigateTo(item.dest)"> {{ item.title }} </a>
+
+                        <ul *ngFor="let child of item.items">
+                            <li>
+                                <a (click)="navigateTo(child.dest)"> {{ child.title }} </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div *ngIf="!isLoaded && !error && progressData" id="progress">
+                <div class="bg">
+                    <div class="bar" [style.width]="(progressData.loaded / progressData.total) * 100 + '%'"></div>
+                </div>
+                <span>{{ getInt((progressData.loaded / progressData.total) * 100) }}%</span>
+            </div>
+        </div>
+        <pdf-viewer [src]="pdfSrc" [(page)]="page" [rotation]="rotation" [original-size]="originalSize"
+            [fit-to-page]="fitToPage" (after-load-complete)="afterLoadComplete($event)" [zoom]="zoom"
+            [show-all]="showAll" [stick-to-page]="stickToPage" [render-text]="renderText" [show-borders]="true"
+            [external-link-target]="'blank'" [autoresize]="autoresize" (error)="onError($event)"
+            (on-progress)="onProgress($event)" (page-rendered)="pageRendered($event)"></pdf-viewer>
+    </ng-template>
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-warning" label="Cerrar" icon="pi pi-times" (click)="hideDialog()"></button>
+    </ng-template>
+</p-dialog>
+<!-- PDF VIEW-->
+
+<!-- VIEW DETALLE DOCUMENTO -->
+<p-dialog [(visible)]="docDialogDetail" [style]="{width: '720px'}" header="Detalle documento" [modal]="true" styleClass="p-fluid">
+    <ng-template pTemplate="content">
+            <p-tabView>
+                <p-tabPanel header="Detalle documento" leftIcon="pi pi-file">
+                    <div fxLayout="column" fxLayoutAlign="space-around">
+                        <div fxLayout="row" fxLayoutGap="10px" >
+                            <div fxFlex="16">
+                                <label for="version"> Ultima versión</label>
+                                <input type="text" readonly="true" pInputText id="version" [(ngModel)]="document.version"/>
+                            </div>
+                            <div fxFlex="50">
+                                <label for="documento">Nombre documento</label>
+                                <input type="text" readonly="true" pInputText id="documento" [(ngModel)]="document.filename"/>
+                            </div>
+                            <div fxFlex="17">
+                                <label for="fecha_documento">Fecha Documento</label>
+                                <input type="text" readonly="true" pInputText id="fecha_documento" [(ngModel)]="document.fecha_documento"/>
+                            </div>
+                            <div fxFlex="17">
+                                <label for="fecha_creacion">Fecha Creación</label>
+                                <input type="text" readonly="true" pInputText id="fecha_creacion" [(ngModel)]="document.fecha_creacion"/>
+                            </div>
+                        </div>
+                        <div fxLayout="row" fxLayoutGap="10px">
+                            <div fxFlex="50">
+                                <label for="numero_documento">Número Documento</label>
+                                <input type="text" readonly="true" pInputText id="numero_documento" [(ngModel)]="document.num_documento"/>
+                            </div>
+                            <div fxFlex="25">
+                                <label for="codigo_proceso">Proceso</label>
+                                <input type="text" readonly="true" pInputText id="codigo_proceso" [value]="searchName(listProcesos,document.id_proceso)"/>
+                            </div>
+                            <div fxFlex="25">
+                                <label for="tip_doc">Tipo Documento</label>
+                                <input type="text" readonly="true" pInputText id="tip_doc" [value]="searchName(listTipoDocumentos,document.id_tipodocumento)"/>
+                            </div>
+                        </div>
+                        <div fxLayout="row" fxLayoutGap="10px">
+                            <div fxFlex="33">
+                                <label for="codigo_especifico">Documento Específico</label>
+                                <input type="text" readonly="true" pInputText id="codigo_especifico" [value]="searchName(listDocEspecifico,document.id_doc_especifico)"/>
+                            </div>
+                            <div fxFlex="34">
+                                <label for="document">Libro</label>
+                                <input type="text" readonly="true" pInputText id="libro" [(ngModel)]="document.libro"/>
+                            </div>
+                            <div fxFlex="33">
+                                <label for="codigo_permiso">Permisos</label>
+                                <input type="text" readonly="true" pInputText id="codigo_permiso" [value]="searchName(listPermisos,document.id_permiso)"/>
+                            </div>
+                        </div>
+                        <div fxLayout="row" fxLayoutGap="10px">
+                            <div fxFlex="100">
+                                <label for="asunto">Tema / Asunto</label>
+                                <input type="text" readonly="true" pInputText id="asunto" [(ngModel)]="document.asunto"/>
+                            </div>
+                        </div>
+                        <div fxLayout="row" fxLayoutGap="10px">
+                            <div fxFlex="100">
+                                <label for="resumen">Resumen General</label>
+                                <textarea id="resumen" readonly="true" [rows]="5" [cols]="30" pInputTextarea autoResize="autoResize" [(ngModel)]="document.resumen"></textarea>                
+                            </div>
+                        </div>
+        
+                        <div fxLayout="row" fxLayoutGap="10px">
+                            <div fxFlex="100">
+                                <label for="observaciones">Observaciones</label>
+                                <textarea id="observaciones" [rows]="5" [cols]="30" pInputTextarea autoResize="autoResize" [(ngModel)]="document.observaciones"></textarea>                
+                            </div>
+                        </div>
+                        <small class="p-error" *ngIf="submitted && !document.observaciones">Las observaciones son requeridas.</small>
+                    </div>
+                 </p-tabPanel>
+                 <p-tabPanel header="Historial" leftIcon="pi pi-clock">
+                    <div class="mat-elevation-z4">
+                        <p-table #dt2 [value]="listAudDoc" [loading]="loading" selectionMode="single" [rows]="10"
+                            [totalRecords]="totalRecords" [paginator]="true" [rowHover]="true" sortMode="multiple"
+                            currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros"
+                            [showCurrentPageReport]="true">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th pSortableColumn="FECHA" style="background-color: #E9EBF0;">Fecha<p-sortIcon field="FECHA">
+                                        </p-sortIcon>
+                                    </th>
+                                    <th pSortableColumn="HORA" style="background-color: #E9EBF0;">Hora<p-sortIcon field="HORA"></p-sortIcon>
+                                    </th>
+                                    <th pSortableColumn="ESTADO" style="background-color: #E9EBF0;">Estado<p-sortIcon field="ESTADO">
+                                        </p-sortIcon>
+                                    </th>
+                                    <th pSortableColumn="OBSERVACIONES" style="background-color: #E9EBF0;">Observaciones<p-sortIcon
+                                            field="OBSERVACIONES"></p-sortIcon>
+                                    </th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-aud>
+                                <tr style="background-color: #F8F8F8;">
+                                    <td>{{ aud.FECHA }}</td>
+                                    <td>{{ aud.HORA }}</td>
+                                    <td>{{ aud.ESTADO }}</td>
+                                    <td>{{ aud.OBSERVACIONES }}</td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="summary">
+                                <div class="p-d-flex p-ai-center p-jc-between">
+                                    En total hay {{listAudDoc ? listAudDoc.length : 0 }} registros.
+                                </div>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                                <tr>
+                                    <td colspan="5">No se encontraron cambios para el documento.</td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </div>
+                 </p-tabPanel>                 
+            </p-tabView>
+            
+    </ng-template>
+    
+    <ng-template pTemplate="footer">
+        <!--<button pButton class="p-button-info" label="Modificar Información"  (click)="modificarDoc(1)"></button>-->
+        <button *ngIf="displayButtonRestaurar" pButton class="p-button-primary" label="Restaurar" icon="pi pi-undo" (click)="modificarDoc(1)"></button>
+        <button *ngIf="displayButtonDarDeBaja" pButton class="p-button-danger" label="Dar de baja" icon="pi pi-trash" (click)="modificarDoc(2)"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialogDetail()"></button>
+    </ng-template>
+</p-dialog>
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE
+        </div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;">
+        </div>
+    </div>
+</p-blockUI>
+
+<p-confirmDialog [style]="{width: '450px'}" icon="pi pi-exclamation-triangle"></p-confirmDialog>
+
+<p-dialog [(visible)]="docDialogDetailModificar" [style]="{width: '720px'}" header="Detalle documento" [modal]="true" styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <p-tabView>
+            <p-tabPanel header="Modificación Documentos" >
+                <label for="numeroSecuencia"> Número de Secuencia</label>
+                <input type="text"  pInputText id="numeroSecuencia" [(ngModel)]="document.num_documento" maxlength="100"/>
+            
+                <label for="nombreDocumento"> Nombre</label>
+                <input type="text"  pInputText id="nombreDocumento" [(ngModel)]="document.asunto" maxlength="200" />
+                            
+                <label for="fechaRegistro"> Fecha de Registro</label>
+                <!--<input type="text"  pInputText id="fechaRegistro" [(ngModel)]="document.fecha_creacion" />-->
+                <p-calendar id="fechaRegistro" [(ngModel)]="document.fecha_documento" dateFormat="dd/MM/yy" [showIcon]="true" [readonlyInput]="true"  ></p-calendar>
+               
+                <label for="codigo_permisos">Nivel de Acceso</label>
+                
+                <table style="width: 100%;" >
+                    <tr>
+                        <td style="width: 50%;">                            
+                            <p-dropdown appendTo="body" [readonly]="readOnly" optionLabel="label" (onChange)="onChangePermisos($event)" emptyFilterMessage="Sin resultados" 
+                                        autofocusFilter="true" [virtualScroll]="true" itemSize="5" filter="true" [(ngModel)]="nivelAccesoSeleccionado" inputId="codigo_permisos" 
+                                        [options]="listPermisos" placeholder="Seleccionar" lazy="true" >
+                            </p-dropdown>                
+                            <small class="p-error" *ngIf="submitted && !selectedPermiso">Permisos es requerido.</small>                                                    
+                        </td>
+                        <td style="width: 50%;">
+                            <input type="text" [value]="document.descNivelAcceso" readonly style="width: 100%; color: green; font-style: normal; font-size:initial;">
+                            <!--<input type="text" [value]="nivelAccesoSeleccionado" readonly style="width: 100%; color: green; font-style: normal; font-size:initial;">-->
+                        </td>
+                    </tr>
+                </table>
+                
+
+                <p-divider align="center">
+                    <div class="p-d-inline-flex p-ai-center">
+                        <span style="color: #000000;">Seleccionar Accesos Por Cargo</span>
+                    </div>
+                </p-divider>
+
+                <fieldset [disabled]="isDisabled">
+                    <p-pickList id="pckListCargos" [source]="listCargos" [target]="listCargoVersionDocumento" [dragdrop]="true"
+                        sourceHeader="Lista de cargos" targetHeader="Cargos asignados" [responsive]="true"
+                        [sourceStyle]="{'height':'100px'}" [targetStyle]="{'height':'100px'}" filterBy="cargo">
+                        <ng-template let-cargo pTemplate="item" >
+                            <div [disabled]="isDisabled">{{cargo.id_cargo}} - {{cargo.cargo}} - AccesoMax: {{cargo.id_permiso}}</div>                            
+                        </ng-template>
+                    </p-pickList>
+                    <!--<small class="p-error" *ngIf="checkCargos()">Debe seleccionar al menos un cargo.</small>-->
+                </fieldset>
+
+                <p-divider align="center">
+                    <div class="p-d-inline-flex p-ai-center">
+                        <span style="color: #000000; background-color: greenyellow;">Seleccionar Accesos Especiales Por Persona</span>
+                    </div>
+                </p-divider>
+                
+                <p-pickList id="pckListUsr" [source]="listTable" [target]="listAccesoEspecialUsuario" [dragdrop]="true"
+                    sourceHeader="Lista de usuarios" targetHeader="Usuarios asignados" [responsive]="true"
+                    [sourceStyle]="{'height':'100px'}" [targetStyle]="{'height':'100px'}" filterBy="usuario">                        
+                    <ng-template let-registro pTemplate="item">                           
+                        <div>{{registro.id_usuario}} - {{registro.usuario}}</div>                            
+                    </ng-template>
+                </p-pickList>
+                <!--<small class="p-error" *ngIf="checkCargos()">Debe seleccionar al menos un cargo.</small>-->
+                
+                
+             </p-tabPanel>
+        </p-tabView>
+    </ng-template>
+
+    <ng-template pTemplate="footer">        
+        <button pButton class="p-button-primary" label="Guardar" icon="pi pi-download" (click)="guardarModificacion()" ></button>        
+        <button pButton class="p-button-danger" label="Cancelar" icon="pi pi-times" (click)="hideDialogDetailModificar()"></button>
+    </ng-template>
+</p-dialog>

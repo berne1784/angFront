@@ -1,0 +1,88 @@
+<div class="flex-container" fxFlex="auto" fxLayout="row">
+  <div fxLayout="column" fxFlex="auto" style="padding: 10px">
+    <p-toast position="bottom-center"></p-toast>
+    <div fxLayout="row" style="width: 100%; text-align: -webkit-center">
+      <div style="color: #000000;margin: 25px 0 25px 5px;font-size: 22px;font-weight: bolder;width: 100%;">
+        <span style="color: #0078c1"
+          ><b>REGISTRO DE EVENTO DE RIESGO</b></span>
+      </div>
+    </div>
+
+    <div style="width: 100%; text-align: center">
+      <button
+        mat-raised-button
+        type="button"
+        style="background-color: #0064bf; color: white"
+        (click)="nuevoRegistro()">
+        <mat-icon class="s-56">add box icon</mat-icon> NUEVO
+      </button>
+
+      <button
+        mat-raised-button
+        type="button"
+        style="background-color: #0064bf; color: white"
+        [routerLink]="'/boards/82/riesgosintegrales'"
+      >
+        <mat-icon class="s-56">arrow_back</mat-icon> REGRESAR
+      </button>
+    </div>
+    <br />
+
+    <div
+      fxFlex="1 0 auto"
+      fxLayout="column"
+      *ngIf="banderaNuevoRegistro == true">
+      <label for=""> A considerar: </label>
+      <p>
+        1)    En la descripción de riesgo deberá de contar con un verbo que
+        pueda describir la acción o actividad.
+      </p>
+      <p>2)    El evento debe de contemplar un sustantivo.</p>
+      <p>
+        3)    El evento debe de mantener un adjetivo negativo, de ser el caso.
+      </p>
+      <br />
+
+      <mat-form-field appearance="outline">
+        <mat-label>Descripción del riesgo:</mat-label>
+        <input matInput required minlength="5" maxlength="200" [(ngModel)]="descripcion">
+      </mat-form-field>
+      <small class="p-error" *ngIf="descripcion==''? true:false">La descripción es requerida.</small>
+      <small class="p-error" *ngIf="descripcion.length<5 ? true:false">Descripción debe tener mínimo 5 caracteres.</small>
+      <small class="p-error" *ngIf="descripcion.length>200 ? true:false">Descripción debe tener máximo 200 caracteres.</small>
+
+      <mat-form-field appearance="outline" style="width: 100%">
+        <mat-label>Tipo de Riesgo</mat-label>
+        <mat-select
+          [(value)]="idTipoRiesgoSeleccionado"
+          required
+          #tooltip="matTooltip"
+          matTooltip="Info about the action">
+          <mat-option *ngFor="let obj of listTipoRiesgo" [value]="obj.id" (click)="seleccionTipoRiesgo()">
+            {{ obj.tipo }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <small class="p-error" *ngIf="idTipoRiesgoSeleccionado==''? true:false">Debe seleccionar la oportunidad</small>
+
+      <div style="width: 100%; text-align: center">
+        <button
+          mat-raised-button
+          type="button"
+          style="background-color: #0064bf; color: white"
+          (click)="guardarRiesgo()"
+        >
+          <mat-icon class="s-56">save icon</mat-icon> Guardar
+        </button>
+        <button
+          mat-raised-button
+          type="button"
+          style="background-color: #0064bf; color: white"
+          (click)="cancelar()">
+          <mat-icon class="s-56">block icon</mat-icon> Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

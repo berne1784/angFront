@@ -1,0 +1,442 @@
+<div class="overlay" *ngIf="bloquearboton">
+
+    <div class="spinner ">
+        <img src="../../../../../../assets/images/backgrounds/loader1.gif" />
+    </div>
+
+</div>
+
+<div class="overlay" *ngIf="muestracargando">
+
+    <div class="spinner ">
+        <img src="../../../../../../assets/images/backgrounds/loader1.gif" />
+    </div>
+
+</div>
+
+
+
+<div class="mat-sidenav-container" style="overflow-y: scroll !important;">
+
+    <div class="centersteep">
+
+        <div class="main-content">
+            <div class="container-fluid">
+
+                <!-- ********************FIN ENCABEZADO ****************************-->
+                <div class="row" *ngIf="panel1">
+                    <form fxLayout="row" [formGroup]="ingresoForm" style="width: 100%;">
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+
+                            <div fxFlex="1 0 auto" fxLayout="column">
+
+                                <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;">
+                                    <mat-label>Número de Requerimiento</mat-label>
+                                    <input formControlName="id" #id name="id" matInput readonly />
+                                </mat-form-field>
+
+                                <mat-form-field fxFlex="50" appearance="outline">
+                                    <mat-label>Fecha de Registro:</mat-label>
+                                    <input matInput [matDatepicker]="picker" disabled [formControl]="startDate">
+                                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+
+                                    <mat-datepicker touchUi #picker disabled="true"></mat-datepicker>
+                                    <mat-error>Debe seleccionar la fecha</mat-error>
+                                </mat-form-field>
+
+                                <mat-form-field fxFlex="50" appearance="outline">
+                                    <mat-label>Fecha de Inicio:</mat-label>
+                                    <input matInput [matDatepicker]="picker2" [formControl]="fecha_inicio"
+                                        (dateChange)="addEventI('change', $event)">
+                                    <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+
+                                    <mat-datepicker touchUi #picker2 disabled="false"></mat-datepicker>
+                                    <mat-error>Debe seleccionar la fecha</mat-error>
+                                </mat-form-field>
+
+
+                                <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;">
+                                    <mat-label>Tipo de Solicitud</mat-label>
+                                    <mat-select [(value)]="tiposolicitudSelected" formControlName="tipo_solicitud"
+                                        required (selectionChange)="changeTipoSolicitud($event)">
+                                        <mat-option *ngFor="let obj of listTipoSolicitud" [value]="obj.id"
+                                            [ngStyle]="{'background-color': obj.color }">
+                                            {{obj.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+
+
+                                <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;"
+                                    *ngIf="eshallazgo">
+                                    <mat-label>Número de Hallazgo</mat-label>
+                                    <input matInput required formControlName="numero_hallazgo" />
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;"
+                                    *ngIf="eshallazgo">
+                                    <mat-label>Tipo de Acción</mat-label>
+                                    <mat-select [(value)]="tipoAccionSelected" formControlName="tipo_accion" required>
+                                        <mat-option 
+                                            #tooltip="matTooltip"
+                                            [matTooltip]="ifoHallazgo"
+                                            (mouseover)="showtext(obj.id, tooltip)"
+                                            *ngFor="let obj of listTipoAccion" [value]="obj"
+                                            [ngStyle]="{'background-color': obj.color }">
+                                            {{obj.nombre}}                                            
+                                        </mat-option>                                       
+                                    </mat-select>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+
+                                <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;"
+                                    *ngIf="eshallazgo">
+                                    <mat-label>Tipo de Hallazgo</mat-label>
+                                    <mat-select [(value)]="tipoHallazgoSelected" formControlName="tipo_hallazgo"
+                                        required (selectionChange)="changeTipoHallazgo($event)">
+                                            <mat-option *ngFor="let obj of listTipoHallazgo" 
+                                            [value]="obj.id"
+                                            [ngStyle]="{'background-color': obj.color }">
+                                            {{obj.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+
+
+                                <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;">
+                                    <mat-label>Cumplimineto Normativo</mat-label>
+                                    <mat-select [(value)]="cumplimientoSelected"
+                                        formControlName="cumplimiento_normativo" required>
+                                        <mat-option *ngFor="let obj of listCumplimiento" [value]="obj.id"
+                                            [ngStyle]="{'background-color': obj.color }">
+                                            {{obj.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+
+                                <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;">
+                                    <mat-label>Area Solicitada</mat-label>
+                                    <mat-select [(value)]="areaSelected" formControlName="area_solicitada" required>
+                                        <mat-option *ngFor="let obj of listArea" [value]="obj"
+                                            [ngStyle]="{'background-color': obj.color }">
+                                            {{obj.nombre}}
+                                        </mat-option>
+                                    </mat-select>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+
+                                <mat-form-field appearance="outline" fxFlex="100">
+                                    <mat-label>Ingresa una descripción</mat-label>
+                                    <textarea matInput formControlName="descripcion" required maxlength="3500"
+                                        #description name="descripcion" style="color: black;" placeholder=""></textarea>
+                                    <mat-hint align="end"> {{description.value.length}} / 3500</mat-hint>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+
+
+                                <mat-form-field appearance="outline" fxFlex="100" *ngIf="eshallazgo">
+                                    <mat-label>Ingresa una Recomendación</mat-label>
+                                    <textarea matInput formControlName="recomendacion" required maxlength="1000"
+                                        #recomendacion name="recomendacion" style="color: black;"
+                                        placeholder=""></textarea>
+                                    <mat-hint align="end"> {{recomendacion.value.length}} / 1000</mat-hint>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+
+
+                                <mat-form-field appearance="outline" fxFlex="100" *ngIf="eshallazgo">
+                                    <mat-label>Ingresa una Estrategia</mat-label>
+                                    <textarea matInput formControlName="estrategia" required maxlength="500" #estrategia
+                                        name="estrategia" style="color: black;" placeholder=""></textarea>
+                                    <mat-hint align="end"> {{estrategia.value.length}} / 500</mat-hint>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+
+
+                                <mat-form-field appearance="outline" fxFlex="100" *ngIf="eshallazgo">
+                                    <mat-label>Ingresa un Entregable</mat-label>
+                                    <textarea matInput formControlName="entregable" required maxlength="500" #entregable
+                                        name="entregable" style="color: black;" placeholder=""></textarea>
+                                    <mat-hint align="end"> {{entregable.value.length}} / 500</mat-hint>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+                            </div>
+
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="row">
+                                <div fxFlex="1 0 auto" fxLayout="column">
+                                    <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;">
+                                        <mat-label>Unidad Solicitante</mat-label>
+                                        <input matInput formControlName="unidad_solicitante" readonly />
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+
+
+
+                                    <mat-form-field fxFlex="50" appearance="outline">
+                                        <mat-label>Fecha de Entrega:</mat-label>
+                                        <input matInput [matDatepicker]="picker3" [formControl]="fecha_entrega"
+                                            [min]="fecha_inicio.value" (dateChange)="addEventF('change', $event)">
+                                        <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+
+                                        <mat-datepicker touchUi #picker3 disabled="false"></mat-datepicker>
+                                        <mat-error>Debe seleccionar la fecha</mat-error>
+                                    </mat-form-field>
+
+
+
+                                    <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;">
+                                        <mat-label>Criterio</mat-label>
+                                        <input matInput formControlName="criterio" required maxlength="2000"
+                                        #Criterio name="criterio" style="color: black;" placeholder=""/>
+                                        <mat-hint align="end">{{Criterio.value.length}} / 2000</mat-hint>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+
+                                    <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;">
+                                        <mat-label>Código de Norma/Resolución</mat-label>
+                                        <input matInput formControlName="codigo_norma" required maxlength="150"
+                                        #codNorma name="codigo_norma" style="color: black;" placeholder=""/>
+                                        <mat-hint align="end">{{codNorma.value.length}} /   150</mat-hint>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+
+
+                                    <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;">
+                                        <mat-label>Fuente</mat-label>
+                                        <mat-select [(value)]="fuenteSelected" formControlName="fuente" required>
+                                            <mat-option *ngFor="let obj of listFuente" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+
+
+
+                                    <mat-form-field appearance="outline" fxFlex="100" style="width: 100%;"
+                                        *ngIf="eshallazgo">
+                                        <mat-label>Naturaleza de no conformidad</mat-label>
+                                        <mat-select [(value)]="naturalezaSelected" formControlName="naturaleza"
+                                            required>
+                                            <mat-option *ngFor="let obj of listNaturaleza" [value]="obj.id"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Campo requerido</mat-error>
+                                    </mat-form-field>
+
+                                    <label for="">Anexo</label>
+                                    <div [class]="'img-defaultfa'" (click)="clickInputFile2()"></div>
+                                    <input [id]="'imageQuestfa'" style="color: black;" class="stretched-link"
+                                        (change)="renderImage2($event)" type="file"
+                                        accept=".gif, .jpg, .png,.pdf,.doc,.docx,.xls,.xlsx" />
+                                    <a href="{{img2}}" *ngIf="img2" target="_blank">Vista Previa</a>
+                                    <!--  <label for="Indica si el evento se termino a tiempo o fuera de tiempo">{{img2}}</label> -->
+                                    <!--     <label class="text-danger" style="color: red !important;" *ngIf="!img2">Campo requerido * 
+                                </label>-->
+
+
+                                </div>
+
+                            </div>
+                            <br>
+                            <br>
+
+                            <button mat-raised-button type="button" color="accent" (click)="save()" >
+                                Guardar Requerimiento/Hallazgo
+                            </button>
+                            <!--
+                            <div style="padding: 20px;"></div>
+                            <button mat-raised-button type="button" color="accent" (click)="up()">
+                                Subir archivo
+                            </button>-->
+                        </div>
+                    </form>
+
+                    <div class="example-container mat-elevation-z8" style="width: 100%;">
+                        <div class="example-header">
+                            <mat-form-field>
+                                <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Buscar..">
+                            </mat-form-field>
+                        </div>
+                        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" style="font-size: 14px;
+                        min-height: 48px;
+                        text-align: center;
+                        border-right: 1px solid black;
+                        width: 100%;">
+    
+                            <!-- Checkbox Column -->
+                            <ng-container matColumnDef="estado">
+                                <th mat-header-cell *matHeaderCellDef style="width: 300px;">
+                                    <h5 style="text-align: center;">Acción</h5>
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="mat-column">
+                                    <button mat-raised-button type="button" (click)="editar(element)"
+                                        matTooltip="Entregar Req." color="accent" [matTooltipPosition]="'above'">
+                                        Editar
+                                    </button>
+                                    <button mat-raised-button type="button" (click)="eliminar(element)"
+                                        matTooltip="Entregar Req." color="warn" [matTooltipPosition]="'above'">
+                                        Eliminar
+                                    </button>
+                                </td>
+                            </ng-container>
+    
+                            <ng-container matColumnDef="id">
+                                <th mat-header-cell *matHeaderCellDef [style.text-align]="center">
+                                    <h5 style="text-align: center;">Código</h5>
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="mat-column" [style.text-align]="center">
+                                    {{element.id}} </td>
+                            </ng-container>
+    
+                            <!-- Name Column -->
+                            <ng-container matColumnDef="finicio">
+                                <th mat-header-cell *matHeaderCellDef style="width: 100px;">
+                                    <h5 style="text-align: center;">F. Inicio</h5>
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="mat-column" [style.text-align]="center">
+                                    {{element.finicio | date : "dd/MM/yyyy"}} </td>
+                            </ng-container>
+    
+                            <ng-container matColumnDef="fentrega">
+                                <th mat-header-cell *matHeaderCellDef style="width: 100px;">
+                                    <h5 style="text-align: center;">F.Entrega</h5>
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="mat-column" [style.text-align]="center">
+                                    {{element.fentrega | date : "dd/MM/yyyy"}} </td>
+                            </ng-container>
+    
+                            <ng-container matColumnDef="unidadSolicitnte">
+                                <th mat-header-cell *matHeaderCellDef style="width: 100px;">
+                                    <h5 style="text-align: center;">Solicitante</h5>
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="mat-column" [style.text-align]="center">
+                                    {{element.unidad }} </td>
+                            </ng-container>
+    
+                            <!-- Symbol Column -->
+                            <ng-container matColumnDef="unidadSolicitada">
+                                <th mat-header-cell *matHeaderCellDef style="width: 100px;">
+                                    <h5 style="text-align: center;">Unidad Solicitada</h5>
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="mat-column"> {{element.area}} </td>
+                            </ng-container>
+    
+                            <ng-container matColumnDef="tipo">
+                                <th mat-header-cell *matHeaderCellDef style="width: 100px;">
+                                    <h5 style="text-align: center;">Tipo</h5>
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="mat-column"
+                                    [style.background-color]="element.colorries">
+                                    {{element.solicitud}} </td>
+                            </ng-container>
+    
+                            <ng-container matColumnDef="fuente">
+                                <th mat-header-cell *matHeaderCellDef style="width: 100px;">
+                                    <h5 style="text-align: center;">Fuente</h5>
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="mat-column"> {{element.fuente}} </td>
+                            </ng-container>
+    
+                            <ng-container matColumnDef="descripcion">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    <h5 style="text-align: center;">Descripción</h5>
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="mat-column"> {{element.descripcion}} </td>
+                            </ng-container>
+                            <ng-container matColumnDef="recomendacion">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    <h5 style="text-align: center;">Recomendación</h5>
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="mat-column"> {{element.recomendaciones}} </td>
+                            </ng-container>
+    
+                            <ng-container matColumnDef="estrategia">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    <h5 style="text-align: center;">Estrategia</h5>
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="mat-column"> {{element.estrategia}} </td>
+                            </ng-container>
+    
+                            <ng-container matColumnDef="entregable">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    <h5 style="text-align: center;">Entregable</h5>
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="mat-column"> {{element.entregable}} </td>
+                            </ng-container>
+    
+                            <ng-container matColumnDef="anexo">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    <h5 style="text-align: center;">Anexo</h5>
+                                </th>
+                                <td mat-cell *matCellDef="let element" class="mat-column"> <a href="{{element.anexo}}"
+                                        target="_blank" *ngIf=element.anexo>Descargar</a> </td>
+                            </ng-container>
+    
+    
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="selection.toggle(row)">
+                            </tr>
+    
+    
+                        </table>
+                        <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+                    </div>
+                
+                
+                </div>
+
+                <div >
+                    
+                    <Ngx-CSVtoJSON (onConvert)="convert($event)" (onFail)="onError($event)" style="position: initial !important;" ></Ngx-CSVtoJSON>
+
+
+                    <div id="btncancel3">
+                       {{convertedObj}}
+                     </div>
+                     <div class="row">
+
+
+                        <div style="padding: 20px;"></div>
+                                    <button mat-raised-button type="button" color="accent" id="btncancel" (click)="bulksave()">
+                                        Cargar Requerimientos
+                                    </button>
+                                    <div style="padding: 20px;"></div>
+                                <button mat-raised-button type="button" color="accent"  id="btncancel2" (click)="cancel()">
+                                    Cancelar
+                                </button>
+    
+    
+    
+    
+    
+    
+                    </div>
+                </div>
+               
+
+                
+
+                
+            </div>
+        </div>
+    </div>
+  

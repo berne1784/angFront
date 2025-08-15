@@ -1,0 +1,95 @@
+
+::ng-deep .p-calendar .p-datepicker {
+    width: 280px;
+    height: 300px;
+    font-size: 0.8em;
+   }
+
+::ng-deep .p-datepicker table td {
+    padding: 0.2rem !important;
+  }
+  
+::ng-deep .p-datepicker table td > span {
+   width: 1.7rem;
+   height: 1.7rem;
+   
+  }
+  
+::ng-deep .p-datepicker table {
+
+    margin: -0.143rem 0;
+  }
+  
+::ng-deep .p-datepicker .p-datepicker-header {
+    padding: 0.2rem;
+  }
+
+::ng-deep .p-dropdown {
+    font-size: 0.9em !important;
+}
+
+::ng-deep .p-dropdown-panel {
+  font-size: 0.9em !important;
+}
+
+::ng-deep .p-dropdown-trigger-icon {
+    font-size: 0.9em !important;
+}
+
+::ng-deep .p-dropdown-label {
+  font-size: 0.9em !important;
+}
+
+::ng-deep .red_data{
+  color: red !important;
+}
+
+::ng-deep .gris_data{
+  color:silver !important;
+}
+
+::ng-deep .orange-button {
+  border: solid 0 transparent;
+  background-color: orange!important;
+}
+
+::ng-deep .blue-button {
+  border: solid 0 transparent;
+  background-color:navy!important;
+}
+
+::ng-deep .p-inputswitch.p-inputswitch-checked:not(.p-disabled):hover .p-inputswitch-slider {
+  background-color: #C72B2B;
+}
+
+::ng-deep .p-inputswitch .p-inputswitch-slider {
+  background: #b6bfc8;
+}
+
+::ng-deep .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider{
+  background: #C72B2B;
+}
+
+::ng-deep .p-inputswitch.p-focus .p-inputswitch-slider {
+  outline: 0 none;
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.2rem #f69ebc;
+}
+
+::ng-deep .mat-slide-toggle.mat-checked .mat-slide-toggle-thumb {
+  background-color: #f69ebc !important;
+}
+
+::ng-deep .mat-slide-toggle.mat-checked .mat-slide-toggle-bar {
+  background-color: #C72B2B !important;
+}
+
+::ng-deep .cdk-drop-list {
+  height: 220px;
+  overflow: auto;
+}
+
+::ng-deep .card {
+  margin-bottom: 10px!important;
+  margin-top: 5px!important;
+}

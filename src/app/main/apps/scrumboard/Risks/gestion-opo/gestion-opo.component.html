@@ -1,0 +1,207 @@
+<div class="flex-container" fxFlex="auto" fxLayout="row">
+  <div fxLayout="column" fxFlex="auto" style="padding: 10px">
+    
+    <div fxLayout="row" style="width: 100%; text-align: -webkit-center">
+      <div style="color: #000000;margin: 25px 0 25px 5px;font-size: 22px;font-weight: bolder;width: 100%;">
+        <span style="color: #0078c1"
+          ><b>IDENTIFICACION DE OPORTUNIDAD</b></span>
+      </div>
+    </div>
+
+    <div style="width: 100%; text-align: center">
+      <button mat-raised-button type="button" style="background-color: #0064bf; color: white" (click)="nuevoRegistro()">
+        <mat-icon class="s-56">add box icon</mat-icon> NUEVO
+      </button>
+
+      <button mat-raised-button type="button" style="background-color: #0064bf; color: white" [routerLink]="'/boards/RIE'">
+        <mat-icon class="s-56">arrow_back</mat-icon> REGRESAR
+      </button>
+    </div>
+    <br />
+
+    <div fxFlex="1 0 auto" fxLayout="column" *ngIf="banderaNuevoRegistro == true">
+
+      <label class="etiquetas">Tipo de Oportunidad</label>
+      <mat-form-field appearance="outline" style="width: 100%">
+        <mat-label>Tipo de Oportunidad</mat-label>
+        <mat-select
+          [(value)]="idTipoRiesgoSeleccionado"
+          required
+          #tooltip="matTooltip"
+          matTooltip="Info about the action">
+          <mat-option *ngFor="let obj of listaTipoRiesgos" [value]="obj.id" (click)="seleccionTipoRiesgo()">
+            {{ obj.tipo }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <small class="p-error" *ngIf="idTipoRiesgoSeleccionado==''? true:false">Debe seleccionar la oportunidad</small>
+
+      <label class="etiquetas">Subproceso</label>
+      <mat-form-field appearance="outline" style="width: 100%">
+        <mat-label>Subproceso</mat-label>
+        <mat-select
+          [(value)]="subProcesoSeleccionado"
+          required
+          #tooltip="matTooltip"
+          matTooltip="Info about the action">
+          <mat-option *ngFor="let obj of listaSubprocesos" [value]="obj.subproceso" (click)="seleccionSubProceso()">
+            {{ obj.subproceso }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <small class="p-error" *ngIf="subProcesoSeleccionado==''? true:false">Debe seleccionar el Subproceso</small>
+      <br>
+      <br>
+      <label class="etiquetas">Proceso</label>
+      <input type="text" pInputText id="proceso" [(value)]="procesoSeleccionado" [disabled]="true" style="text-transform: uppercase;"/>
+      <label class="etiquetas">Tipo de Proceso</label>
+      <input type="text" pInputText id="tipoProceso"  [(value)]="tipoProcesoSeleccionado" [disabled]="true" style="text-transform: uppercase;"/>
+      <label class="etiquetas">Linea de Negocio</label>
+      <input type="text" pInputText id="lineaNegocio"  [(value)]="lineaProcesoSeleccionado" [disabled]="true" style="text-transform: uppercase;"/>
+      <label class="etiquetas">Responsable del Proceso</label>
+      <input type="text" pInputText id="responsableProceso"  [(value)]="responsableProcesoSeleccionado" [disabled]="true" style="text-transform: uppercase;"/>
+      <br>
+      <label class="etiquetas">Descripción de Oportunidad</label>
+      <input type="text" pInputText minlength="5" maxlength="500" required [(ngModel)]="descOportunidad"/>
+      <small class="p-error" *ngIf="descOportunidad==''? true:false">La descripción es requerida.</small>
+      <small class="p-error" *ngIf="descOportunidad.length<5 ? true:false">Descripción debe tener mínimo 5 caracteres.</small>
+      <small class="p-error" *ngIf="descOportunidad.length>500 ? true:false">Descripción debe tener máximo 500 caracteres.</small>
+      <br>
+      <label class="etiquetas">Factor de Riesgo</label>
+      <mat-form-field appearance="outline" style="width: 100%">
+        <mat-label>Factor de Riesgo</mat-label>
+        <mat-select
+          [(value)]="factorRiesgoSeleccionado"
+          required
+          #tooltip="matTooltip"
+          matTooltip="Info about the action">
+          <mat-option *ngFor="let obj of listaFactorRiesgo" [value]="obj.descripcion">
+            {{ obj.descripcion }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <small class="p-error" *ngIf="factorRiesgoSeleccionado==''? true:false">Debe seleccionar un Factor de Riesgo</small>
+      <br>
+      <div fxLayout="row" fxLayoutGap="10px">
+        <div fxFlex="100">
+            <label class="etiquetas">Objetivos estratégicos</label>
+            <mat-form-field appearance="outline" style="width: 100%">
+                <mat-label>Objetivos estratégicos afectados</mat-label>
+                    <mat-select
+                        [(value)]="objetivoSeleccionado"
+                        required
+                        #tooltip="matTooltip"
+                        matTooltip="Info about the action">
+                    <mat-option *ngFor="let obj of listaObjetivos" [value]="obj.descripcion">
+                          {{ obj.descripcion }}
+                        </mat-option>
+                    </mat-select>                                  
+                </mat-form-field>
+            <small class="p-error" *ngIf="banderaObjetivos">Debe agregar por lo menos un objetivo</small>
+      
+            <div fxLayout="row" fxLayoutAlign="center center">
+                <button mat-raised-button type="button" color="accent" (click)="agregacampo(4)">
+                          AGREGAR OBJETIVO 
+                </button>
+                <button mat-raised-button type="button" color="accent" (click)="deletecampo(4)">
+                          QUITAR OBJETIVO 
+                </button>
+            </div>
+            <br>
+            <div fxLayout="column" fxLayoutAlign="space-around" [formGroup]="form1">
+              <div *ngIf="!banderaObjetivos">
+                  <label>Objetivos</label>
+                  <div *ngFor="let field of fieldsObjetivos">
+                      <mat-form-field appearance="outline" fxFlex="100">
+                          <input matInput formControlName="{{field.id}}">
+                      </mat-form-field>
+                  </div>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <label class="etiquetas">Partes Interesadas Afectadas</label>
+      <mat-form-field appearance="outline" style="width: 100%">
+          <mat-label>Partes Interesadas Afectadas</mat-label>
+          <mat-select
+            [(value)]="parteAfectadaSeleccionado"
+            required
+            #tooltip="matTooltip"
+            matTooltip="Info about the action">
+            <mat-option *ngFor="let obj of listaPartesInteresadas" [value]="obj.descripcion">
+              {{ obj.descripcion }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <small class="p-error" *ngIf="parteAfectadaSeleccionado==''? true:false">Debe seleccionar una partes Interesada Afectada</small>
+
+        <label class="etiquetas">
+          Plan de acción
+        </label>
+        <mat-radio-group name="opciones">
+            <mat-radio-button required (change)="radioChange($event)" *ngFor="let op of acepta"
+                name="opciones" [value]="op.val" style="margin: 10px">
+                {{op.des}}
+            </mat-radio-button>
+        </mat-radio-group>
+        <br>
+        <small class="p-error" *ngIf="selectRadio==0? true:false">Debe seleccionar si se acepta o no</small>
+
+        <br>
+        <label class="etiquetas">Descripción de Plan de Acción</label>
+        <input type="text" pInputText minlength="5" maxlength="500" required [(ngModel)]="descPlanAccion"/>
+        <small class="p-error" *ngIf="descPlanAccion==''? true:false">La descripción es requerida.</small>
+        <br>
+
+        <label class="etiquetas">Responsable de ejecución</label>
+              <mat-form-field appearance="outline" style="width: 100%">
+                <mat-label>Responsable de ejecución</mat-label>
+                <mat-select
+                  [(value)]="idResponsableSeleccionado"
+                  required
+                  #tooltip="matTooltip"
+                  matTooltip="Info about the action">
+                  <mat-option *ngFor="let obj of listaResponsable" [value]="obj.pk_riesgo" (click)="seleccionResponsable()">
+                    {{ obj.descripcion }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+              <small class="p-error" *ngIf="idResponsableSeleccionado==''? true:false">Debe seleccionar el responsable de ejecución</small>
+              <br>
+              <label class="etiquetas">Costo estimado implementación</label>
+              <p-inputNumber [(ngModel)]="costoEstimado" inputId="minmaxfraction" mode="decimal" [minFractionDigits]="2" [maxFractionDigits]="2" [min]="0" [max]="999999.99">> </p-inputNumber>
+              <small class="p-error" *ngIf="costoEstimado==''? true:false">El costo es requerida.</small>
+              <br>
+
+              <div>
+                <label class="etiquetas">Fecha de Inicio</label>
+                <br>
+                <p-calendar [(ngModel)]="fechaInicio" [minDate]="minFecha" (onSelect)="seleccionFecha()" dateFormat="mm-dd-yy" [showIcon]="true" [readonlyInput]="true"></p-calendar>
+                <small class="p-error" *ngIf="fechaInicio==null? true:false">La fecha es requeridad</small>
+                <div *ngIf="banderafecha">
+                  <label class="etiquetas">Fecha de Fin</label>
+                  <br>
+                  <p-calendar [(ngModel)]="fechaFinal" [minDate]="fechaInicioAux" dateFormat="mm-dd-yy" [showIcon]="true" [readonlyInput]="true"></p-calendar>
+                  <small class="p-error" *ngIf="fechaFinal==null? true:false">La fecha es requeridad</small>
+                </div>
+              </div>
+              <br>
+
+      <div style="width: 100%; text-align: center">
+        <button mat-raised-button type="button" style="background-color: #0064bf; color: white" (click)="guardar()">
+          <mat-icon class="s-56">save icon</mat-icon> Guardar
+        </button>
+        <button
+          mat-raised-button
+          type="button"
+          style="background-color: #0064bf; color: white" (click)="cancelar()">
+          <mat-icon class="s-56">block icon</mat-icon> Cancelar
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+

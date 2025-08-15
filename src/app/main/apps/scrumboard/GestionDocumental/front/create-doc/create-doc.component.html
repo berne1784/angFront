@@ -1,0 +1,61 @@
+<!-- BOARDS -->
+<div id="boards" class="fuse-navy" style="background-color: white !important; "  fxLayout="column" fxLayoutAlign="start center" fxFlex fusePerfectScrollbar>
+    <p-toast position="bottom-center"></p-toast>
+    <div class="card">
+        <p-steps #stepper [model]="items" [readonly]="true" (activeIndexChange)="stepperChanged($event)"></p-steps>
+    </div>
+    <router-outlet></router-outlet>
+
+
+</div>
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE</div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;" >
+        </div>
+    </div>
+</p-blockUI>
+<div class="scrollToTop"  fxLayout="row" fxLayoutAlign="center center" fxFlex="0 0 auto"
+[@animate]="{value:'*',params:{delay:'100ms'}}">
+
+<img src='../../../../assets/images/backgrounds/footer.png' alt="" >
+
+</div>
+<style>
+    
+    .scrollToTop {
+    width: 100%;
+	/* display: none; */
+    height: 5%;
+  /*   line-height: 39px; */
+   background: rgb(248, 193,15) !important;
+   /* background-image: url('../../../../assets/images/backgrounds/footer.png'); */
+   /*  background: #06527D !important; */
+  
+    opacity: 0.95;
+	/* display: none; */
+    color: #fff;
+    position: fixed;
+/*     border-top: 1px solid #11100c;
+ */    border-radius: 0%;
+    bottom: 0px;
+    right: 0px;
+    z-index: 99;
+    text-align: center;
+    font-size: 18px;
+   
+
+   
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    
+   
+    height: 50px;
+/*     padding-bottom: 11px; */
+ 
+}
+</style>

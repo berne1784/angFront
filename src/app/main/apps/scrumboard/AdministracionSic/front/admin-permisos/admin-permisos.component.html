@@ -1,0 +1,160 @@
+<div class="flex-container" fxFlex="auto">
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px;">
+        <div fxLayout="row">
+            <div class="mat-elevation-z4" style="padding: 10px; width: 100%;">
+                <div fxLayout="col">
+                    <!-- Tabla principal -->
+                    <div fxLayout="row" class="col-5">
+                        <p-table #dt [value]="listTable" selectionMode="single" [loading]="loading" [rows]="15"
+                    [totalRecords]="totalRecords" [paginator]="true" [(selection)]="selectedObj" [rowHover]="true"
+                    styleClass="p-datatable-responsive-demo"
+                    currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros"
+                    [showCurrentPageReport]="true" [globalFilterFields]="['id_usuario','usuario']">
+                    <ng-template pTemplate="caption">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            <h5 class="p-m-0">{{nameTable}}</h5>
+                            <span class="p-input-icon-left">
+                                <i class="pi pi-search"></i>
+                                <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                    placeholder="Buscar..." />
+                            </span>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th style="text-align: left; width:40px;"></th>
+                            <th>Id</th>
+                            <th>Nombre</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-user>
+                        <tr [ngClass]="{null: user.estado=='N', 'red_data': user.estado=='S', 'gris_data': user.estado=='I'}">
+                            <td style="padding: 0px !important; width:70px;"><button pButton pRipple icon="pi pi-copy" [disabled]="user.estado=='N'?false:true" class="p-button-rounded p-button-warning" style="margin-right: 2px;" (click)="openCopy(cargo)" pTooltip="Copiar Usuario" tooltipPosition="top" ></button></td>
+                            <td style="padding: 0px !important;">{{user.id_usuario}}</td>
+                            <td style="padding: 0px !important;">{{user.nombre}}</td>
+                            <td style="padding: 0px !important;">{{user.estado=='N'?'ACTIVO': user.estado=='I'?'INHABILITADO':'ELIMINADO'}}</td>
+                            <td>
+                                <button pButton pRipple icon="pi pi-unlock" [ngClass]="{
+                                    'p-button-success': id === user.id_usuario,
+                                    'p-button-secondary': id !== user.id_usuario }" class="p-button-rounded"
+                                    [disabled]="user.estado=='N'?false:true"
+                                    style="margin-right: 2px;" (click)="openEditMenu(user)" pTooltip="Editar permisos"
+                                    tooltipPosition="top"></button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            En total hay {{listTable ? listTable.length : 0 }} usuarios.
+                        </div>
+                    </ng-template>
+                </p-table>
+                    </div>
+                    <!-- Tabla secundaria -->
+                    <!--scrollable="true" scrollHeight="65vh" rowHeight="10px" [paginator]="true" [rows]="3"-->
+                    <div fxLayout="row" class="col-7" style="padding-left: 8px;">
+                        <p-treeTable #dt2 [value]="atributosNode" [rowHover]="true" [loading]="loadingMenus"
+                        [paginator]="true" [rows]="3" [globalFilterFields]="['id_menu','nombre']" >
+                            <ng-template pTemplate="caption">
+                                <div class="p-d-flex p-ai-center p-jc-between">
+                                    <h5 class="p-m-0">Menús</h5>
+                                    <span class="p-input-icon-left">
+                                        <i class="pi pi-search"></i>
+                                        <input pInputText type="text" (input)="dt2.filterGlobal($event.target.value, 'contains')"
+                                            placeholder="Buscar..." />
+                                    </span>
+                                </div>
+                            </ng-template>
+                            <ng-template pTemplate="header">
+                                <tr [ttRow]="rowNode">
+                                    <th style="width: 100px;">Id Menu</th>
+                                    <th style="width: 140px;">Menu</th>
+                                    <th style="width: 120px; text-align: center;">Editar Atributos</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowNode let-row let-rowData="rowData">
+                                <tr style="height:34px">
+                                    <td>
+                                        <span *ngIf="row.parent" style="width:100px;text-align: right;">&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                                        <p-treeTableToggler [rowNode]="rowNode" style="height: 10px;"></p-treeTableToggler>
+                                        {{rowData.id_menu}}
+                                    </td>
+                                    <td>
+                                        {{rowData.nombre}}
+                                    </td>
+                                   
+                                    <td>
+                                        <table style="padding: 5px">
+                                            <tr>
+                                                <td>
+                                                    <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-info" 
+                                                    style="margin-right: 2px;" (click)="openAtributos(rowData)" pTooltip="Editar Atributos" 
+                                                    tooltipPosition="top" *ngIf="row.parent"></button>
+                                                    <span></span>
+                                                </td>
+                                                <td>
+                                                    <table>
+                                                        <ng-container *ngIf="rowData.atributosUsuario !== ''">
+                                                            <tr style ="border-bottom: 1px solid #bdbdbd;" *ngFor="let item of rowData.atributosUsuario; index as j">
+                                                                <li>
+                                                                    {{item["atributo"]}}
+                                                                </li>
+                                                            </tr>
+                                                        </ng-container>
+                                                    </table>
+                                                </td>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-treeTable>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DIALOG MENU AGREGAR ROLES (ATRIBUTOS)-->
+<p-dialog [(visible)]="viewDialogAtributos" [style]="{width: '700px'}" [modal]="true" styleClass="p-fluid">
+    <p-header> Asignar atributos a cargo: {{ nombre }} - {{ menu }} </p-header>
+    <ng-template pTemplate="content">
+        <div fxLayout="column" fxLayoutAlign="space-around">
+            <div>
+                <p-pickList [source]="listAtributos" [target]="listSelectedAtributos" [dragdrop]="true"
+                    sourceHeader="Lista de atributos disponibles" targetHeader="Atributos agregados" [responsive]="true"
+                    [sourceStyle]="{'height':'100px'}" [targetStyle]="{'height':'100px'}"
+                    filterBy="atributo"
+                    sourceFilterPlaceholder="Busqueda por atributo" targetFilterPlaceholder="Busqueda por atributo">
+                    <ng-template let-atrib pTemplate="item">
+                        <div>
+                            <div>{{atrib.id_atributo}} - {{atrib.atributo}}</div>
+                        </div>
+                    </ng-template>
+                </p-pickList>
+                <small class="p-error" *ngIf="checkAtributos()">Debe seleccionar al menos un atributo.</small>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="Guardar" icon="pi pi-check" (click)="saveAtributos()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialogAtributos()"></button>
+    </ng-template>
+</p-dialog>
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE</div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;" >
+        </div>
+    </div>
+</p-blockUI>
+
+<p-confirmDialog></p-confirmDialog>
+

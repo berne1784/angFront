@@ -1,0 +1,1360 @@
+<div class="card">
+    <p-toast position="bottom-center"></p-toast>
+    <p-steps [model]="items" [readonly]="true"
+            [(activeIndex)]="activeIndex"></p-steps>    
+</div>
+
+<!-- INICIO A. DATOS DEL ESTABLECIMIENTO - EMPRESA Y USUARIO-->
+<div class="stepsdemo-content" *ngIf="activeIndex===0 && blocked==false">
+    <p-card>
+        <ng-template pTemplate="title">
+            Datos del Establecimiento - Empresa y Usuario
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="datosGenForm">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="nombreEmpresa">Nombre de la empresa:</label>
+                        <input type="text" pInputText 
+                                id="nombreEmpresa" formControlName="NombreEmpresa"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="ruc">RUC:</label>
+                        <input type="text" pInputText 
+                                id="ruc" formControlName="Ruc"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="ciiu">CIIU:</label>
+                        <input type="text" pInputText 
+                                id="ciiu" formControlName="Ciiu"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="establecimientoSalud">Establecimiento de salud:</label>
+                        <input type="text" pInputText 
+                                id="establecimientoSalud" formControlName="EstablecimientoSalud"/>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="numeroHC">Número de Historia Clínica:</label>
+                        <input type="text" pInputText 
+                                id="numeroHC" formControlName="NumeroHC"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="numeroArchivo">Número de archivo:</label>
+                        <input type="text" pInputText 
+                                id="numeroArchivo" formControlName="NumeroArchivo"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="primerApellido">Primer apellido:</label>
+                        <input type="text" pInputText 
+                                id="primerApellido" formControlName="PrimerApellido"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="segundoApellido">Segundo apellido:</label>
+                        <input type="text" pInputText 
+                                id="segundoApellido" formControlName="SegundoApellido"/>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="23">
+                        <label for="primerNombre">Primer nombre:</label>
+                        <input type="text" pInputText 
+                                id="primerNombre" formControlName="PrimerNombre"/>
+                    </div>
+                    <div fxFlex="23">
+                        <label for="segundoNombre">Segundo nombre:</label>
+                        <input type="text" pInputText 
+                                id="segundoNombre" formControlName="SegundoNombre"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="sexo">Sexo:</label>
+                        <p-dropdown [options]="listSexo" optionLabel="label"
+                                    optionValue="value"
+                                    placeholder="Seleccione..."
+                                    formControlName="Sexo"></p-dropdown>
+                    </div>
+                    <div fxFlex="14">
+                        <label for="edad">Edad:</label>
+                        <input type="number" pInputText 
+                                id="edad" formControlName="Edad"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="religion">Religión:</label>
+                        <p-dropdown [options]="listReligion" optionLabel="label"
+                                    optionValue="value"
+                                    placeholder="Seleccione..."
+                                    formControlName="Religion"></p-dropdown>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="grupoSanguineo">Grupo sanguíneo:</label>
+                        <p-dropdown [options]="listGrupoSanguineo" optionLabel="label"
+                                    optionValue="value"
+                                    placeholder="Seleccione..."
+                                    formControlName="GrupoSanguineo"></p-dropdown>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="lateralidad">Lateralidad:</label>
+                        <p-dropdown [options]="listLateralidad" optionLabel="label"
+                                    optionValue="value"
+                                    placeholder="Seleccione..."
+                                    formControlName="Lateralidad"></p-dropdown>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="orientacionSexual">Orientacion sexual:</label>
+                        <p-dropdown [options]="listOrientacionSexual" optionLabel="label"
+                                    optionValue="value"
+                                    placeholder="Seleccione..."
+                                    formControlName="OrientacionSexual"></p-dropdown>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="identidadGenero">Identidad de genero:</label>
+                        <p-dropdown [options]="listIdentidadGenero" optionLabel="label"
+                                    optionValue="value"
+                                    placeholder="Seleccione..."
+                                    formControlName="IdentidadGenero"></p-dropdown>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="discapacidad">Discapacidad:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="Discapacidad"></p-selectButton>
+                    </div>
+                    <div fxFlex="25" *ngIf="datosGenForm.get('Discapacidad').value === 'S'">
+                        <label for="tipoDiscapacidad">Tipo discapacidad:</label>
+                        <p-dropdown [options]="listTipoDiscapacidad" optionLabel="label"
+                                    optionValue="value"
+                                    placeholder="Seleccione..."
+                                    formControlName="TipoDiscapacidad"></p-dropdown>
+                    </div>
+                    <div fxFlex="25" *ngIf="datosGenForm.get('Discapacidad').value === 'S'">
+                        <label for="porcentaje">Porcentaje:</label>
+                        <input type="number" pInputText 
+                                id="porcentaje" formControlName="Porcentaje"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="fechaIngreso">Fecha de ingreso al trabajo:</label>
+                        <p-calendar dateFormat="yy-mm-dd"
+                                    formControlName="FechaIngreso"></p-calendar>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="puestoTrabajo">Puesto de trabajo:</label>
+                        <input type="text" pInputText 
+                                id="puestoTrabajo" formControlName="PuestoTrabajo"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="areaTrabajo">Área de trabajo:</label>
+                        <input type="text" pInputText 
+                                id="areaTrabajo" formControlName="AreaTrabajo"/>
+                    </div>
+                    <div fxFlex="50">
+                        <label for="actividadesPuesto">Actividades relevantes del puesto de trabajo:</label>
+                        <input type="text" pInputText 
+                                id="actividadesPuesto" formControlName="ActividadesTrabajo"/>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarA()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN A. DATOS DEL ESTABLECIMIENTO - EMPRESA Y USUARIO-->
+
+
+<!-- INICIO B. MOTIVO DE CONSULTA-->
+<div class="stepsdemo-content" *ngIf="activeIndex===1">
+    <p-card>
+        <ng-template pTemplate="title">
+            Motivo de consulta
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+            Anotar la causa del problema en la versión del informante.
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="motivoConForm">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label for="motivoConsulta">Descripción:</label>
+                        <textarea id="motivoConsulta" [rows]="5" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="Descripcion"></textarea>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarB()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN B. MOTIVO DE CONSULTA-->
+
+
+<!-- INICIO C. ANTECEDENTES PERSONALES-->
+<div class="stepsdemo-content" *ngIf="activeIndex===2">
+    <p-card>
+        <ng-template pTemplate="title">
+            Antecedentes personales
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="antecedentesPerForm">
+                <h3>Antecedentes clínicos y quirúrgicos</h3>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label for="antecedentesClinicos">Descripción:</label>
+                        <textarea id="antecedentesClinicos" [rows]="5" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="DescripcionAntCliQui"></textarea>
+                    </div>
+                </div>
+
+                <h3>Antecedentes gineco obstétricos</h3>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="16">
+                        <label for="menarquia">Menarquía:</label>
+                        <input type="text" pInputText 
+                                id="menarquia" formControlName="Menarquia"/>
+                    </div>
+                    <div fxFlex="16">
+                        <label for="ciclos">Ciclos:</label>
+                        <input type="text" pInputText 
+                                id="ciclos" formControlName="Ciclos"/>
+                    </div>
+                    <div fxFlex="16">
+                        <label for="fechaMestruacion">Fecha ultima mestruación:</label>
+                        <p-calendar dateFormat="yy-mm-dd" formControlName="FechaUltMestruacion"></p-calendar>
+                    </div>
+                    <div fxFlex="16">
+                        <label for="gestas">Gestas:</label>
+                        <input type="text" pInputText 
+                                id="gestas" formControlName="Gestas"/>
+                    </div>
+                    <div fxFlex="16">
+                        <label for="partos">Partos:</label>
+                        <input type="text" pInputText 
+                                id="partos" formControlName="Partos"/>
+                    </div>
+                    <div fxFlex="16">
+                        <label for="cesareas">Cesáreas:</label>
+                        <input type="text" pInputText 
+                                id="cesareas" formControlName="Cesareas"/>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="13">
+                        <label for="abortos">Abortos:</label>
+                        <input type="text" pInputText 
+                                id="abortos" formControlName="Abortos"/>
+                    </div>
+                    <div fxFlex="13">
+                        <label for="hijosVivos">Hijos vivos:</label>
+                        <input type="text" pInputText 
+                                id="hijosVivos" formControlName="HijosVivosF"/>
+                    </div>
+                    <div fxFlex="13">
+                        <label for="hijosMuertos">Hijos muertos:</label>
+                        <input type="text" pInputText 
+                                id="hijosMuertos" formControlName="HijosMuertosF"/>
+                    </div>
+                    <div fxFlex="13">
+                        <label for="vidaSexual">Vida Sexual Activa:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="VidaSexualActiva"></p-selectButton>
+                    </div>
+                    <div fxFlex="13">
+                        <label for="metodoPlanificacion">Metodo planificación:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="MetodoPlanificacionF"></p-selectButton>
+                    </div>
+                    <div fxFlex="31">
+                        <label for="tipoPlanificacion">Tipo de planificación:</label>
+                        <input type="text" pInputText 
+                                id="tipoPlanificacion"
+                                formControlName="TipoPlanificacionF"/>
+                    </div>
+                </div>
+                <h4>Examenes realizados</h4>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="15">
+                        <label for="papanicolaou">Papanicolaou:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="Papanicolaou"></p-selectButton>
+                    </div>
+                    <div fxFlex="15">
+                        <label for="tiempoPapanicolaou">Tiempo:</label>
+                        <input type="number" pInputText 
+                                id="tiempoPapanicolaou" formControlName="PapanicolaouTiempo"/>
+                    </div>
+                    <div fxFlex="70">
+                        <label for="resultadoPapanicolaou">Resultado:</label>
+                        <textarea id="resultadoPapanicolaou" [rows]="2" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="PapanicolaouResultado"></textarea>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="15">
+                        <label for="colposcopia">Colposcopia:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="Colposcopia"></p-selectButton>
+                    </div>
+                    <div fxFlex="15">
+                        <label for="tiempoColposcopia">Tiempo:</label>
+                        <input type="number" pInputText 
+                                id="tiempoColposcopia" formControlName="ColposcopiaTiempo"/>
+                    </div>
+                    <div fxFlex="70">
+                        <label for="resultadoColposcopia">Resultado:</label>
+                        <textarea id="resultadoColposcopia" [rows]="2" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="ColposcopiaResultado"></textarea>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="15">
+                        <label for="ecoMamario">Eco Mamario:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="EcoMamario"></p-selectButton>
+                    </div>
+                    <div fxFlex="15">
+                        <label for="tiempoEcoMamario">Tiempo:</label>
+                        <input type="number" pInputText 
+                                id="tiempoEcoMamario" formControlName="EcoMamarioTiempo"/>
+                    </div>
+                    <div fxFlex="70">
+                        <label for="resultadoEcoMamario">Resultado:</label>
+                        <textarea id="resultadoEcoMamario" [rows]="2" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="EcoMamarioResultado"></textarea>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="15">
+                        <label for="Mamografia">Mamografía:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="Mamografia"></p-selectButton>
+                    </div>
+                    <div fxFlex="15">
+                        <label for="tiempoMamografia">Tiempo:</label>
+                        <input type="number" pInputText 
+                                id="tiempoMamografia" formControlName="MamografiaTiempo"/>
+                    </div>
+                    <div fxFlex="70">
+                        <label for="resultadoMamografia">Resultado:</label>
+                        <textarea id="resultadoMamografia" [rows]="2" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="MamografiaResultado"></textarea>
+                    </div>
+                </div>
+
+
+                <h3>Antecedentes reproductivos masculinos</h3>
+                <h4>Examenes realizados</h4>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="15">
+                        <label for="antigenoProstatico">Antígeno Prostático:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="AntigenoProstatico"></p-selectButton>
+                    </div>
+                    <div fxFlex="15">
+                        <label for="tiempoantigenoProstatico">Tiempo:</label>
+                        <input type="number" pInputText 
+                                id="tiempoantigenoProstatico"
+                                formControlName="AntigenoProstaticoTiempo"/>
+                    </div>
+                    <div fxFlex="70">
+                        <label for="resultadoantigenoProstatico">Resultado:</label>
+                        <textarea id="resultadoantigenoProstatico" [rows]="2" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="AntigenoProstaticoResultado"></textarea>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="15">
+                        <label for="ecoProstatico">Eco Prostático:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="EcoProstatico"></p-selectButton>
+                    </div>
+                    <div fxFlex="15">
+                        <label for="tiempoecoProstatico">Tiempo:</label>
+                        <input type="number" pInputText 
+                                id="tiempoecoProstatico" formControlName="EcoProstaticoTiempo"/>
+                    </div>
+                    <div fxFlex="70">
+                        <label for="resultadoecoProstatico">Resultado:</label>
+                        <textarea id="resultadoecoProstatico" [rows]="2" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="EcoProstaticoResultado"></textarea>
+                    </div>
+                </div>
+                <h4>Método de planificación Familiar</h4>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="20">
+                        <label for="metodoPlanificacionM">Metodo planificación:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="MetodoPlanificacionM"></p-selectButton>
+                    </div>
+                    <div fxFlex="40">
+                        <label for="tipoPlanificacionM">Tipo de planificación:</label>
+                        <input type="text" pInputText 
+                                id="tipoPlanificacionM" formControlName="TipoPlanificacionM"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="hijosVivosM">Hijos vivos:</label>
+                        <input type="text" pInputText 
+                                id="hijosVivosM" formControlName="HijosVivosM"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="hijosMuertosM">Hijos muertos:</label>
+                        <input type="text" pInputText 
+                                id="hijosMuertosM" formControlName="HijosMuertosM"/>
+                    </div>
+                </div>
+
+                <h3>Hábitos tóxicos</h3>
+                <h4>Consumos nocivos</h4>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="20">
+                        <label for="tabaco">Tabaco:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="Tabaco"></p-selectButton>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="tiempoTabaco">Tiempo consumo:</label>
+                        <input type="number" pInputText 
+                                id="tiempoTabaco" formControlName="TabacoTiempoConsumo"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="cantidadTabaco">Cantidad:</label>
+                        <input type="text" pInputText 
+                                id="cantidadTabaco" formControlName="TabacoCantidad"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="exConsumidorTabaco">Ex Consumidor:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="TabacoExConsumidor"></p-selectButton>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="abstinenciaTabaco">Tiempo de abstinencia:</label>
+                        <input type="number" pInputText 
+                                id="abstinenciaTabaco" formControlName="TabacoTiempoAbstinencia"/>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="20">
+                        <label for="alcohol">Alcohol:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="Alcohol"></p-selectButton>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="tiempoAlcohol">Tiempo consumo:</label>
+                        <input type="number" pInputText 
+                                id="tiempoAlcohol" formControlName="AlcoholTiempoConsumo"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="cantidadAlcohol">Cantidad:</label>
+                        <input type="text" pInputText 
+                                id="cantidadAlcohol" formControlName="AlcoholCantidad"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="exConsumidorAlcohol">Ex Consumidor:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="AlcoholExConsumidor"></p-selectButton>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="abstinenciaAlcohol">Tiempo de abstinencia:</label>
+                        <input type="number" pInputText 
+                                id="abstinenciaAlcohol" formControlName="AlcoholTiempoAbstinencia"/>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="20">
+                        <label for="otrasDrogas">Otras Drogas:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="OtrasDrogas"></p-selectButton>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="tiempoOtrasDrogas">Tiempo consumo:</label>
+                        <input type="number" pInputText 
+                                id="tiempoOtrasDrogas" formControlName="OtrasDrogasTiempoConsumo"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="cantidadOtrasDrogas">Cantidad:</label>
+                        <input type="text" pInputText 
+                                id="cantidadOtrasDrogas" formControlName="OtrasDrogasCantidad"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="exConsumidorDrogas">Ex Consumidor:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="OtrasDrogasExConsumidor"></p-selectButton>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="abstinenciaOtrasDrogas">Tiempo de abstinencia:</label>
+                        <input type="number" pInputText 
+                                id="abstinenciaOtrasDrogas" formControlName="OtrasDrogasTiempoAbstinencia"/>
+                    </div>
+                </div>
+
+                <h3>Estilo de vida</h3>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="15">
+                        <label for="actividadFisica">Actividad Física:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="ActividadFisica"></p-selectButton>
+                    </div>
+                    <div fxFlex="70">
+                        <label for="tipoActividadFisica">¿Cuál?:</label>
+                        <input type="text" pInputText 
+                                id="tipoActividadFisica" formControlName="ActividadFisicaTipo"/>
+                    </div>
+                    <div fxFlex="15">
+                        <label for="tiempoActividadFisica">Tiempo:</label>
+                        <input type="number" pInputText 
+                                id="tiempoActividadFisica" formControlName="ActividadFisicaTiempo"/>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="12">
+                        <label for="medicacionHabitual">Medicación habitual:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="MedicacionHabitual"></p-selectButton>
+                    </div>
+                    <div fxFlex="17">
+                        <label for="medicacionHabitualTipo1">¿Cuál?:</label>
+                        <input type="text" pInputText 
+                                id="medicacionHabitualTipo1"
+                                formControlName="MedicacionHabitualTipo1"/>
+                    </div>
+                    <div fxFlex="12">
+                        <label for="cantidadMedicacionHabitual1">Cantidad:</label>
+                        <input type="number" pInputText 
+                                id="cantidadMedicacionHabitual1"
+                                formControlName="MedicacionHabitualCantidad1"/>
+                    </div>
+                    <div fxFlex="17">
+                        <label for="medicacionHabitualTipo2">¿Cuál?:</label>
+                        <input type="text" pInputText 
+                                id="medicacionHabitualTipo2"
+                                formControlName="MedicacionHabitualTipo2"/>
+                    </div>
+                    <div fxFlex="12">
+                        <label for="cantidadMedicacionHabitual2">Cantidad:</label>
+                        <input type="number" pInputText 
+                                id="cantidadMedicacionHabitual2"
+                                formControlName="MedicacionHabitualCantidad2"/>
+                    </div>
+                    <div fxFlex="17">
+                        <label for="medicacionHabitualTipo3">¿Cuál?:</label>
+                        <input type="text" pInputText 
+                                id="medicacionHabitualTipo3"
+                                formControlName="MedicacionHabitualTipo3"/>
+                    </div>
+                    <div fxFlex="12">
+                        <label for="cantidadMedicacionHabitual3">Cantidad:</label>
+                        <input type="number" pInputText 
+                                id="cantidadMedicacionHabitual3"
+                                formControlName="MedicacionHabitualCantidad3"/>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarC()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN C. ANTECEDENTES PERSONALES-->
+
+
+<!-- INICIO D. ANTECEDENTES DE TRABAJO-->
+<div class="stepsdemo-content" *ngIf="activeIndex===3">
+    <p-card>
+        <ng-template pTemplate="title">
+            Antecedentes de trabajo
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="antecedentesTrabForm">
+                <h3>Antecedentes de empleos anteriores</h3>
+                <h4>Empresa 1</h4>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="30">
+                        <label for="empresaAt1">Empresa:</label>
+                        <input type="text" pInputText 
+                                id="empresaAt1" formControlName="NombreEmpresa1"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="empresaPuestoAt1">Puesto de trabajo:</label>
+                        <input type="text" pInputText 
+                                id="empresaPuestoAt1" formControlName="PuestoTrabajoEmpresa1"/>
+                    </div>
+                    <div fxFlex="45">
+                        <label for="empresaActAt1">Activiades que desempeña:</label>
+                        <input type="text" pInputText 
+                                id="empresaActAt1" formControlName="ActividadesEmpresa1"/>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="15">
+                        <label for="empresaTiempoAt1">Tiempo de trabajo:</label>
+                        <input type="text" pInputText 
+                                id="empresaTiempoAt1" formControlName="TiempoEmpresa1"/>
+                    </div>
+                    <div fxFlex="35">
+                        <label for="empresaRiesgoAt1">Riesgo:</label>
+                        <p-multiSelect [options]="listRiesgo" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione el riesgo..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="RiesgoEmpresa1"></p-multiSelect>
+                    </div>
+                    <div fxFlex="50">
+                        <label for="empresaObservacionesAt1">Observaciones:</label>
+                        <input type="text" pInputText 
+                                id="empresaObservacionesAt1"
+                                formControlName="ObservacionesEmpresa1"/>
+                    </div>
+                </div>
+
+                <h4>Empresa 2</h4>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="30">
+                        <label for="empresaAt2">Empresa:</label>
+                        <input type="text" pInputText 
+                                id="empresaAt2" formControlName="NombreEmpresa2"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="empresaPuestoAt2">Puesto de trabajo:</label>
+                        <input type="text" pInputText 
+                                id="empresaPuestoAt2" formControlName="PuestoTrabajoEmpresa2"/>
+                    </div>
+                    <div fxFlex="45">
+                        <label for="empresaActAt2">Activiades que desempeña:</label>
+                        <input type="text" pInputText 
+                                id="empresaActAt2" formControlName="ActividadesEmpresa2"/>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="15">
+                        <label for="empresaTiempoAt2">Tiempo de trabajo:</label>
+                        <input type="text" pInputText 
+                                id="empresaTiempoAt2" formControlName="TiempoEmpresa2"/>
+                    </div>
+                    <div fxFlex="35">
+                        <label for="empresaRiesgoAt2">Riesgo:</label>
+                        <p-multiSelect [options]="listRiesgo" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione el riesgo..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="RiesgoEmpresa2"></p-multiSelect>
+                    </div>
+                    <div fxFlex="50">
+                        <label for="empresaObservacionesAt2">Observaciones:</label>
+                        <input type="text" pInputText 
+                                id="empresaObservacionesAt2"
+                                formControlName="ObservacionesEmpresa2"/>
+                    </div>
+                </div>
+
+                <h4>Empresa 3</h4>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="30">
+                        <label for="empresaAt3">Empresa:</label>
+                        <input type="text" pInputText 
+                                id="empresaAt3" formControlName="NombreEmpresa3"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="empresaPuestoAt3">Puesto de trabajo:</label>
+                        <input type="text" pInputText 
+                                id="empresaPuestoAt3"
+                                formControlName="PuestoTrabajoEmpresa3"/>
+                    </div>
+                    <div fxFlex="45">
+                        <label for="empresaActAt3">Activiades que desempeña:</label>
+                        <input type="text" pInputText 
+                                id="empresaActAt3" formControlName="ActividadesEmpresa3"/>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="15">
+                        <label for="empresaTiempoAt3">Tiempo de trabajo:</label>
+                        <input type="text" pInputText 
+                                id="empresaTiempoAt3" formControlName="TiempoEmpresa3"/>
+                    </div>
+                    <div fxFlex="35">
+                        <label for="empresaRiesgoAt3">Riesgo:</label>
+                        <p-multiSelect [options]="listRiesgo" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione el riesgo..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="RiesgoEmpresa3"></p-multiSelect>
+                    </div>
+                    <div fxFlex="50">
+                        <label for="empresaObservacionesAt3">Observaciones:</label>
+                        <input type="text" pInputText 
+                                id="empresaObservacionesAt3"
+                                formControlName="ObservacionesEmpresa3"/>
+                    </div>
+                </div>
+
+                <h3>Accidentes de trabajo</h3>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="20">
+                        <label for="accidentesTrabajoCal">Fue Calificado por el IESS correspondiente:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="AccidenteTrabajo"></p-selectButton>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="accidentesTrabajoFecha">Fecha:</label>
+                        <p-calendar dateFormat="yy-mm-dd" formControlName="AccidenteTrabajoFecha"></p-calendar>
+                    </div>
+                    <div fxFlex="60">
+                        <label for="accidentesTrabajoObs">Observaciones:</label>
+                        <textarea id="accidentesTrabajoObs" [rows]="2" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="AccidenteTrabajoObser"></textarea>
+                    </div>
+                </div>
+
+                <h3>Enfermedades profesionales</h3>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="20">
+                        <label for="enfermedadesTrabajoCal">Fue Calificado por el IESS correspondiente:</label>
+                        <p-selectButton [options]="options"
+                                        formControlName="EnfermedadProfesional"></p-selectButton>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="enfermedadesTrabajoFecha">Fecha:</label>
+                        <p-calendar dateFormat="yy-mm-dd" formControlName="EnfermedadProfesionalFecha"></p-calendar>
+                    </div>
+                    <div fxFlex="60">
+                        <label for="enfermedadesTrabajoObs">Observaciones:</label>
+                        <textarea id="enfermedadesTrabajoObs" [rows]="2" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="EnfermedadProfesionalObser"></textarea>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarD()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN D. ANTECEDENTES DE TRABAJO-->
+
+
+<!-- INICIO E. ANTECEDENTES FAMILIARES-->
+<div class="stepsdemo-content" *ngIf="activeIndex===4">
+    <p-card>
+        <ng-template pTemplate="title">
+            Antecedentes familiares(detallar parentesco)
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+            Marcar y describir abajo anotanto el número
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="antecedentesFamiForm">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label for="antecedentesFamiliaresSelect">Enfermedades:</label>
+                        <p-multiSelect [options]="listAntPersonales" optionLabel="label"
+                        optionValue="value" defaultLabel="Seleccione..." 
+                        selectedItemsLabel="{0} items selected"
+                        formControlName="Enfermedad"></p-multiSelect>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px"
+                    style="padding-top: 8px;">
+                    <div fxFlex="100">
+                        <label for="antecedentesFamiliares">Descripción:</label>
+                        <textarea id="antecedentesFamiliares" [rows]="5" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="Descripcion"></textarea>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarE()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN E. ANTECEDENTES FAMILIARES-->
+
+
+<!-- INICIO F. FACTORES DE RIESGO DEL PUESTO DE TRABAJO-->
+<div class="stepsdemo-content" *ngIf="activeIndex===5">
+    <p-card>
+        <ng-template pTemplate="title">
+            Factores de riesgo del puesto de trabajo actual
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="factoresRiesgoForm">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="20">
+                        <label for="trabajoFR1">Puesto de trabajo:</label>
+                        <input type="text" pInputText 
+                                id="trabajoFR1" formControlName="PuestoTrabajo"/>
+                    </div>
+                    <div fxFlex="30">
+                        <label for="actividadesFR1">Actividades:</label>
+                        <input type="text" pInputText 
+                                id="actividadesFR1" formControlName="PuestoActividades"/>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="rFisicoFR1">Riesgo Físico:</label>
+                        <p-multiSelect [options]="listRFisico" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione el riesgo..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="RiesgoFisico"></p-multiSelect>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="rMecanicoFR1">Riesgo Mecánico:</label>
+                        <p-multiSelect [options]="listRMecanico" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione el riesgo..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="RiesgoMecanico"></p-multiSelect>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="rQuimicoFR1">Riesgo Químico:</label>
+                        <p-multiSelect [options]="listRQuimico" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione el riesgo..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="RiesgoQuimico"></p-multiSelect>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="rBiologicoFR1">Riesgo Biológico:</label>
+                        <p-multiSelect [options]="listRBiologico" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione el riesgo..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="RiesgoBiologico"></p-multiSelect>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="rErgonomicoFR1">Riesgo Ergonómico:</label>
+                        <p-multiSelect [options]="listRErgonomico" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione el riesgo..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="RiesgoErgonomico"></p-multiSelect>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="rPsicosocialFR1">Riesgo Psicosocial:</label>
+                        <p-multiSelect [options]="listRPsicosocial" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione el riesgo..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="RiesgoPsicosocial"></p-multiSelect>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label for="medidasFR1">Medidas Preventivas:</label>
+                        <textarea id="medidasFR1" [rows]="2" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="MedidasPreventivas"></textarea>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarF()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN F. FACTORES DE RIESGO DEL PUESTO DE TRABAJO-->
+
+
+<!-- INICIO G. ACTIVIDADES EXTRA LABORALES-->
+<div class="stepsdemo-content" *ngIf="activeIndex===6">
+    <p-card>
+        <ng-template pTemplate="title">
+            Actividades extra laborales
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="actividadesExtraForm">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label for="actividadesExtra">Descripción:</label>
+                        <textarea id="actividadesExtra" [rows]="5" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="Descripcion"></textarea>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarG()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN G. ACTIVIDADES EXTRA LABORALES-->
+
+
+<!-- INICIO H. ENFERMEDAD ACTUAL-->
+<div class="stepsdemo-content" *ngIf="activeIndex===7">
+    <p-card>
+        <ng-template pTemplate="title">
+            Enfermedad actual
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="enfermedadActualForm">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label for="enfermedadActual">Descripción:</label>
+                        <textarea id="enfermedadActual" [rows]="5" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="Descripcion"></textarea>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarH()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN H. ENFERMEDAD ACTUAL-->
+
+
+<!-- INICIO I. REVISIÓN ACTUAL DE ÓRGANOS Y SISTEMAS-->
+<div class="stepsdemo-content" *ngIf="activeIndex===8">
+    <p-card>
+        <ng-template pTemplate="title">
+            Revisión actual de órganos y sistemas
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+            En caso de existir patología marcar y describir abajo colocando el numeral
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="revisionOrganosForm">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label for="revisionOrganosSelect">Órganos y Sistemas:</label>
+                            <p-multiSelect [options]="listRevOrganos" optionLabel="label"
+                                            optionValue="value" defaultLabel="Seleccione..." 
+                                            selectedItemsLabel="{0} items selected"
+                                            formControlName="Organos"></p-multiSelect>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px"
+                    style="padding-top: 8px;">
+                    <div fxFlex="100">
+                        <label for="revisionOrganos">Descripción:</label>
+                        <textarea id="revisionOrganos" [rows]="5" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="Descripcion"></textarea>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarI()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN I. REVISIÓN ACTUAL DE ÓRGANOS Y SISTEMAS-->
+
+
+<!-- INICIO J. CONSTANTES VITALES Y ANTROPOMETRÍA-->
+<div class="stepsdemo-content" *ngIf="activeIndex===9">
+    <p-card>
+        <ng-template pTemplate="title">
+            Constantes vitales y antropometría
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="constantesVitalesForm">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="20">
+                        <label for="presionArterial">Presión Arterial (mmHg):</label>
+                        <input type="text" pInputText 
+                                id="presionArterial"
+                                formControlName="PresionArterial"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="temperatura">Temperatura (ºC):</label>
+                        <input type="text" pInputText 
+                                id="temperatura"
+                                formControlName="Temperatura"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="frecuenciaCardiaca">Frecuencia Cardiaca (lat/min):</label>
+                        <input type="text" pInputText 
+                                id="frecuenciaCardiaca"
+                                formControlName="FrecuenciaCardiaca"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="saturacionOxigeno">Saturacion de Oxígeno (02%):</label>
+                        <input type="text" pInputText 
+                                id="saturacionOxigeno"
+                                formControlName="SaturacionOxigeno"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="frecuenciaRespiratoria">Frecuencia Respiratoria (fr/min):</label>
+                        <input type="text" pInputText 
+                                id="frecuenciaRespiratoria"
+                                formControlName="FrecuenciaRespiratoria"/>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="20">
+                        <label for="peso">Peso (Kg):</label>
+                        <input type="text" pInputText 
+                                id="peso" formControlName="Peso"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="talla">Talla (cm):</label>
+                        <input type="text" pInputText 
+                                id="talla" formControlName="Talla"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="imc">IMC (kg/m2):</label>
+                        <input type="text" pInputText 
+                                id="imc" formControlName="Imc"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="perimetroAbdominal">Perimetro Abdominal (cm):</label>
+                        <input type="text" pInputText 
+                                id="perimetroAbdominal"
+                                formControlName="PerimetroAbdominal"/>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarJ()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN J. CONSTANTES VITALES Y ANTROPOMETRÍA-->
+
+
+<!-- INICIO K. EXAMEN FÍSICO REGIONAL-->
+<div class="stepsdemo-content" *ngIf="activeIndex===10">
+    <p-card>
+        <ng-template pTemplate="title">
+            Examen físico regional
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+            Si existe evidencia de patalogía marcar y describir abajo colocando el numeral.
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="examenFisicoForm">
+                <h4>Regiones</h4>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="pielEF">Piel:</label>
+                        <p-multiSelect [options]="listRPiel" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="Piel"></p-multiSelect>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="ojosEF">Ojos:</label>
+                        <p-multiSelect [options]="listROjos" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="Ojos"></p-multiSelect>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="oidoEF">Oído:</label>
+                        <p-multiSelect [options]="listROido" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="Oido"></p-multiSelect>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="oroFariengeEF">Oro faringe:</label>
+                        <p-multiSelect [options]="listROroFaringe" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="Orofaringe"></p-multiSelect>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="narizEF">Nariz:</label>
+                        <p-multiSelect [options]="listRNariz" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="Nariz"></p-multiSelect>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="cuelloEF">Cuello:</label>
+                        <p-multiSelect [options]="listRCuello" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="Cuello"></p-multiSelect>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="toraxEF">Toráx:</label>
+                        <p-multiSelect [options]="listRTorax" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="Torax"></p-multiSelect>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="abdomenEF">Abdomen:</label>
+                        <p-multiSelect [options]="listRAbdomen" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="Abdomen"></p-multiSelect>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="columnaEF">Columna:</label>
+                        <p-multiSelect [options]="listRColumna" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="Columna"></p-multiSelect>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="pelvisEF">Pelvis:</label>
+                        <p-multiSelect [options]="listRPelvis" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="Pelvis"></p-multiSelect>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="extremidadesEF">Extremidades:</label>
+                        <p-multiSelect [options]="listRExtremidades" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="Extremidades"></p-multiSelect>
+                    </div>
+                    <div fxFlex="25">
+                        <label for="neurologicoEF">Neurológico:</label>
+                        <p-multiSelect [options]="listRNeurologico" optionLabel="label"
+                                        optionValue="value" defaultLabel="Seleccione..." 
+                                        selectedItemsLabel="{0} items selected"
+                                        formControlName="Neurologico"></p-multiSelect>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label for="observacionesEF">Observaciones:</label>
+                        <textarea id="observacionesEF" [rows]="5" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="Observaciones"></textarea>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarK()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN K. EXAMEN FÍSICO REGIONAL-->
+
+
+<!-- INICIO L. RESULTADOS DE EXÁMENES GENERALES Y ESPECÍFICOS-->
+<div class="stepsdemo-content" *ngIf="activeIndex===11">
+    <p-card>
+        <ng-template pTemplate="title">
+            Resultados de exámenes generales y específicos
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="resultadoExamenesForm">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="30">
+                        <label for="examenRE">Examen:</label>
+                        <input type="text" pInputText 
+                                id="examenRE" formControlName="Examen"/>
+                    </div>
+                    <div fxFlex="10">
+                        <label for="fechaRE">Fecha:</label>
+                        <p-calendar dateFormat="yy-mm-dd" formControlName="Fecha"></p-calendar>
+                    </div>
+                    <div fxFlex="60">
+                        <label for="resultadosRE">Resultados:</label>
+                        <textarea id="resultadosRE" [rows]="2" [cols]="30" 
+                            pInputTextarea autoResize="autoResize"
+                            formControlName="Resultados"></textarea>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label for="observacionesRE">Observaciones:</label>
+                        <textarea id="observacionesRE" [rows]="5" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="Observaciones"></textarea>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarL()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN L. RESULTADOS DE EXÁMENES GENERALES Y ESPECÍFICOS-->
+
+
+<!-- INICIO M. DIAGNÓSTICO-->
+<div class="stepsdemo-content" *ngIf="activeIndex===12">
+    <p-card>
+        <ng-template pTemplate="title">
+            Diagnóstico
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="diagnosticoForm">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="50">
+                        <label for="descripcionD">Descripción:</label>
+                        <textarea id="descripcionD" [rows]="2" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="Descripcion"></textarea>
+                    </div>
+                    <div fxFlex="30">
+                        <label for="cieD">CIE:</label>
+                        <input type="text" pInputText 
+                                id="cieD" formControlName="Cie"/>
+                    </div>
+                    <div fxFlex="20">
+                        <label for="cieD">Tipo diagnóstico:</label>
+                        <p-selectButton [options]="diagnostico"
+                                        formControlName="TipoDiagnostico"></p-selectButton>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarM()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN M. DIAGNÓSTICO-->
+
+
+<!-- INICIO N. APTITUD MÉDICA PARA EL TRABAJO-->
+<div class="stepsdemo-content" *ngIf="activeIndex===13">
+    <p-card>
+        <ng-template pTemplate="title">
+            Aptitud médica para el trabajo
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="aptitudMedicaForm">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="20">
+                        <label for="aptitud">Aptitud:</label>
+                        <p-dropdown [options]="listAptitud" optionLabel="label"
+                                    optionValue="value" placeholder="Seleccione..."
+                                    formControlName="Aptitud"></p-dropdown>
+                    </div>
+                    <div fxFlex="40">
+                        <label for="aptitudObservacion">Observación:</label>
+                        <textarea id="aptitudObservacion" [rows]="2" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="Observacion"></textarea>
+                    </div>
+                    <div fxFlex="40">
+                        <label for="aptitudLimitacion">Limitación:</label>
+                        <textarea id="aptitudLimitacion" [rows]="2" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="Limitacion"></textarea>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarN()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN N. APTITUD MÉDICA PARA EL TRABAJO-->
+
+
+<!-- INICIO O. RECOMENDACIONES Y/O TRATAMIENTO-->
+<div class="stepsdemo-content" *ngIf="activeIndex===14">
+    <p-card>
+        <ng-template pTemplate="title">
+            Recomendaciones y/o tratamiento
+        </ng-template>
+        <ng-template pTemplate="subtitle">
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="p-fluid" fxLayout="column" fxLayoutAlign="space-around" [formGroup]="recomendacionForm">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label for="recomendaciones">Descripción:</label>
+                        <textarea id="recomendaciones" [rows]="5" [cols]="30" 
+                                    pInputTextarea autoResize="autoResize"
+                                    formControlName="Descripcion"></textarea>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <div class="p-grid p-nogutter p-justify-end">
+                <p-button label="Guardar" (click)="guardarO()" icon="pi pi-angle-right" iconPos="right"></p-button>
+            </div>
+        </ng-template>
+    </p-card>
+</div>
+<!-- FIN O. RECOMENDACIONES Y/O TRATAMIENTO-->
+
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE</div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;" >
+        </div>
+    </div>
+</p-blockUI>
+
+<p-confirmDialog></p-confirmDialog>

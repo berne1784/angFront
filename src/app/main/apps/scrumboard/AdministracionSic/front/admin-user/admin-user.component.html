@@ -1,0 +1,406 @@
+<div class="flex-container" fxFlex="auto">
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px;">
+        <p-toast position="bottom-center"></p-toast>
+        <div fxLayout="row">
+            <div class="mat-elevation-z4" style="padding: 10px; width: 100%;">
+                <p-toolbar styleClass="p-mb-10">
+                    <ng-template pTemplate="left">
+                        <div fxLayout="row" fxLayoutGap="10px">
+                            <button pButton pRipple label="Nuevo" (click)="openNew()" icon="pi pi-plus" class="p-button-success p-mr-2"
+                            ></button>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="right">
+                        <div fxLayout="row" fxLayoutGap="10px" style="vertical-align: middle;">
+                            Eliminados&nbsp;<p-inputSwitch [(ngModel)]="selectedState" (onChange)="handleChange($event)" ></p-inputSwitch>
+                        </div>
+                    </ng-template>
+                </p-toolbar>
+                <br>
+                <div fxLayout="col">
+                    <!-- Tabla principal -->
+                    <p-table #dt [value]="listTable" selectionMode="single" [loading]="loading" [rows]="15"
+                    [totalRecords]="totalRecords" [paginator]="true" [(selection)]="selectedObj" [rowHover]="true"
+                    styleClass="p-datatable-responsive-demo" [style]="{'font-size': '1.0em', padding: '15px 0'}"
+                    currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros"
+                    [showCurrentPageReport]="true" [globalFilterFields]="['id_usuario','nombre','cargo','sucursal']" syle="border-spacing: 2px; border-collapse: separate;">
+                    <ng-template pTemplate="caption">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            <h5 class="p-m-0">Usuarios</h5>
+                            <span class="p-input-icon-left">
+                                <i class="pi pi-search"></i>
+                                <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                    placeholder="Buscar..." />
+                            </span>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th style="text-align: left; width:35px;"></th>
+                            <th style="text-align: left; width:70px;" [pSortableColumn]="'id_usuario'">Id<p-sortIcon sortAscIcon="pi-sort-up" sortDescIcon="pi-sort-down" sortNoneIcon="pi-sort" [field]="'id_usuario'"></p-sortIcon></th>
+                            <th style="text-align: left; width:120px;" [pSortableColumn]="'nombre'">Nombre<p-sortIcon sortAscIcon="pi-sort-up" sortDescIcon="pi-sort-down" sortNoneIcon="pi-sort" [field]="'nombre'"></p-sortIcon></th>
+                            <th style="text-align: left; width:120px;">Cargo Permanente</th>
+                            <th style="text-align: left; width:90px;">Lugar de Trabajo</th>
+                            <th style="text-align: left; width:70px;">Estado</th>
+                            <th style="text-align: center; width:100px;">Acc.</th>
+                            <th style="text-align: left; width:50px;">Cargos Adic.</th>
+                            <th><table style="width: 100%; text-align: center;"><tr><td>Temporal</td><td>Lugar</td><td style="padding: 0px !important;  width:80px;">Desde</td><td style="padding: 0px !important;  width:80px;">Hasta</td><td>Motivo</td><td>
+                                <li style="display: inline-block;">
+                                    <mat-label>Todos</mat-label><br>
+                                    <mat-slide-toggle (change)='handleChangeCargosTemp($event);' color="primary" [(ngModel)]="selectedStateCargosTmp">
+                                    </mat-slide-toggle>
+                                </li>
+                            </td></tr></table></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-user>
+                        <tr [ngClass]="{null: user.estado=='N', 'red_data': user.estado=='S', 'gris_data': user.estado=='I'}" *ngIf="user.estado !== 'S' || selectedState">
+                            <td style="padding: 0px !important; width:35px;">
+                                <button pButton pRipple icon="pi pi-pencil" [disabled]="user.estado=='N'?false:true" class="p-button-rounded p-button-info"
+                                    style="margin-right: 2px;" (click)="openEdit(user)" pTooltip="Editar usuario"
+                                    tooltipPosition="top"></button>
+                            </td>
+                            <td style="padding: 0px !important;">{{user.id_usuario}}</td>
+                            <td style="padding: 0px !important;">{{user.nombre}}</td>
+                            <td style="padding: 0px !important;  width:100px;">{{user.cargo}}</td>
+                            <td style="padding: 0px !important;">{{user.sucursal}}</td>
+                            <td style="padding: 0px !important;">{{user.estado=='N'?'ACTIVADO': user.estado=='I'?'INHABILITADO':'ELIMINADO'}}</td>
+                            <td>
+                                <button pButton pRipple icon="pi pi-trash" [disabled]="user.estado=='N'?false:true" (click)="validarAccion(user,'S')" class="p-button-rounded p-button-danger" 
+                                     style="margin-right: 2px;" pTooltip="Eliminar usuario" tooltipPosition="top" ></button>
+                                <button pButton pRipple icon="pi pi-power-off" [ngClass]="{
+                                    'p-button-secondary': user.estado=='S',
+                                    'orange-button': user.estado=='N',
+                                    'p-button-success': user.estado=='I' }" class="p-button-rounded"
+                                    style="margin-right: 2px;" (click)="validarAccion(user,user.estado=='N'?'I':'N')" [pTooltip]="user.estado=='N'?'Inhabilitar Usuario':'Habilitar Usuario'"
+                                    tooltipPosition="top"></button>
+                            </td>
+                            <td style="text-align: left; width:35px;"> 
+                                <button pButton pRipple icon="pi pi-user-edit" [disabled]="user.estado=='N'?false:true" class="p-button-rounded" style="margin-right: 2px;" (click)="editCargoTemporal(user)" pTooltip="Cargo Temporal" tooltipPosition="top" ></button>
+                            </td>
+                            <td>
+                                    <table style="padding: 10px">
+                                        <ng-container *ngIf="user.cargos !== ''">
+                                            <ng-container *ngFor="let itemCargo of user.cargos; index as i">
+                                                <tr [ngClass]="{null: itemCargo.estado=='N', 'red_data': itemCargo.estado=='S', 'gris_data': itemCargo.estado=='I'}" style ="border-bottom: 1px solid #bdbdbd; height: 10px;" *ngIf="itemCargo.estado !== 'S' || selectedStateCargosTmp">
+                                                    <!--td><li>{{itemCargo["id_cargo"]}} - {{itemCargo["cargo"]}}</li></td-->
+                                                    <td><li>{{itemCargo["cargo"]}}</li></td>
+                                                    <td>{{itemCargo["sucursal"]}}</td>
+                                                    <td style="padding: 0px !important;  width:80px;">{{itemCargo["fdesde"] | date: 'dd/MM/yyyy HH:mm'}}</td>
+                                                    <td style="padding: 0px !important;  width:80px;">{{itemCargo["fhasta"] | date: 'dd/MM/yyyy HH:mm'}}</td>
+                                                    <td>{{itemCargo["observacion"]}}</td>
+                                                    <td>{{itemCargo.estado=='N'?'ACTIVADO': itemCargo.estado=='I'?'INHABILITADO':'ELIMINADO'}}</td>
+                                                    <!--td>
+                                                        <button pButton pRipple icon="pi pi-power-off" [ngClass]="{
+                                                            'orange-button': itemCargo.estado=='N',
+                                                            'p-button-success': itemCargo.estado=='I' }" [disabled]="itemCargo.estado=='N'?false:itemCargo.estado=='I'?false:true" class="p-button-rounded"
+                                                            style="margin-right: 2px;" [pTooltip]="itemCargo.estado=='N'?'Inhabilitar Cargo':'Habilitar Cargo'"
+                                                            tooltipPosition="top"></button>
+                                                    </td-->
+                                                </tr>
+                                            </ng-container>
+                                        </ng-container>
+                                    </table>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            En total hay {{listTable ? listTable.length : 0 }} usuarios.
+                        </div>
+                    </ng-template>
+                    </p-table>
+                    
+                    
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DIALOG PARA CREACION -->
+<p-dialog [(visible)]="viewDialog" [style]="{width: '700px'}" header="{{isEdit ? 'Editar' : 'Nuevo'}}" [modal]="true"
+    styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <div fxLayout="column" fxLayoutAlign="space-around" [formGroup]="form1">
+            <div fxLayout="row" fxLayoutGap="10px">
+                <div fxFlex="25">
+                    <label for="id">Id del Usuario</label>
+                    <input type="text" pInputText id="id" [readonly]="hideTxtIdUsuario" formControlName="id"
+                        required autofocus (focusout)="onChangeEvent($event)" />
+                    <small class="p-error" *ngIf="checkError('id', 'required')">Id es requerido.</small>
+                    <small class="p-error" *ngIf="checkError('id', 'minlength')">Id debe tener mínimo 3
+                        caracteres.</small>
+                    <small class="p-error" *ngIf="checkError('id', 'maxlength')">Id debe tener máximo 50
+                        caracteres.</small>
+                </div>
+                <div fxFlex="75">
+                    <label for="name">Nombre del Usuario</label>
+                    <input type="text" pInputText id="name" formControlName="name" style="text-transform: uppercase;"
+                        required />
+                    <small class="p-error" *ngIf="checkError('name', 'required')">Nombre es requerido.</small>
+                    <small class="p-error" *ngIf="checkError('name', 'minlength')">Nombre debe tener mínimo 5
+                        caracteres.</small>
+                    <small class="p-error" *ngIf="checkError('name', 'maxlength')">Nombre debe tener máximo 150
+                        caracteres.</small>
+                </div>
+            </div>
+            <!--div class="content-section implementation"-->
+            <div fxLayout="row" fxLayoutGap="10px" style="margin: 1px!important;">
+                <div class="card">
+                    <h4>Permisos de Usuario</h4>
+                    <div fxLayout="row" fxLayoutGap="10px">
+                        <div style="width: 2px;">&nbsp;</div>
+                        <div fxFlex="25">
+                            <div class="p-field-radiobutton">
+                                <p-radioButton formControlName="perm1" value="1" [(ngModel)]="selectedPermiso" id="perm1">
+                                </p-radioButton>
+                                <label for="perm1">&nbsp;Solo Registros</label>
+                            </div>
+                            <div class="p-field-radiobutton">
+                                <p-radioButton formControlName="perm2" value="2" [(ngModel)]="selectedPermiso" id="perm2">
+                                </p-radioButton>
+                                <label for="perm2">&nbsp;Solo Documentos</label>
+                            </div>
+                        </div>
+                        <div fxFlex="50">
+                            <div class="p-field-radiobutton">
+                                <p-radioButton formControlName="perm3" value="3" [(ngModel)]="selectedPermiso" id="perm3">
+                                </p-radioButton>
+                                <label for="perm3">&nbsp;Regs. y Docs.</label>
+                            </div>
+                            <div class="p-field-radiobutton">
+                                <p-radioButton formControlName="perm4" value="4" [(ngModel)]="selectedPermiso" id="perm4">
+                                </p-radioButton>
+                                <label for="perm4">&nbsp;Administrador</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p-divider align="center">
+                <div class="p-d-inline-flex p-ai-center">
+                    <span>Seleccionar Cargo Permanente</span>
+                </div>
+            </p-divider>
+            <div>
+                <p-pickList [source]="listCargos" [target]="listSelectedCargos" [dragdrop]="true" filterBy="cargo"
+                    sourceHeader="Lista de cargos" targetHeader="Cargos agregados" [responsive]="true"
+                    (onMoveToTarget)="onMoveElementSelect($event)" (onMoveAllToTarget)="onMoveAllElementsSelect($event)">
+                    <ng-template let-cargo pTemplate="item">
+                        <div>
+                            <div>{{cargo.id_cargo}} - {{cargo.cargo}}</div>
+                        </div>
+                    </ng-template>
+                </p-pickList>
+                <small class="p-error" *ngIf="checkCargos()">Debe seleccionar al menos un cargo.</small>
+            </div>
+            <p-divider align="center">
+            </p-divider>
+            <div fxLayout="row" fxLayoutGap="10px">
+                <div fxFlex="50">
+                    <label for="lugar">Lugar de Trabajo</label>
+                    <p-dropdown id="lugar" formControlName="lugar" required="true" 
+                        [options]="listLugares" [(ngModel)]="selectedLugar" optionLabel="sucursal"
+                        placeholder="Seleccione el lugar" [showClear]="true" emptyMessage= "Registro no encontrados">
+                    </p-dropdown>
+                    <small class="p-error" *ngIf="checkError('lugar', 'required')">Lugar de Trabajo es requerido.</small>
+                </div>
+                <div fxFlex="50">
+                    <label for="estado">Estado</label>
+                    <p-dropdown id="estado" formControlName="estado" required="true" [disabled]="disableEstadoDropdown"
+                        [options]="listEstados" [(ngModel)]="selectedEstado" optionLabel="nombre"
+                        placeholder="Seleccione el estado" [showClear]="true" emptyMessage= "Registro no encontrados">
+                    </p-dropdown>
+                    <small class="p-error" *ngIf="checkError('estado', 'required')">Estado es requerido.</small>
+                </div>
+            </div>
+            <div fxLayout="row" fxLayoutGap="10px">
+                <div fxFlex="50">
+                    <label for="proceso">Proceso</label>
+                    <p-dropdown id="proceso" formControlName="proceso" required="false" 
+                        [options]="listProcesos" [(ngModel)]="selectedProceso" optionLabel="nombre"
+                        placeholder="Seleccione el proceso" [showClear]="true" emptyMessage= "Registro no encontrado">
+                    </p-dropdown>
+                    <!--small class="p-error" *ngIf="checkError('proceso', 'required')">Proceso es requerido.</small-->
+                </div>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="{{isEdit ? 'Editar' : 'Guardar'}}" icon="pi pi-check"
+            (click)="save()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialog()"></button>
+    </ng-template>
+</p-dialog>
+
+<!-- DIALOG MENU AGREGAR CARGOS TEMPORALES-->
+<!-- [(ngModel)]="listCargosTemp" -->
+<p-dialog [(visible)]="viewDialogCargoTemp" [style]="{width: '1300px'}" [contentStyle]="{ height:'600px'}" [modal]="true" styleClass="p-fluid dialog-filters">
+    <p-header> Asignar cargo temporal a: {{ nombre }} </p-header>
+    <ng-template pTemplate="content">
+        <div fxLayout="column" fxLayoutAlign="space-around">
+            <div [style]="{width: '100%'}">
+                <div class="row" [style]="{width: '100%'}">
+                    <div class="col-md-2">
+                        <!--[metaKeySelection]="false"-->
+                        <p-card header="Cargos disponibles">
+                            <p-listbox [options]="listCargosTemp" filter="filter" multiple="false" checkbox="true"
+                            [style]="{'width':'100%', 'min-height':'285px','overflow':'auto', 'font-size': '0.8em'}"
+                            [listStyle]="{'max-height': '250px'}" 
+                            optionLabel="cargo" [(ngModel)]="listCargosSelTemp"
+                            ></p-listbox>
+                        </p-card>
+                        <small class="p-error" *ngIf="checkCargosTemp()">Debe seleccionar al menos un cargo.</small>
+                    </div>
+                    <div>
+                        <div fxFlex="6" style="text-align: center; display:block;">
+                            <div class="p-picklist-buttons p-picklist-transfer-buttons" style="display:table-cell; vertical-align:middle; height:345px;">
+                                <button type="button" pbutton="" pripple="" (click)="selectAction()" icon="pi pi-angle-right" ng-reflect-icon="pi pi-angle-right" class="p-ripple p-button p-component p-button-icon-only">
+                                    <span class="p-button-icon pi pi-angle-right" aria-hidden="true"></span>
+                                    <span aria-hidden="true" class="p-button-label">&nbsp;</span>
+                                    <span class="p-ink"></span>
+                                </button>
+                                <br><br>
+                                <!--button type="button" pbutton="" pripple="" icon="pi pi-angle-double-right" ng-reflect-icon="pi pi-angle-double-right" class="p-ripple p-button p-component p-button-icon-only">
+                                    <span class="p-button-icon pi pi-angle-double-right" aria-hidden="true"></span>
+                                    <span aria-hidden="true" class="p-button-label">&nbsp;</span>
+                                    <span class="p-ink"></span>
+                                </button-->
+                                <br><br>
+                                <button type="button" pbutton="" pripple="" (click)="deSelectAction()" icon="pi pi-angle-left" ng-reflect-icon="pi pi-angle-left" class="p-ripple p-button p-component p-button-icon-only">
+                                    <span class="p-button-icon pi pi-angle-left" aria-hidden="true"></span>
+                                    <span aria-hidden="true" class="p-button-label">&nbsp;</span>
+                                    <span class="p-ink"></span>
+                                </button>
+                                <br><br>
+                                <!--button type="button" pbutton="" pripple="" icon="pi pi-angle-double-left" ng-reflect-icon="pi pi-angle-double-left" class="p-ripple p-button p-component p-button-icon-only">
+                                    <span class="p-button-icon pi pi-angle-double-left" aria-hidden="true"></span>
+                                    <span aria-hidden="true" class="p-button-label">&nbsp;</span>
+                                    <span class="p-ink"></span>
+                                </button-->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <form id="cargosForma" name="cargosForma" #cargosForma="ngForm" novalidate="">
+                            <p-table #dtCargos id="dtCargos" name="dtCargos" [value]="listSelectedCargosTemp" selectionMode="single" [loading]="loading" [rows]="5"
+                                [totalRecords]="totalRecords" [paginator]="true" [(selection)]="selectedObj" [rowHover]="true"
+                                styleClass="p-datatable-responsive-demo" [style]="{'font-size': '0.8rem'}"
+                                [showCurrentPageReport]="true">
+                                <ng-template pTemplate="caption">
+                                    <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">
+                                        Cargos seleccionados
+                                    </div>
+                                </ng-template>
+                                <ng-template pTemplate="header">
+                                    <tr>
+                                        <th style="text-align: left; width:35px;"></th>
+                                        <th style="padding: 0px !important; width:85px;">Cargo</th>
+                                        <th style="width:150px;">Lugar</th>
+                                        <th style="padding: 0px !important; width:130px;">Inicio</th>
+                                        <th style="padding: 0px !important; width:130px;">Final</th>
+                                        <th style="width:150px;">Motivo</th>
+                                        <th style="width:150px;">Proceso</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-cargo let-fila="rowIndex">
+                                    <tr [pSelectableRow]="cargo" >
+                                        <td><p-tableCheckbox [pSelectableRow]="cargo" [value]="cargo"></p-tableCheckbox></td>
+                                        <td style="padding: 0px !important; width: 150px;">{{cargo.id_cargo}} - {{cargo.cargo}}</td>
+                                        <td style="padding: 0px !important; width: 150px;">
+                                            <p-dropdown #id_lugar="ngModel" id="id_lugar" name="id_lugar" required [ngModelOptions]="{standalone: true}"
+                                            [options]="listLugares" [(ngModel)]="listSelectedCargosTemp[fila]['codigo_sucursal']" optionLabel="sucursal" optionValue="codigo_sucursal"
+                                            placeholder="Seleccione" emptyMessage= "Registro no encontrado" [showClear]="true"
+                                            >
+                                            </p-dropdown>
+                                            <small class="p-error" *ngIf="id_lugar.errors?.required">Lugar es requerido.</small>
+                                        </td>
+                                        <td style="padding: 0px !important;">
+                                            <p-calendar #fdesde="ngModel" id="fdesde" name="fdesde" placeholder="dd/mm/yy" dateFormat="dd/mm/yy" [inputStyle]="{'font-size': '0.9em'}"
+                                                required appendTo="body" [ngModelOptions]="{standalone: true}"
+                                                readonlyInput="false"
+                                                [ngModel]="listSelectedCargosTemp[fila]['fdesde']"
+                                                [minDate]="defaultDate" navigator="true"
+                                                [showIcon]="true" 
+                                                showTime="showTime" 
+                                                hourFormat="24"
+                                                [defaultDate]="defaultDate"
+                                                (ngModelChange)="onSelectFDesde(fdesde,cargo,fila)"
+                                            ></p-calendar>
+                                            <small class="p-error" *ngIf="fdesde.errors?.required">Fecha Inicio es requerido.</small>
+                                            <small class="p-error" *ngIf="ConfirmedValidatorFecha(fdesde, fhasta,'error')">Fecha Final debe ser mayor a Fecha Inicio.</small>
+                                        </td>
+                                        <td style="padding: 0px !important;">
+                                            <p-calendar #fhasta="ngModel" id="fhasta" name="fhasta" placeholder="dd/mm/yy" dateFormat="dd/mm/yy" [inputStyle]="{'font-size': '0.9em'}"
+                                                required  appendTo="body" [ngModelOptions]="{standalone: true}"
+                                                readonlyInput="false"
+                                                [minDate]="defaultDate"
+                                                [showIcon]="true" 
+                                                [ngModel]="listSelectedCargosTemp[fila]['fhasta']"
+                                                showTime="showTime" 
+                                                hourFormat="24"
+                                                [defaultDate]="defaultDate"
+                                                navigator="true"
+                                                [monthNavigator]="true"
+                                                [yearNavigator]="true"
+                                                [yearRange]="yearRange"
+                                                [showButtonBar]="true"
+                                                (ngModelChange)="onSelectFHasta(fhasta,cargo,fila)"
+                                                ></p-calendar>
+                                            <small class="p-error" *ngIf="fhasta.errors?.required">Fecha Fin es requerido.</small>
+                                            <small class="p-error" *ngIf="ConfirmedValidatorFecha(fdesde, fhasta,'error')">Fecha Final debe ser mayor a Fecha Inicio.</small>
+                                        </td>
+                                        <td style="padding: 0px !important;">
+                                            <input #motivo="ngModel" id="motivo" name="motivo" type="text" pInputText
+                                                    style="text-transform: uppercase; width: 100%; font-size: 0.9em" required
+                                                    [ngModel]="listSelectedCargosTemp[fila]['observacion']"
+                                                    (ngModelChange)="onChangeMotivo(motivo,cargo,fila)"
+                                                    [ngModelOptions]="{standalone: true}"
+                                                    minlength="5" maxlength="50"/>
+                                            <small class="p-error" *ngIf="motivo.errors?.required">Motivo es requerido.</small>
+                                                <small class="p-error" *ngIf="motivo.errors?.minlength">Id debe tener mínimo 5 caracteres.</small>
+                                                <small class="p-error" *ngIf="motivo.errors?.maxlength">Id debe tener máximo 50 caracteres.</small>
+                                        </td>
+                                        <td style="padding: 0px !important; width: 150px;">
+                                            <p-dropdown #id_proceso="ngModel" id="id_proceso" name="id_proceso" required [ngModelOptions]="{standalone: true}"
+                                            [options]="listProcesos" [(ngModel)]="listSelectedCargosTemp[fila]['id_proceso']" optionLabel="nombre" optionValue="id_proceso"
+                                            placeholder="Seleccione" emptyMessage= "Registro no encontrado" [showClear]="true"
+                                            >
+                                            </p-dropdown>
+                                            <small *ngIf="id_proceso.errors?.required">&nbsp;</small>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="Guardar" icon="pi pi-check" (click)="saveCargosTemp()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialogCargoTemp()"></button>
+    </ng-template>
+    
+</p-dialog>
+
+
+
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE</div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;" >
+        </div>
+    </div>
+</p-blockUI>
+
+<p-confirmDialog icon="pi pi-exclamation-triangle"></p-confirmDialog>
+

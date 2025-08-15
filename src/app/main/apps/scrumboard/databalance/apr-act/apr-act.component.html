@@ -1,0 +1,381 @@
+<div class="overlay" *ngIf="bloquearboton">
+   
+    <div class="spinner ">
+        <img src="../../../../../../assets/images/backgrounds/loader.gif"/>
+      </div>
+     
+    </div>
+
+
+<div id="dashboard-analytics" class="page-layout blank" *ngIf="!bloquearboton">
+
+    <div class="main-widget">
+        <div class="position-relative p-24 blue-600" fxLayout="row" fxLayoutAlign="space-between center">
+            <div fxLayout="column" fxLayoutAlign="start start">
+                <span class="h2">Porcentaje</span>
+                <span class="h5 secondary-text">Cumplimiento de la Actividad</span>
+            </div>
+            <div fxLayout="row" fxLayoutAlign="start center">
+                <div class="py-8 px-12 border-radius-2 line-height-1 mr-8 cursor-pointer"
+                    (click)="widget1SelectedYear = '2016'" [ngClass]="{'blue-700': widget1SelectedYear === '2016'}">
+                    Mensual
+                </div>
+                <div class="py-8 px-12 border-radius-2 line-height-1 mr-8 cursor-pointer"
+                    (click)="widget1SelectedYear = '2017'" [ngClass]="{'blue-900': widget1SelectedYear === '2017'}">
+                    Acumulado
+                </div>
+                <div class="py-8 px-12 border-radius-2 line-height-1 cursor-pointer"
+                    (click)="widget1SelectedYear = '2018'" [ngClass]="{'blue-700': widget1SelectedYear === '2018'}">
+                    Total
+                </div>
+            </div>
+        </div>
+        <div class="position-relative h-256 pb-16 blue-600">
+            <canvas baseChart [datasets]="widgets.widget1.datasets[widget1SelectedYear]"
+                [labels]="widgets.widget1.labels" [colors]="widgets.widget1.colors" [options]="widgets.widget1.options"
+                [chartType]="widgets.widget1.chartType">
+
+            </canvas>
+        </div>
+    </div>
+    <div class="main-widget">
+        <div class="row">
+            <div class="col-lg-4 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                    <div class="card-header card-header-warning card-header-icon">
+                        <div class="card-icon" style="width: 5%; height: 100%;">
+                            <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+
+                        </div>
+                        <form fxLayout="column" style="    align-items: baseline;">
+
+                            <label for="t1" style="font-weight: bold;
+                            color: #1e88e5;">Tipo Actividad: </label>
+                            <p id="t1" style="color: black; font-size: 12px;">
+                                {{tipoactividad}}
+                            </p>
+
+                            <label for="t1" style="font-weight: bold;
+                            color: #1e88e5;">Mes al que corresponde la actividad: </label>
+                            <p id="t1" style="color: black; font-size: 12px;">
+                                {{mes}}
+                            </p>
+
+                            <label for="t1" style="font-weight: bold;
+                            color: #1e88e5;">Meta: </label>
+                            <p id="t1" style="color: black; font-size: 12px;">
+                                {{meta}}
+                            </p>
+
+                            <label for="t1" style="font-weight: bold;
+                            color: #1e88e5;">Indicador: </label>
+                            <p id="t1" style="color: black; font-size: 12px;">
+                                {{indicador}}
+                            </p>
+
+                            <label for="t1" style="font-weight: bold;
+                            color: #1e88e5;">Entregable: </label>
+                            <p id="t1" style="color: black; font-size: 12px;">
+                                {{entregable}}
+                            </p>
+                            <label for="t1" style="font-weight: bold;
+                            color: #1e88e5;">Relación para medir: </label>
+                            <p id="t1" style="color: black; font-size: 12px;">
+                                {{descRelacionMedir}}
+                            </p>
+
+                            <label for="t1" style="font-weight: bold;
+                            color: #1e88e5;">Código: </label>
+                            <p id="t1" style="color: black; font-size: 12px;">
+                                {{datafromlocal.codigo}}
+                            </p>
+                            <label for="t1" style="font-weight: bold;
+                            color: #1e88e5;">Descripción: </label>
+                            <p id="t1" style="color: black; font-size: 12px;">
+                                {{datafromlocal.descripcion}}
+                            </p>
+                            <label for="t1" style="font-weight: bold;
+                            color: #1e88e5;">Responsable: </label>
+                            <p id="t1" style="color: black; font-size: 12px;">
+                                {{datafromlocal.id_responsable}}
+                            </p>
+                            
+
+
+                        </form>
+                    </div>
+                    <div class="card-footer" style="background-color: #4f5565 !important;">
+                        <div class="stats">
+                            <i class="material-icons text-danger">info</i>
+                            <a>Información</a>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-stats">
+                    <div class="card-header card-header-warning card-header-icon">
+                        <div class="card-icon" style="width: 5%; height: 100%;">
+                            <!-- <i class="material-icons" style="width: 10%;">reorder</i> -->
+
+                        </div>
+                        <form fxLayout="column">
+                            <div class="card-body table-responsive" >
+                                <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" style="font-size: 14px;
+                min-height: 48px;
+                text-align: center;
+                border-right: 1px solid black; width: 100%;">
+
+                                    <!-- Checkbox Column -->
+                                    <ng-container matColumnDef="edit">
+                                        <th mat-header-cell *matHeaderCellDef>
+                                            <h5 style="text-align: center;">Editar</h5>
+                                        </th>
+                                        <td mat-cell *matCellDef="let element"  class="mat-column">
+                                            <button mat-raised-button type="button" (click)="editarRiesgo(element)"
+                                                matTooltip="Editar Riesgo" [matTooltipPosition]="'above'">
+                                                <i class="material-icons">visibility</i>
+                                            </button>
+                                        </td>
+                                    </ng-container>
+
+                                    <!-- Position Column -->
+                                    <!--     <ng-container matColumnDef="Id">
+                        <th mat-header-cell *matHeaderCellDef 
+                            [style.text-align]="center"> 
+                          Id 
+                        </th>
+                        <td mat-cell *matCellDef="let element"  class="mat-column"> {{element.id_riesgo}} </td>
+                        <td mat-cell *matCellDef="let element"  class="mat-column"> {{element.id_riesgo}} </td>
+                      </ng-container> -->
+
+                                    <ng-container matColumnDef="id">
+                                        <th mat-header-cell *matHeaderCellDef [style.text-align]="center">
+                                            <h5 style="text-align: center;">Id</h5>
+                                        </th>
+                                        <td mat-cell *matCellDef="let element"  class="mat-column" [style.text-align]="center">
+                                            {{element.id}} </td>
+                                    </ng-container>
+
+                                    <!-- Name Column -->
+                                    <ng-container matColumnDef="rechazo">
+                                        <th mat-header-cell *matHeaderCellDef>
+                                            <h5 style="text-align: center;">Rechazo</h5>
+                                        </th>
+                                        <td mat-cell *matCellDef="let element"  class="mat-column" [style.text-align]="center">
+                                            {{element.rechazo}} </td>
+                                    </ng-container>
+
+
+                                    <!-- Symbol Column -->
+                                    <ng-container matColumnDef="adjunto" style="width: 50px;">
+                                        <th mat-header-cell *matHeaderCellDef>
+                                            <h5 style="text-align: center;">Adjunto</h5>
+                                        </th>
+                                        <td mat-cell *matCellDef="let element"  class="mat-column"> <a href="{{element.adjunto}}" target="_blank" *ngIf="element.adjunto">Descargar</a> </td>
+                                    </ng-container>
+
+
+
+                                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+                                        (click)="selection.toggle(row)">
+                                    </tr>
+
+
+                                </table>
+                                <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer" style="background-color: #4f5565 !important;">
+                        <div class="stats">
+                            <i class="material-icons text-danger">error</i>
+                            <a>Rechazos</a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--***************************************************************************************************-->
+            <div class="col-lg-8 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                    <div class="card-header card-header-warning card-header-icon">
+                        <form fxLayout="column" [formGroup]="infoForm">
+                            <div fxFlex="1 0 auto" fxLayout="row">
+                                <mat-form-field appearance="outline" fxFlex="100">
+                                    <mat-label>Observacion de la actividad</mat-label>
+                                    <textarea matInput formControlName="observacion" maxlength="500" readonly
+                                        #observacion name="observacion" style="color: black;" placeholder=""></textarea>
+                                    <mat-hint align="end"> {{observacion.value.length}} / 500</mat-hint>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+                            </div>
+                        </form>
+                        <div fxLayout="row">
+                            <label for="">Anexo actividad</label>
+                        </div>
+                        <div fxLayout="row">
+
+                            <div [class]="'img-dow'" (click)="descargarImg1()"></div>
+                            <label>Fecha de Carga: {{fdesde}}</label>
+
+                        </div>
+                        <hr>
+                        <br>
+                        <form fxLayout="column" [formGroup]="valorForm">
+                            <div fxFlex="1 0 auto" fxLayout="row">
+                                <mat-form-field appearance="outline" fxFlex="25" *ngIf="mostrarpresu">
+                                    <mat-label>Presupuesto</mat-label>
+                                    <input matInput formControlName="presupuesto" currencyMask readonly
+                                        [options]="{ prefix: '$ ', thousands: '.', decimal: ',' }"
+                                        style="color: black; height: 47px;" readonly />
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+                                <mat-form-field appearance="outline" fxFlex="25" *ngIf="mostrarpresu">
+                                    <mat-label>Gasto</mat-label>
+                                    <input matInput formControlName="gasto" currencyMask readonly
+                                        [options]="{ prefix: '$ ', thousands: '.', decimal: ',' }"
+                                        style="color: black;  height: 47px;" />
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+                                <mat-form-field appearance="outline" fxFlex="75" *ngIf="mostrarpresu">
+                                    <mat-label>Observación del gasto</mat-label>
+                                    <textarea matInput formControlName="observacion" maxlength="500" readonly
+                                        #observacion name="observacion" style="color: black;" placeholder=""></textarea>
+                                    <mat-hint align="end"> {{observacion.value.length}} / 500</mat-hint>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+                            </div>
+                        </form>
+                        <!-- <div fxLayout="row">
+                            <label for="">Anexo de gastos</label>
+                        </div>
+                        <div fxLayout="row">
+
+                            <div [class]="'img-dow'" (click)="descargarImg2()"></div>
+                            <label>{{img2}}</label>
+
+                        </div> -->
+
+
+                        <br>
+                        <hr>
+                        <br>
+
+                        <form fxLayout="column" [formGroup]="excForm" *ngIf="mostrarexceso">
+                            <div fxFlex="1 0 auto" fxLayout="row">
+
+                                <mat-form-field appearance="outline" fxFlex="75">
+                                    <mat-label>Observación del exceso</mat-label>
+                                    <textarea matInput formControlName="observacion" maxlength="500" readonly
+                                        #observacion name="observacion" style="color: black;" placeholder=""></textarea>
+                                    <mat-hint align="end"> {{observacion.value.length}} / 500</mat-hint>
+                                </mat-form-field>
+
+                            </div>
+                        </form>
+                        <div fxLayout="row" *ngIf="mostrarexceso" >
+                            <label for="">Anexo de exceso</label>
+                        </div>
+                        <div fxLayout="row" *ngIf="mostrarexceso">
+
+                            <div [class]="'img-dow'" (click)="descargarImg3()"></div>
+                          <!--   <label>{{img3}}</label> -->                          
+                        </div>
+
+
+
+                        <div fxLayout="row" style="margin: auto;width: 20%; padding: 10px;">
+                            <mat-button-toggle-group #group="matButtonToggleGroup" (change)="changetogle($event)">
+                                <mat-button-toggle value="APR" aria-label="Text align left"
+                                    style="background-color: rgba(0, 128, 0, 0.172);">
+                                    <mat-icon>check_circle
+
+                                    </mat-icon>
+                                    Aprobar
+                                </mat-button-toggle>
+                                <mat-button-toggle value="REC" aria-label="Text align center"
+                                    style="background-color: rgba(255, 0, 0, 0.172);">
+                                    <mat-icon>delete</mat-icon>
+                                    Rechazar
+                                </mat-button-toggle>                                
+                            </mat-button-toggle-group>
+                        </div>
+                        <form fxLayout="column" [formGroup]="aprForm" *ngIf="group.value=='APR'">
+                            <div fxFlex="1 0 auto" fxLayout="row" style="background-color: rgba(0, 128, 0, 0.030); ">
+                                <mat-form-field appearance="outline" fxFlex="25">
+                                    <mat-label>Calificación</mat-label>
+                                    <input matInput formControlName="calif" type="number"
+                                        style="color: black;  height: 47px;" />
+                                    <mat-error>Campo requerido</mat-error>
+                                    <label class="text-danger" style="color: red !important;" *ngIf="aprForm.controls['calif'].hasError('required')">Campo requerido *
+                                    </label>
+                                </mat-form-field>
+                                <mat-form-field appearance="outline" fxFlex="75">
+                                    <mat-label>Ingresa una observacion de la aprobación</mat-label>
+                                    <textarea matInput formControlName="observacion"  maxlength="500"
+                                        #observacion name="observacion" style="color: black; "
+                                        placeholder=""></textarea>
+                                    <mat-hint align="end"> {{observacion.value.length}} / 500</mat-hint>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+                            </div>
+                        </form>
+
+                        <form fxLayout="column" [formGroup]="recForm" *ngIf="group.value=='REC'">
+                            <div fxFlex="1 0 auto" fxLayout="row" style="background-color: rgba(255, 0, 0, 0.030); ;">
+
+                                <mat-form-field appearance="outline" fxFlex="75">
+                                    <mat-label>Ingresa una observacion del rechazo</mat-label>
+                                    <textarea matInput formControlName="observacion" required maxlength="500"
+                                        #observacion name="observacion" style="color: black;" placeholder=""></textarea>
+                                    <mat-hint align="end"> {{observacion.value.length}} / 500</mat-hint>
+                                    <mat-error>Campo requerido</mat-error>
+                                </mat-form-field>
+
+                            </div>
+                        </form>
+                        <div fxLayout="row" style="border:black; border-style: dotted;" *ngIf="group.value=='REC'">
+                            <div [class]="'img-defaultrec'" (click)="clickInputFilerec()"></div>
+                            <input [id]="'imageQuestrec'" style="color: black;" class="stretched-link"
+                                (change)="renderImagerec($event)" type="file"
+                                accept=".gif, .jpg, .png,.pdf,.doc,.docx,.xls" />
+<!--                            <label for="Indica si el evento se termino a tiempo o fuera de tiempo">{{img4}}</label>
+ --> 
+                            <a href="{{img4}}" target="_blank"  *ngIf="img4">Descargar</a>
+
+                            <div class="overlay" *ngIf="muestracargando">
+                                <span class="spinner "> <img src="../../../../../../assets/images/backgrounds/loader.gif" *ngIf="muestracargando"></span>
+                              </div>
+                        </div>
+
+                        <!--***************************************************************************************************************************************************-->
+
+                    </div>
+                    <br>
+                    <br>
+                    <br>
+
+                    <button mat-raised-button type="button" color="accent" (click)="saveApr()">
+                        Guardar
+                    </button>
+
+                    <br>
+                    <br>
+
+                    <div class="card-footer" style="background-color: #4f5565 !important;">
+                        <div class="stats">
+                            <i class="material-icons text-danger">search</i>
+                            <a href="#pablo">Ingreso de Información</a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

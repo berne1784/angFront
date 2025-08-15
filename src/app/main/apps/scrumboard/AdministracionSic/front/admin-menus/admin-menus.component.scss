@@ -1,0 +1,18 @@
+::ng-deep .p-picklist-buttons.p-picklist-source-controls.ng-star-inserted{
+    display: none;
+}
+
+::ng-deep .p-picklist-buttons.p-picklist-target-controls.ng-star-inserted{
+    display: none;
+}
+
+::ng-deep .disabled{
+    color: #aaa;
+    cursor: default;
+    pointer-events: none;
+}
+
+::ng-deep .p-picklist-buttons > button:nth-child(2),
+::ng-deep .p-picklist-buttons > button:nth-child(4) {
+    display: none;
+  }

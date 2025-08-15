@@ -1,0 +1,91 @@
+<div class="mat-sidenav-container" style="overflow-y: scroll !important;">
+
+    <div class="centersteep">
+
+        <div class="main-content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="card card-stats">
+                            <div class="card-header card-header-warning card-header-icon">
+                                <div class="card-icon" style="width: 5%; height: 100%;">
+
+                                </div>
+                                <form fxLayout="column" [formGroup]="planform">
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Plan</mat-label>
+                                        <mat-select [(value)]="selectedplan" formControlName="addplan"
+                                            [disabled]="deshPlan" required (selectionChange)="changePlan($event)">
+
+                                            <mat-option *ngFor="let obj of listplan" [value]="obj.id_plan"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Debe seleccionar el plan</mat-error>
+                                    </mat-form-field>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="card card-stats">
+                            <div class="card-header card-header-success card-header-icon">
+                                <div class="card-icon" style="width: 5%; height: 100%;">
+
+                                </div>
+                                <form fxLayout="column" [formGroup]="anioform">
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Año</mat-label>
+                                        <mat-select [(value)]="selectedanio" formControlName="addanio"
+                                            [disabled]="deshAnio" required (selectionChange)="changeAnio($event)">
+
+                                            <mat-option *ngFor="let obj of listanio" [value]="obj.id">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Debe seleccionar el año</mat-error>
+                                    </mat-form-field>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="card card-stats">
+
+                            <div class="card-header card-header-info card-header-icon">
+                                <div class="card-icon" style="width: 5%; height: 100%;">
+                                </div>
+                                <form fxLayout="column" [formGroup]="lineaForm">
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Mes</mat-label>
+                                        <mat-select [(value)]="selectedmes" formControlName="addLinea"
+                                            [disabled]="deshMes" required
+                                            (selectionChange)="changeMes($event)">
+                                            <mat-option *ngFor="let obj of listMes" [value]="obj.id_mes"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Debe seleccionar el mes</mat-error>
+                                    </mat-form-field>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FIN LINEA-->
+                </div>
+                <hr style="height:3px;border:none;color:#969090;background-color:#969090;">
+
+                <!-- ********************FIN ENCABEZADO ****************************-->
+                <div class="row">
+
+                    <button mat-raised-button type="button" color="accent" (click)="generar()">
+                        Generar Reporte
+                    </button>
+                </div>
+            </div>

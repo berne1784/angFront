@@ -1,0 +1,90 @@
+<div class="mat-sidenav-container" style="overflow-y: scroll !important;">
+    <div class="example-container mat-elevation-z8">
+      <div class="example-header">
+        <mat-form-field>
+            <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Buscar..">
+          </mat-form-field>
+      </div>
+
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" style="font-size: 14px;
+        min-height: 48px;
+        text-align: center;
+        border-right: 1px solid black;" >
+
+    <!-- Checkbox Column -->
+     <ng-container matColumnDef="edit">
+       <th mat-header-cell *matHeaderCellDef>
+        <h5 style="text-align: center;">Anular</h5>
+      </th> 
+      <td mat-cell *matCellDef="let element"  class="mat-column">
+        <button mat-raised-button type="button" (click)="anularQueja(element)" matTooltip="Anular queja" [matTooltipPosition]="'above'" >
+            <i class="material-icons">delete_forever</i>
+        </button>
+      </td>
+    </ng-container> 
+   
+    <!-- Position Column -->
+<!--     <ng-container matColumnDef="Id">
+        <th mat-header-cell *matHeaderCellDef 
+            [style.text-align]="center"> 
+          Id 
+        </th>
+        <td mat-cell *matCellDef="let element"  class="mat-column"> {{element.id_riesgo}} </td>
+        <td mat-cell *matCellDef="let element"  class="mat-column"> {{element.id_riesgo}} </td>
+      </ng-container> -->
+
+    <ng-container matColumnDef="Id" style="width: 2%;">
+      <th mat-header-cell *matHeaderCellDef [style.text-align]="center"> <h5 style="text-align: center;">Id</h5> </th>
+      <td mat-cell *matCellDef="let element" [style.text-align]="center"> {{element.id_queja_cabecera}} </td>
+    </ng-container>
+  
+    <!-- Name Column -->
+    <ng-container matColumnDef="Servicio" style="width: 10%;" >
+      <th mat-header-cell *matHeaderCellDef> <h5 style="text-align: center;">Servicio</h5> </th>
+      <td mat-cell *matCellDef="let element"  [style.text-align]="center"> {{element.nombre_servicio}} </td>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="Fecha Ingreso Queja" style="width: 15%;">
+        <th mat-header-cell *matHeaderCellDef> <h5 style="text-align: center;">Fecha Ingreso Queja</h5> </th>
+        <td mat-cell *matCellDef="let element" [style.text-align]="center"> {{element.fecha_queja}} </td>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="Identificacion" style="width: 10%;">
+        <th mat-header-cell *matHeaderCellDef> <h5 style="text-align: center;">Identificacion</h5> </th>
+        <td mat-cell *matCellDef="let element"  [style.text-align]="center"> {{element.identificacion}} </td>
+    </ng-container>  
+    
+    <!-- Symbol Column -->
+    <ng-container matColumnDef="Nombres" style="width: 25%;">
+      <th mat-header-cell *matHeaderCellDef> <h5 style="text-align: center;">Nombres Apellidos</h5> </th>
+      <td mat-cell *matCellDef="let element" > {{element.nombres_apellidos}} </td>
+    </ng-container>
+    
+    <!-- Name Column -->
+    <ng-container matColumnDef="Estado" style="width: 3%;">
+        <th mat-header-cell *matHeaderCellDef> <h5 style="text-align: center;">Estado</h5> </th>
+        <td mat-cell *matCellDef="let element" [style.text-align]="center"> {{element.estado}} </td>
+    </ng-container>  
+      <ng-container matColumnDef="Descripcion" style="width: 25%;">
+        <th mat-header-cell *matHeaderCellDef>  <h5 style="text-align: center;">Descripción Queja</h5> </th>
+            <td mat-cell *matCellDef="let element" [style.background-color]="element.colorries"> {{element.descripcion_queja}} </td>
+      </ng-container> 
+      <ng-container matColumnDef="Observacion" style="width: 25%;">
+        <th mat-header-cell *matHeaderCellDef>  <h5 style="text-align: center;">Observacion</h5> </th>
+        <td mat-cell *matCellDef="let element"> {{element.observaciones}} </td>
+      </ng-container>
+  
+    
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+        (click)="selection.toggle(row)">
+    </tr>
+    
+    
+    </table>
+    <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+
+    </div>
+</div>

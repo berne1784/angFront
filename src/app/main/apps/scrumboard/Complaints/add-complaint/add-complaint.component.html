@@ -1,0 +1,252 @@
+<div class="overlay" *ngIf="bloquearboton">
+    <div class="spinner ">
+        <img src="../../../../../../assets/images/backgrounds/loader.gif" />
+    </div>
+</div>
+
+<div class="mat-sidenav-container" *ngIf="!bloquearboton">
+    <mat-horizontal-stepper class="mat-elevation-z4" [linear]="true">
+        <mat-step [stepControl]="ingresoForm">
+            <form fxLayout="column" [formGroup]="ingresoForm">
+                <ng-template matStepLabel>DATOS GENERALES</ng-template>                        
+
+                <mat-form-field appearance="outline" fxFlex="50">
+                    <mat-label>Identificación:</mat-label>
+                    <input matInput formControlName="identificacion" required (keyup)="cargadatos()" minlength="longitudIdentificacion" maxlength="longitudIdentificacion">
+                    <mat-error *ngIf="ingresoForm.get('identificacion').hasError('required')">
+                        Identificación es requerida
+                    </mat-error>
+                    <mat-error *ngIf="ingresoForm.get('identificacion').hasError('minlength')">
+                        Longitud de identificación mínima es de {{longitudIdentificacion}}
+                    </mat-error>
+                    <mat-error *ngIf="ingresoForm.get('identificacion').hasError('maxlength')">
+                        Longitud de identificación máxima es de {{longitudIdentificacion}}
+                    </mat-error>
+                </mat-form-field>
+
+                <ngcontainer *ngIf="dataperson" style="margin: 0px 20px;">
+                    <mat-label style="font-style: bold;">Nombres del Socio:</mat-label><br>
+                    <label for="" *ngIf="personab">{{dataperson.nombres}}</label><br>
+                    <mat-label style="font-style: bold;" *ngIf="dataperson.email">Email:</mat-label><br>
+                    <label for="" *ngIf="personab">{{dataperson.email}}</label><br>
+                    <mat-label style="font-style: bold;">Celular:</mat-label><br>
+                    <label for="" *ngIf="personab">{{dataperson.celular}}</label><br>
+                </ngcontainer>
+
+                <h6 style="margin: 0px 15px; color: crimson;" *ngIf="mostrar">Usted no es socio de la cooperativa, por favor ingrese la siguiente información</h6>
+
+                <mat-form-field appearance="outline" fxFlex="50" *ngIf="mostrar">
+                    <mat-label>Tipo de Identificación:</mat-label>
+                    <mat-select [(value)]="tipoidselected" formControlName="tipoidentificacion" required (selectionChange)="onChangeTipoidentificacion($event.value)">
+                        <mat-option *ngFor="let obj of tipoid" [value]="obj.codigo" >
+                            {{obj.nombre}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error>Campo Requerido</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" style fxFlex="40" *ngIf="mostrar">
+                    <mat-label>Nombres:</mat-label>
+                    <input matInput formControlName="nombres" maxlength="125">
+                    <mat-error>Campo Requerido</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" fxFlex="100" *ngIf="mostrar">
+                    <mat-label>Teléfono convencional:</mat-label>
+                    <input matInput formControlName="telefono" type="tel">
+                    <mat-error>Campo Requeridoa</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" fxFlex="100" *ngIf="mostrar">
+                    <mat-label>Teléfono Celular:</mat-label>
+                    <input matInput formControlName="celular" type="tel">
+                    <mat-error>Campo Requerido</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" fxFlex="100" *ngIf="muestraCorreo">
+                    <mat-label>Correo Electrónico:</mat-label>
+                    <input matInput formControlName="correo" type="email">
+                    <mat-error>Campo Requerido</mat-error>
+                </mat-form-field>
+            </form>
+            <div fxLayout="row" fxLayoutAlign="center center">
+                <button mat-raised-button matStepperNext type="button" color="accent">
+                    Siguiente
+                </button>
+            </div>
+        </mat-step>
+
+        <mat-step [stepControl]="ingresoForm2">
+            <form fxLayout="column" [formGroup]="ingresoForm2">
+                <ng-template matStepLabel>INGRESO DE LA QUEJA</ng-template>
+                
+                <div fxFlex="1 0 auto" fxLayout="column">
+                    <div>
+                        <mat-form-field appearance="outline" fxFlex="40">
+                            <mat-label>Canal de recepción de la queja:</mat-label>
+                            <mat-select [(value)]="canalRecSelected" formControlName="fcCanal" required>
+                                <mat-option *ngFor="let obj of listcanal" [value]="obj.id">
+                                    {{obj.nombre}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="errorHandlingForm2('fcCanal', 'required')"> Campo requerido </mat-error>
+                        </mat-form-field>
+              
+                        <!-- Fecha y hora del inconveniente-->
+                        <div class="form-group field" style="margin: 0px 0px 0px auto;">
+                            <div><label for="time">Fecha y hora del Inconveniente:</label></div>
+                            <div><p-calendar formControlName="fechaInconv" [showTime]="true" 
+                                [showSeconds]="true" inputId="time" dateFormat="dd/mm/yy">
+                                </p-calendar>
+                            </div>
+                            <br>
+                        </div>
+                    </div>
+                </div>
+
+                <mat-form-field appearance="outline" style fxFlex="40">
+                    <mat-label>A qué servicio afecta la queja:</mat-label>
+                    <mat-select [(value)]="tiposervicioselected" formControlName="servicio" required
+                        (selectionChange)="changeServicio($event)">
+                        <mat-option *ngFor="let obj of listservices" [value]="obj.id_servicio">
+                            {{obj.nombre}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="errorHandlingForm2('servicio', 'required')"> Campo requerido </mat-error>
+                </mat-form-field>
+            </form>
+
+            <form fxLayout="column" [formGroup]="ingresoForm3" *ngIf="tiposervicioselected">             
+                <!--Tipo de tarjeta / Compras-->
+                <mat-form-field appearance="outline" style fxFlex="40" 
+                    *ngIf="tiposervicioselected =='TDV'">
+                    <mat-label>Tipo de tarjeta:</mat-label>
+                    <mat-select [(value)]="tipoTarjSelected" formControlName="tipoTarjeta" required>
+                        <mat-option *ngFor="let obj of listTiposTarj" [value]="obj.codigo">
+                            {{obj.nombre}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error>Campo Requerido</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" style fxFlex="40"
+                    *ngIf="conditionIn(tiposervicioselected, ['TDV', 'ATM'])">
+                    <mat-label>Causa de la queja:</mat-label>
+                    <mat-select [(value)]="causasAtmlselected" formControlName="causaAtm" required
+                        (selectionChange)="changeCausaAtm()">
+                        <ng-container *ngFor="let obj of listCausaATM">
+                            <mat-option *ngIf="obj.servicio == tiposervicioselected" [value]="obj.codigo">
+                                {{obj.nombre}}
+                            </mat-option>
+                        </ng-container>
+                    </mat-select>
+                    <mat-error>Campo Requerido</mat-error>
+                </mat-form-field>                
+
+                <mat-form-field appearance="outline" style fxFlex="40" *ngIf="muestra">
+                    <mat-label>A qué agencia afecta la queja:</mat-label>
+                    <mat-select [(value)]="sucursalselected" formControlName="agencia" required>
+                        <mat-option *ngFor="let obj of listsucursales" [value]="obj.codigo">
+                            {{obj.nombre}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error>Campo Requerido</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" style fxFlex="40" *ngIf="muestra">
+                    <mat-label>Persona que le atendió:</mat-label>
+                    <input matInput formControlName="persona">
+                    <mat-error>Campo Requerido</mat-error>
+                </mat-form-field>
+
+                <!-- Datos de la tarjeta -->
+                <mat-form-field appearance="outline" style fxFlex="40"
+                    *ngIf="conditionIn(tiposervicioselected, ['TDV', 'ATM']) &&
+                           conditionIn(causasAtmlselected, [2, 4, 5, 6, 7,9])">
+                    <mat-label>Número de tarjeta (4 últimos dígitos):</mat-label>
+                    <input matInput type="text" minlength="4" maxlength="4" #numTarjeta placeholder="_ _ _ _" pattern="\d*"
+                        onKeyPress="if(isNaN(this.value)) return false;" formControlName="numTarjeta"
+                        onchange="if(this.value.length>=4) this.value = this.value.substr(0,4);">
+                    <mat-hint align="end"> {{numTarjeta.value.length}} / 4</mat-hint>
+                    <mat-error>Campo Requerido</mat-error>
+                </mat-form-field>   
+
+                <!-- Seleccion del cajero -->
+                <div class="form-group row" *ngIf="conditionIn(tiposervicioselected, ['ATM']) && causasAtmlselected">
+                    <mat-form-field appearance="outline" style fxFlex="30" >
+                        <mat-label>El cajero es:</mat-label>
+                        <mat-select [(value)]="tipocajeroselected" (selectionChange)="changeTipoCajero($event)"
+                            [disabled] = "conditionIn(causasAtmlselected, [1, 3, 8])">
+                            <mat-option *ngFor="let obj of listTipoCajero" [value]="obj.id">
+                                {{ obj.value }}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error>Campo Requerido</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" style fxFlex="70" *ngIf="!tipocajeroselected">
+                        <mat-label>Nombre de la Institucion Financiera:</mat-label>
+                        <input matInput formControlName="instFinanciera">
+                        <mat-error>Campo Requerido</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" style fxFlex="70" *ngIf="tipocajeroselected">
+                        <mat-label>Nombre / Ubicacion del cajero automático:</mat-label>
+                        <mat-select [(value)]="cajeroselected" formControlName="cajero">
+                            <mat-option *ngFor="let obj of listCajeros" [value]="obj.descripcion + '/' +obj.direccion">
+                                {{ obj.descripcion }} / {{ obj.direccion }}
+                            </mat-option>
+                        </mat-select>
+                        <mat-error>Campo Requerido</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" style fxFlex="100" 
+                        *ngIf="tiposervicioselected =='ATM' && !tipocajeroselected">
+                        <mat-label>Nombre / Ubicación del ATM:</mat-label>
+                        <input matInput formControlName="nombreAtm" #nombreAtm placeholder="Ingrese max 250 caracteres">
+                        <mat-hint align="end"> {{nombreAtm.value.length}} / 250</mat-hint>
+                        <mat-error>Campo Requerido</mat-error>
+                    </mat-form-field>
+                </div>                             
+
+                <mat-form-field appearance="outline" style fxFlex="40"
+                    *ngIf="tiposervicioselected =='TDV' && causasAtmlselected == 5">
+                    <mat-label>País de la transacción:</mat-label>
+                    <input matInput formControlName="paisTran">
+                    <mat-error>Campo Requerido</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" style fxFlex="40" *ngIf="tiposervicioselected =='TDV'">
+                    <mat-label>Nombre del establecimiento/plataforma:</mat-label>
+                    <input matInput formControlName="establecimientoTran">
+                    <mat-error>Campo Requerido</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" style fxFlex="40"
+                    *ngIf="conditionIn(tiposervicioselected, ['ATM', 'TDV']) && causasAtmlselected!=8">
+                    <mat-label>Valor de la transacción:</mat-label>
+                    <input matInput type="number" formControlName="valorTran" placeholder="Ingrese el monto $">
+                    <mat-error>Campo Requerido</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" style fxFlex="40">
+                    <mat-label>Detalle de la Queja:</mat-label>
+                    <textarea matInput formControlName="queja" required #queja name="queja" maxlength="1000"
+                        placeholder="Ingrese el detalle max 1000 caracteres"></textarea>
+                    <mat-hint align="end"> {{queja.value.length}} / 1000</mat-hint>
+                    <mat-error *ngIf="errorHandling3('queja', 'required')"> Campo requerido </mat-error>
+                </mat-form-field>
+            </form>
+
+            <div fxLayout="row" fxLayoutAlign="center center">
+                <button class="mr-8" mat-raised-button matStepperPrevious type="button" color="accent">
+                    Anterior
+                </button>
+                <button mat-raised-button matStepperNext type="button" color="accent" [disabled]="bloquearboton" (click)="guardar()">
+                    Guardar
+                </button>
+            </div>
+        </mat-step>
+
+    </mat-horizontal-stepper>
+</div>

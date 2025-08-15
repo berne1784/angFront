@@ -1,0 +1,165 @@
+<div class="flex-container" fxFlex="auto" fxLayout="row" >
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px;">
+        <p-toast position="bottom-center"></p-toast>
+        <div fxLayout="row" style="width: 100%; text-align: -webkit-center;">
+            <div style="color: #000000; margin:  25px 0 25px 5px; font-size: 22px; font-weight: bolder;width: 100%;">
+                <span style="color: #0078c1;"><b>{{titlePage}}</b></span>
+            </div>
+        </div>
+    
+        <div style="width:100%; text-align: center;">
+            <button mat-raised-button type="button" style="background-color:#0064bf; color: white;"  (click)="nuevo()">
+                <mat-icon class="s-56">add box icon</mat-icon> Nuevo
+            </button>
+            <button mat-raised-button type="button" style="background-color:#0064bf; color: white;"  (click)="editar()">
+                <mat-icon class="s-56">edit icon</mat-icon> Editar
+            </button>
+            <button mat-raised-button type="button" style="background-color: #0064bf; color: white"  [routerLink]="'/boards/84/vya'">
+            <mat-icon class="s-56">arrow_back</mat-icon> Regresar
+          </button>
+
+        </div>
+        <br>
+
+        <div fxFlex="1 0 auto" fxLayout="column" *ngIf="banderaNuevoRegistro==true">
+            <mat-form-field appearance="outline">
+                <mat-label>Descripción tipo</mat-label>
+                <input matInput required minlength="5" placeholder="Tipo de vulnerabilidad y amenaza" [(ngModel)]="tipo">
+                <mat-error>El campo es requerido y tiene que tener un minimo de 5 caracteres</mat-error>
+                <br>
+                <br>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Descripción Vulnerabilidad</mat-label>
+                <input matInput required minlength="20" placeholder="Descripción de la vulnerabilidad" [(ngModel)]="vulnerabilidad">
+                <mat-error>El campo es requerido y tiene que tener un minimo de 20 caracteres</mat-error>
+                <br>
+                <br>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Descripción Amenaza</mat-label>
+                <input matInput required minlength="20" placeholder="Descripción de la amenaza" [(ngModel)]="amenaza">
+                <mat-error>El campo es requerido y tiene que tener un minimo de 20 caracteres</mat-error>
+                <br>
+                <br>
+            </mat-form-field>
+
+            <div style="width:100%; text-align: center;">
+                <button mat-raised-button type="button" style="background-color:#0064bf; color: white;"  (click)="guardar()">
+                    <mat-icon class="s-56">save icon</mat-icon> Guardar
+                </button>
+                <button mat-raised-button type="button" style="background-color:#0064bf; color: white;"  (click)="cancelar()">
+                    <mat-icon class="s-56">block icon</mat-icon> Cancelar
+                </button>
+            </div>
+        </div>
+
+        <div fxLayout="row" *ngIf="banderaEditarRegistro==true">
+          <div class="card">
+            <p-table #dt [(value)]="listVya" [globalFilterFields]="['tipo','vulnerabilidad','amenaza']"
+            columnResizeMode="expand" dataKey="id" [paginator]="true" editMode="row" styleClass="p-datatable-striped" [rows]="5"
+             [showCurrentPageReport]="true" [tableStyle]="{'width':'100%','overflow':'auto!important'}"
+             [autoLayout]="true" columnResizeMode="expand" [immutable]=false
+             currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+             [rowsPerPageOptions]="[5,10,20]">
+             <ng-template pTemplate="caption">
+                <div class="flex">
+                    <button pButton label="Limpiar" class="p-button-outlined" icon="pi pi-filter-slash" (click)="clear(dt)"></button>
+                    <span class="p-input-icon-left ml-auto">
+                        <i class="pi pi-search"></i>
+                        <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')" placeholder="Palabra clave" />
+                    </span>
+                </div>
+            </ng-template>
+
+                <ng-template pTemplate="header">
+                  <tr>
+                      <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                        <h5 style="text-align: center;">TIPO</h5></th>
+                      <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                        <h5 style="text-align: center;">VULNERABILIDAD</h5></th>
+                      <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                        <h5 style="text-align: center;">AMENAZA</h5></th>
+                      <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                        <h5 style="text-align: center;">EDITAR</h5>
+                      </th>
+                      <th pResizableColumn [style.text-align]="center" style="background-color:#0064bf; color: white; width:auto;">
+                        <h5 style="text-align: center;">ELIMINAR</h5>
+                      </th>
+    
+
+                  </tr>
+                </ng-template>
+                
+                <ng-template pTemplate="body" let-vulnerabilidad let-editing="editing" let-ri="rowIndex">
+                    <tr [pEditableRow]="vulnerabilidad">
+                        <td pEditableColumn>
+                            <p-cellEditor>
+                                <ng-template pTemplate="input">
+                                    <input pInputText type="text" [(ngModel)]="vulnerabilidad.tipo" required>
+                                </ng-template>
+                                <ng-template pTemplate="output">
+                                    {{vulnerabilidad.tipo}}
+                                </ng-template>
+                            </p-cellEditor>
+                        </td>
+                    
+                        <td pEditableColumn>
+                            <p-cellEditor>
+                                <ng-template pTemplate="input">
+                                    <input pInputText type="text" [(ngModel)]="vulnerabilidad.descripcion_vul" required>
+                                </ng-template>
+                                <ng-template pTemplate="output">
+                                    {{vulnerabilidad.descripcion_vul}}
+                                </ng-template>
+                            </p-cellEditor>
+                        </td>
+                    
+                        <td pEditableColumn>
+                            <p-cellEditor>
+                                <ng-template pTemplate="input">
+                                    <input pInputText type="text" [(ngModel)]="vulnerabilidad.descripcion_ame" required>
+                                </ng-template>
+                                <ng-template pTemplate="output">
+                                    {{vulnerabilidad.descripcion_ame}}
+                                </ng-template>
+                            </p-cellEditor>
+                        </td>
+                        
+                        <td style="text-align: center;vertical-align: middle;">
+                            <button
+                            mat-raised-button
+                            type="button"
+                            style="background-color: #0064bf; color: white"
+                            (click)="editarVulnerabilidadAmenaza(vulnerabilidad)">
+                            <mat-icon>save</mat-icon>
+                          </button>
+                        </td>
+                        <td style="text-align: center;vertical-align: middle;">
+                            <button
+                              mat-raised-button
+                              type="button"
+                              style="background-color: #0064bf; color: white"
+                              (click)="eliminarVulnerabilidadAmenaza(vulnerabilidad)">
+                              <mat-icon>delete</mat-icon>
+                            </button>
+                          </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        En total hay {{listVya ? listVya.length : 0 }} registros.
+                    </div>
+                </ng-template>                 
+                <ng-template pTemplate="emptymessage">
+                    <tr style="background-color: #F8F8F8;">
+                        <td colspan="7">No existen resgistros.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+
+          </div>
+        </div>
+    </div>
+</div>

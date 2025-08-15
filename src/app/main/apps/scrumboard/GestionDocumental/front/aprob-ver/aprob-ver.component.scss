@@ -1,0 +1,355 @@
+//PDF
+.toolbar {
+    background: #303030;
+    padding: 10px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 5;
+    z-index: 9999;
+    span {
+      color: white;
+    }
+  }
+  .my-icon {
+    margin: 0 7px;
+    cursor: pointer;
+    &:hover {
+      opacity: 0.5;
+    }
+    &.active {
+      opacity: 0.5;
+    }
+    &.active:hover {
+      opacity: 1;
+    }
+  }
+  .page-num {
+    width: 50px;
+    border: 0;
+    margin-right: 0px;
+    text-align: center;
+  }
+  .searchbox {
+    width: 0;
+    opacity: 0;
+    transition: all 0.3s ease-out;
+    border: 0px;
+    padding: 0 3px;
+    &:focus,
+    &:active {
+      outline: 0;
+      box-shadow: none;
+    }
+  }
+  .searchbox:focus {
+    opacity: 1;
+    width: 200px;
+  }
+  .pdf-body {
+    margin-top: 46px;
+  }
+  input {
+    &:focus,
+    &:active {
+      outline: 0;
+      box-shadow: none;
+    }
+  }
+  .outline {
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 60px 5px 5px;
+    height: 100vh;
+    width: 250px;
+    z-index: 9000;
+    box-shadow: 3px 0px 5px 0px rgba(0, 0, 0, 0.75);
+    background: white;
+    ul {
+      padding-left: 25px;
+    }
+  }
+
+  .outline-list li a {
+    cursor: pointer;
+  }
+  
+  .outline-list li a:hover {
+    color: #ea1f62;
+  }
+
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+//PDF FIN 
+
+.tr-principal {
+  background-color: #602525;
+  color: #256029;
+}
+
+.ui-dropdown    {
+    width:100% !important;
+  }
+
+.product-badge {
+    border-radius: 2px;
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+.product-badge.status-1 {
+    background: #c8e6c9;
+    color: #256029;
+}
+
+.product-badge.status-2 {
+    background: #c8e6c9;
+    color: #256029;
+}
+
+.product-badge.status-3 {
+    background: #e6c8c8;
+    color: #602525;
+}
+
+.product-badge.status-4 {
+    background: #e0e6c8;
+    color: #666714;
+}
+
+.product-badge.status-5 {
+    background: #bdcff7;
+    color: #0258c3;
+}
+
+.product-badge.status-6 {
+    background: #c8e6c9;
+    color: #256029;
+}
+
+:host ::ng-deep {
+  .p-paginator {
+      .p-paginator-current {
+          margin-left: auto;
+      }
+  }
+
+  .ui-widget-overlay {
+      filter: blur(20px);
+      -o-filter:blur(4px);
+      -ms-filter:blur(4px);
+      -moz-filter:blur(4px);
+      -webkit-filter:blur(4px);
+  }
+  
+  .p-progressbar {
+      height: .5rem;
+      background-color: #D8DADC;
+  
+      .p-progressbar-value {
+          background-color: #607D8B;
+      }
+  }
+  
+  .table-header {
+      display: flex;
+      justify-content: space-between;
+  }
+  
+  .p-calendar .p-datepicker {
+      min-width: 25rem;
+  
+      td {
+          font-weight: 400;
+      }
+  }
+  
+  .p-datatable.p-datatable-customers {
+      .p-datatable-header {
+          padding: 1rem;
+          text-align: left;
+          font-size: 1.5rem;
+      }
+  
+      .p-paginator {
+          padding: 1rem;
+      }
+  
+      .p-datatable-thead > tr > th {
+          text-align: left;
+      }
+  
+      .p-datatable-tbody > tr > td {
+          cursor: auto;
+      }
+  
+      .p-dropdown-label:not(.p-placeholder) {
+          text-transform: uppercase;
+      }
+  }
+  
+  /* Responsive */
+  .p-datatable-customers .p-datatable-tbody > tr > td .p-column-title {
+      display: none;
+  }
+}
+
+
+@media screen and (max-width: 960px) {
+  :host ::ng-deep {
+      .p-datatable {
+          &.p-datatable-customers {
+              .p-datatable-thead > tr > th,
+              .p-datatable-tfoot > tr > td {
+                  display: none !important;
+              }
+  
+              .p-datatable-tbody > tr {
+                  border-bottom: 1px solid var(--layer-2);
+  
+                  > td {
+                      text-align: left;
+                      display: block;
+                      border: 0 none !important;
+                      width: 100% !important;
+                      float: left;
+                      clear: left;
+                      border: 0 none;
+  
+                      .p-column-title {
+                          padding: .4rem;
+                          min-width: 30%;
+                          display: inline-block;
+                          margin: -.4rem 1rem -.4rem -.4rem;
+                          font-weight: bold;
+                      }
+  
+                      .p-progressbar {
+                          margin-top: .5rem;
+                      }
+                  }
+              }
+          }
+      }
+  }
+
+}
+
+
+:host ::ng-deep {    
+  .p-datatable-responsive-demo .p-datatable-tbody > tr > td .p-column-title {
+      display: none;
+  }
+
+  .p-dialog-header.ng-tns-c436-7.ng-star-inserted{
+      background: #2196F3;
+      color: white;
+  }
+}
+
+@media screen and (max-width: 40rem) {
+  :host ::ng-deep {
+      .p-datatable {
+          &.p-datatable-responsive-demo { 
+              .p-datatable-thead > tr > th,
+              .p-datatable-tfoot > tr > td {
+                  display: none !important;
+              }
+
+              .p-datatable-tbody > tr > td {
+                  text-align: left;
+                  display: block;
+                  width: 100%;
+                  float: left;
+                  clear: left;
+                  border: 0 none;
+
+                  .p-column-title {
+                      padding: .4rem;
+                      min-width: 30%;
+                      display: inline-block;
+                      margin: -.4em 1em -.4em -.4rem;
+                      font-weight: bold;
+                  }
+
+                  &:last-child {
+                      border-bottom: 1px solid var(--surface-d);
+                  }
+              }
+          }
+      }
+  }
+}
+
+
+.pi-lock:before {
+  content: "\e95f";
+  color: rgb(30, 255, 0);
+}
+
+.pi-unlock:before {
+  content: "\e960";
+  color: rgb(255, 81, 0);
+}
+
+.pi-lock-open:before {
+  content: "\e96a";
+  color: rgb(255, 81, 0);
+}
+
+.pi-check-circle:before {
+  content: "\e90a";
+  color: rgb(30, 255, 0);
+}
+
+.pi-exclamation-circle:before {
+  content: "\e989";
+  color: rgb(255, 81, 0);
+}
+
+.pi-circle-off:before {
+  content: "\e912";
+  color: rgb(66, 66, 66);
+}
+
+.p-dialog-maximized {
+  height: 85% !important;
+  left: 0!important;
+  max-height: 85% !important;
+  top: -65px!important;
+  transform: none !important;
+  transition: none !important;
+  width: 60% !important;
+}
+
+.p-dialog .p-dialog-header {
+  border-bottom: 0 none;
+  background: #ffffff;
+  color: #495057;
+  padding: 0.5rem;
+  border-top-right-radius: 3px;
+  border-top-left-radius: 3px;
+}
+
+.approved-button {
+  border: solid 1!important;
+  //border-color: rgb(30, 255, 0)!important;
+  border-color:lime!important;
+  color: rgb(0, 0, 0)!important;
+  //font-weight: bold!important;
+}
+
+.refused-button {
+  border: solid 1!important;
+  border-color:red !important;
+  color: rgb(0, 0, 0)!important;
+  //font-weight: bold!important;
+}

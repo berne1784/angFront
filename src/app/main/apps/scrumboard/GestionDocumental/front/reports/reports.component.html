@@ -1,0 +1,54 @@
+<!-- BOARDS -->
+<div id="boards" class="fuse-navy" style="background-color: white !important; "  fxLayout="column" fxLayoutAlign="start center" fxFlex fusePerfectScrollbar>
+    <p-toast position="bottom-center"></p-toast>
+    <div class="header pt-44 pt-md-88" style="background-image: url(../../../../assets/images/backgrounds/header.png); background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 100%;" fxLayout="row" fxLayoutAlign="center center" fxFlex="0 0 auto"
+         [@animate]="{value:'*',params:{delay:'100ms'}}">
+       <h1></h1>
+    </div>
+
+    <div class="board-list" fxFlex="0 0 auto" fxLayout="row wrap" fxLayoutAlign="center center" 
+    [@animateStagger]="{value:'50'}"> 
+
+
+   <!-- BOARD -->
+   <div class="board-list-item" *ngFor="let board of padre" style="background-color: #0064bf;" 
+        (click)="cambio(board)"
+        fxLayout="column" fxLayoutAlign="center center"
+        [@animate]="{value:'*',params:{y:'100%'}}" >
+       
+        <mat-icon class="s-56" *ngIf='board.image=="" '>{{board.icon}}</mat-icon> 
+       <img src='{{board.image}}' style="height: 50%;" alt="" *ngIf='board.image!="" '>
+       <div class="board-name" style="margin: -10px;"  >{{board.name}}
+    </div>
+    
+   </div>
+   <br>
+   <br>
+   <br>
+   <br>
+
+   <!-- / BOARD -->
+</div>
+
+    <br>
+    <br>
+    <div class="scrollToTop"  fxLayout="row" fxLayoutAlign="center center" fxFlex="0 0 auto"
+         [@animate]="{value:'*',params:{delay:'100ms'}}">
+         
+         <img src='../../../../assets/images/backgrounds/footer.png' alt="" >
+        
+    </div>
+</div>
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE</div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;" >
+        </div>
+    </div>
+</p-blockUI>

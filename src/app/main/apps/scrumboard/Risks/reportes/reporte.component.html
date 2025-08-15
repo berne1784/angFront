@@ -1,0 +1,339 @@
+
+
+<!--max-height: 585px; overflow-y: scroll !important;-->
+<div class="mat-sidenav-container" style="height: auto; overflow-y: scroll !important;">
+    <div style="width:100%; text-align: center; justify-content: center!important;">
+        <div class="example-container mat-elevation-z8 col-lg-6 col-md-6 col-sm-6" style="margin:0px auto;">
+        <br>
+        <div class="example-header">
+            <span style="color:#005fb3; width:100%; text-align:center;"><h2>Reporte Riesgos</h2></span>
+            <form fxLayout="column" [formGroup]="ingresoForm" style="margin: 0 10px;">
+            <div class="row">
+                <!-- Rango de Fechas / (dateChange)="addEventI('change', $event)" / addEventF('change', $event)-->
+                <div class="col-lg-6 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                    <div class="card-header card-header-warning card-header-icon">
+                    <div class="card-icon" style="width: 5%; height: 100%;"></div>
+                        <mat-form-field appearance="outline" style="width: 100%;">
+                        <mat-label>Fecha Inicial:</mat-label>
+                        <input matInput [matDatepicker]="picker" (dateChange)="changeConsulta($event)" formControlName="startDate">
+                        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker touchUi #picker disabled="false"></mat-datepicker>
+                    </mat-form-field> 
+                    </div>
+                </div>
+                </div>
+    
+                <!-- Proceso -->
+                <div class="col-lg-6 col-md-6 col-sm-6">
+                    <div class="card card-stats">
+                        <div class="card-header card-header-warning card-header-icon">
+                        <div class="card-icon" style="width: 5%; height: 100%;"></div>
+                        <mat-form-field appearance="outline" style="width: 100%;">
+                            <mat-label>Proceso:</mat-label>
+                            <mat-select [(value)]="procesoSelected" formControlName="procesoForm"
+                            (selectionChange)="changeConsulta($event)" disabled="false">
+                            <mat-option *ngFor="let obj of listProcesos" [value]="obj.id_proceso">
+                                {{obj.nombre}}
+                            </mat-option>
+                            </mat-select>
+                            <button mat-button matSuffix *ngIf="procesoSelected" mat-icon-button (click)="onClearProceso($event)">
+                                <i class="material-icons">close</i>
+                            </button>
+                            <mat-error>Campo Requerido</mat-error>
+                        </mat-form-field>
+                        </div>
+                    </div>
+                    </div>
+
+                <div class="col-lg-6 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                    <div class="card-header card-header-warning card-header-icon">
+                    <div class="card-icon" style="width: 5%; height: 100%;"></div>
+                    <mat-form-field appearance="outline" style="width: 100%;">
+                        <mat-label>Fecha Final:</mat-label>
+                        <input matInput [matDatepicker]="pickerF" (dateChange)="changeConsulta($event)" formControlName="endDate"
+                        [min]="ingresoForm.controls.startDate.value">
+                        <mat-datepicker-toggle matSuffix [for]="pickerF"></mat-datepicker-toggle>
+                        <mat-datepicker touchUi #pickerF disabled="false"></mat-datepicker>
+                    </mat-form-field>
+                    </div>
+                </div>
+                </div>
+    
+                
+                
+                <!-- Estado -->
+                <div class="col-lg-6 col-md-6 col-sm-6">
+                <div class="card card-stats">
+                    <div class="card-header card-header-warning card-header-icon">
+                    <div class="card-icon" style="width: 5%; height: 100%;"></div>
+                    <mat-form-field appearance="outline" style="width: 100%;">
+                        <mat-label>Estado:</mat-label>
+                        <mat-select [(value)]="estadoSelected" formControlName="estadoForm"
+                        (selectionChange)="changeConsulta($event)">
+                        <mat-option *ngFor="let obj of listEstados" [value]="obj.id_estado_riesgo">
+                            {{obj.nombre}}
+                        </mat-option>
+                        </mat-select>
+                        <button mat-button matSuffix *ngIf="estadoSelected" mat-icon-button (click)="onClearEstado($event)">
+                            <i class="material-icons">close</i>
+                        </button>
+                        <mat-error>Campo Requerido</mat-error>
+                    </mat-form-field>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </form>
+        </div>
+    
+    
+        <!--div class="column">
+            <div class="row">
+            <div style="width:2px ;padding: 0 15px;">
+            </div>
+            <div class="col-5" style="padding: 0 15px;">
+                <mat-form-field>
+                <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Buscar...">
+                <mat-icon matPrefix>search</mat-icon>
+                </mat-form-field>
+            </div>
+            <div class="col-6" style="text-align:right; padding: 0 50px;">          
+                <button pButton pRipple label="Consultar" icon="pi pi-search" class="p-button-info"
+                    (click)="changeConsulta($event)">
+                </button>            
+            </div>
+            </div>
+    
+            <-- Tabla consultas ->
+            <div class="col-12" style="padding-left: 10px;">
+                
+                <-- Code for button tab ->
+                <table #dt mat-table [dataSource]="dataSource" class="mat-elevation-z8" style="width: 100%; padding: 10px; font-size: 14px;
+                        min-height: 28px;">
+
+                    <ng-container matColumnDef="idUsuario">
+                        <th mat-header-cell *matHeaderCellDef style="background-color: #005fb3; color: white; font-size:0.9em!important" width ="50px"> Id Usuario </th>
+                        <td mat-cell *matCellDef="let element" style="font-size:0.9em!important"> {{ element.id_usuario }} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="nombre">
+                        <th mat-header-cell *matHeaderCellDef style="background-color: #005fb3; color: white; font-size:0.9em!important" width ="100px"> Nombre </th>
+                        <td mat-cell *matCellDef="let element" style="font-size:0.9em!important"> {{ element.nombre }} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="atrsUser">
+                        <th mat-header-cell *matHeaderCellDef width ="300px" style="background-color: #005fb3; color: white; text-align: justify; font-size:1em!important"> <table style="width: 100%; text-align: center;"><tr><td>Asignaciones de Usuario</td></tr></table> </th>
+                        <td mat-cell *matCellDef="let element" style="font-size:0.9em!important">
+                            <table style="padding: 5px;  width:100%; border-spacing: 2px; border-collapse: separate;">
+                                <thead>
+                                    <tr>
+                                    <th style="background-color: #ebeef2; text-align: center; width:50%">+ Atributos</th>
+                                    <th style="background-color: #ebeef2; text-align: center; width:50%">- Atributos</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr >
+                                    <td>
+                                        <ng-container *ngIf="element.atributos !== ''">
+                                        <table>
+                                            <tbody>
+                                                <ng-container *ngFor="let itemAtr of element.atributos; index as i">
+                                                <tr style ="border-bottom: 1px solid #bdbdbd; height: 10px; font-size:0.8em!important" *ngIf="itemAtr.estado==='N'">                                                            
+                                                    <td *ngIf="itemAtr.estado==='N'">
+                                                    <span><i class="material-icons">keyboard_arrow_right</i></span>
+                                                    </td>
+                                                    <td *ngIf="itemAtr.estado==='N'">{{itemAtr["atributo"]}}</td>
+                                                    <td *ngIf="itemAtr.estado==='N'">{{itemAtr["fdesde"]}}</td>
+                                                    <td *ngIf="itemAtr.estado==='N'">
+                                                    <span *ngIf="itemAtr.fhasta==='31/12/2999'"><mat-icon>more_horiz</mat-icon></span>
+                                                    <span *ngIf="itemAtr.fhasta!=='31/12/2999'">{{itemAtr["fhasta"]}}</span>
+                                                    </td>
+                                                </tr>
+                                                </ng-container>
+                                            </tbody>
+                                            </table>
+                                        </ng-container>
+                                    </td>
+                                    <td>
+                                            <ng-container *ngIf="element.atributos !== ''">
+                                            <table #delAtrs>
+                                                <tbody>
+                                                    <ng-container *ngFor="let itemAtr of element.atributos; index as i">
+                                                    <tr style ="border-bottom: 1px solid #bdbdbd; height: 10px; font-size:0.8em!important" *ngIf="itemAtr.estado!=='N'">                                                            
+                                                        <td *ngIf="itemAtr.estado!=='N'">
+                                                            <span><i class="material-icons">keyboard_arrow_left</i></span>
+                                                        </td>
+                                                        <td *ngIf="itemAtr.estado!=='N'">{{itemAtr["atributo"]}}</td>
+                                                        <td *ngIf="itemAtr.estado!=='N'">{{itemAtr["fdesde"]}}</td>
+                                                        <td *ngIf="itemAtr.estado!=='N'">
+                                                            <span *ngIf="itemAtr.fhasta==='31/12/2999'"><mat-icon>more_horiz</mat-icon></span>
+                                                            <span *ngIf="itemAtr.fhasta!=='31/12/2999'">{{itemAtr["fhasta"]}}</span>
+                                                        </td>
+                                                        
+                                                    </tr>
+                                                    </ng-container>
+                                                </tbody>
+                                                </table>
+                                            </ng-container>
+                                    </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="cargos">
+                        <th mat-header-cell *matHeaderCellDef width ="300px" style="background-color: #005fb3; color: white; text-align: justify; font-size:1em!important"> <table style="width: 100%; text-align: center;"><tr><td>Asignaciones de Cargo</td></tr></table> </th>
+                        <td mat-cell *matCellDef="let element" style="font-size:0.9em!important">
+                            <table style="padding: 10px; font-size:0.9em!important; width:100%">
+                            <thead>
+                                <tr>
+                                <th style="background-color: #005fb3; color: white;">Pr.</th>
+                                <th style="background-color: #005fb3; color: white;">Cargo</th>
+                                <th style="background-color: #005fb3; color: white;">Lugar</th>
+                                <th style="background-color: #005fb3; color: white;">Desde</th>
+                                <th style="background-color: #005fb3; color: white;">Hasta</th>
+                                <th style="background-color: #005fb3; color: white;">Acc.</th>
+                                <th style="background-color: #005fb3; color: white;"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <ng-container *ngIf="element.cargos !== ''">
+                                    <tr style ="border-bottom: 1px solid #bdbdbd; height: 10px; font-size:0.9em!important" *ngFor="let itemCargo of element.cargos; index as i">
+                                        <td style="font-size:0.9em!important">
+                                        <span *ngIf="itemCargo.permanente==='1'"><mat-icon class="material-icons color_blue">done</mat-icon></span>
+                                        <span *ngIf="itemCargo.permanente==='0'"><mat-icon>history</mat-icon></span>
+                                        </td>
+                                        <td style="font-size:0.9em!important">{{itemCargo["cargo"]}}</td>
+                                        <td style="font-size:0.9em!important">{{itemCargo["sucursal"]}}</td>
+                                        <td style="font-size:0.9em!important">{{itemCargo["fdesde"]}}</td>
+                                        <td style="font-size:0.9em!important">
+                                        <span *ngIf="itemCargo.fhasta==='31/12/2999'"><mat-icon>more_horiz</mat-icon></span>
+                                        <span *ngIf="itemCargo.fhasta!=='31/12/2999'">{{itemCargo["fhasta"]}}</span>
+                                        </td>
+                                        <td style="font-size:0.9em!important">
+                                        <span *ngIf="itemCargo.estado!=='S'"><mat-icon class="material-icons color_green">check_circle_outline</mat-icon></span>
+                                        <span *ngIf="itemCargo.estado==='S'"><mat-icon class="material-icons color_red">highlight_off</mat-icon></span>
+                                        </td>
+                                        <td style="font-size:0.9em!important">
+                                            <ng-container *ngIf="itemCargo.roles">
+                                                <table style="padding: 5px;  width:100%; border-spacing: 2px; border-collapse: separate;">
+                                                <thead>
+                                                    <tr>
+                                                    <th style="background-color: #ebeef2; text-align: center; width:50%">+ Atributos</th>
+                                                    <th style="background-color: #ebeef2; text-align: center; width:50%">- Atributos</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr >
+                                                    <td>
+                                                        <ng-container *ngIf="itemCargo.atributos">
+                                                        <table>
+                                                            <tbody>
+                                                                <ng-container *ngFor="let item of itemCargo.atributos; index as i">
+                                                                <tr style ="border-bottom: 1px solid #bdbdbd; height: 10px; font-size:0.9em!important" *ngIf="item.estado==='N'">                                                            
+                                                                    <td *ngIf="item.estado==='N'">
+                                                                    <span><i class="material-icons">keyboard_arrow_right</i></span>
+                                                                    </td>
+                                                                    <td *ngIf="item.estado==='N'">{{item["atributo"]}}</td>
+                                                                    <td *ngIf="item.estado==='N'">{{item["fdesde"]}}</td>
+                                                                    <td *ngIf="item.estado==='N'">
+                                                                    <span *ngIf="item.fhasta==='31/12/2999'"><mat-icon>more_horiz</mat-icon></span>
+                                                                    <span *ngIf="item.fhasta!=='31/12/2999'">{{item["fhasta"]}}</span>
+                                                                    </td>
+                                                                </tr>
+                                                                </ng-container>
+                                                            </tbody>
+                                                            </table>
+                                                        </ng-container>
+                                                    </td>
+                                                    <td>
+                                                            <ng-container *ngIf="itemCargo.atributos">
+                                                            <table #delAtrs>
+                                                                <tbody>
+                                                                    <ng-container *ngFor="let item of itemCargo.atributos; index as i">
+                                                                    <tr style ="border-bottom: 1px solid #bdbdbd; height: 10px; font-size:0.9em!important" *ngIf="item.estado!=='N'">                                                            
+                                                                        <td *ngIf="item.estado!=='N'">
+                                                                            <span><i class="material-icons">keyboard_arrow_left</i></span>
+                                                                        </td>
+                                                                        <td *ngIf="item.estado!=='N'">{{item["atributo"]}}</td>
+                                                                        <td *ngIf="item.estado!=='N'">{{item["fdesde"]}}</td>
+                                                                        <td *ngIf="item.estado!=='N'">
+                                                                            <span *ngIf="item.fhasta==='31/12/2999'"><mat-icon>more_horiz</mat-icon></span>
+                                                                            <span *ngIf="item.fhasta!=='31/12/2999'">{{item["fhasta"]}}</span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    </ng-container>
+                                                                </tbody>
+                                                                </table>
+                                                            </ng-container>
+                                                    </td>
+                                                    </tr>
+                                                </tbody>
+                                                </table>
+                                            </ng-container>
+                                        </td>
+                                    </tr>
+                                </ng-container>
+                            </tbody>
+                            </table>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="noRecord">
+                    
+                    </ng-container>
+
+                    <-- Exporter column ->
+                    <ng-container matColumnDef="exporter">
+                    <div>
+                        <td mat-footer-cell *matFooterCellDef colspan="2">
+                        <div *ngIf="existsData">
+                            <button mat-raised-button type="button" style="background-color:#0064bf; color: white;"  (click)="descargarreporte()">
+                                <mat-icon class="s-56">assignment</mat-icon> Descargar Matriz
+                            </button>
+                            &nbsp;                        
+                            <button mat-raised-button type="button" style="background-color:#0064bf; color: white;" (click)="descargarreportemapa()">
+                                <mat-icon class="s-56">assignment</mat-icon> Descargar Mapa Calor
+                            </button>
+                        </div>
+                        <div *ngIf="!existsData">
+                            Registros no encontrados
+                        </div>
+                        </td>
+                    </div>
+                    
+                    </ng-container>
+
+                    <-- Paginator column ->
+                    <ng-container matColumnDef="paginator">
+                    <td mat-footer-cell *matFooterCellDef colspan="3">
+                        <mat-paginator [pageSizeOptions]="[5,10,20]" showFirstLastButtons></mat-paginator>
+                    </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                    <tr mat-footer-row *matFooterRowDef="['exporter', 'paginator']"></tr>
+                </table>
+                
+            </div>
+
+        </div-->
+        <div style="width:100%; text-align: center;">
+            <button mat-raised-button type="button" style="background-color:#0064bf; color: white;"  (click)="descargarreporte()">
+                <mat-icon class="s-56">assignment</mat-icon> Descargar Matriz
+            </button>
+        </div>
+        <br>
+        </div>
+    </div>
+    <br>
+    <div style="width:100%; text-align: center;">
+        <button mat-raised-button type="button" style="background-color:#0064bf; color: white;" (click)="descargarreportemapa()">
+            <mat-icon class="s-56">assignment</mat-icon> Descargar Mapa Calor
+        </button>
+    </div>
+  </div>

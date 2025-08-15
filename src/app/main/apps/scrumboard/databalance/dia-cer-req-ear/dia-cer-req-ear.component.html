@@ -1,0 +1,39 @@
+<div class="mat-sidenav-container" style="overflow-y: scroll !important;">
+  <div class="example-container mat-elevation-z8" style="margin: 0 5px;">
+    <div class="example-header">
+      <form fxLayout="column" [formGroup]="ingresoForm" style="margin: 0 10px;">
+        <div class="row">
+	        <div class="col-lg-3 col-md-6 col-sm-6">
+            <div class="card card-stats">
+              <div class="card-header card-header-warning card-header-icon">
+                <div class="card-icon" style="width: 5%; height: 100%;"></div>
+                  <mat-form-field appearance="outline" style="width: 100%;">
+                    <mat-label>Estado:</mat-label>
+                    <mat-select [(value)]="estadoSelected" formControlName="estadoForm"
+                      (selectionChange)="changeConsulta($event)">
+                      <mat-option *ngFor="let obj of listEstados" [value]="obj.id">
+                        {{obj.value}}
+                      </mat-option>
+                    </mat-select>
+                    <mat-error>Campo Requerido</mat-error>
+                  </mat-form-field>
+              </div>
+            </div>
+          </div>
+	      </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<br>
+
+<button mat-raised-button type="button" color="accent" (click)="approve()">
+  Confirmar
+</button>
+
+<button mat-raised-button type="button" color="warn" (click)="dialogRef.close()">
+    Cancelar
+</button>
+
+

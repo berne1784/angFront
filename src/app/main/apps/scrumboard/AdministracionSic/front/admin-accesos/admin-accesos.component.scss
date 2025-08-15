@@ -1,0 +1,134 @@
+::ng-deep .p-picklist-buttons.p-picklist-source-controls.ng-star-inserted{
+  display: none;
+}
+
+::ng-deep .p-picklist-buttons.p-picklist-target-controls.ng-star-inserted{
+  display: none;
+}
+
+::ng-deep .fa-caret-right::before {
+content: "\F067";
+}
+  
+::ng-deep .fa-caret-down::before {
+content: "\F068";
+}
+
+::ng-deep tr.ng-star-inserted {
+    max-height: 20px ;
+}
+
+::ng-deep .pi-chevron-right:before {
+    content: "+";
+}
+  
+::ng-deep .pi-chevron-down:before {
+    content: "-";
+}
+
+::ng-deep .red_data{
+    color: red !important;
+  }
+  
+  ::ng-deep .gris_data{
+    color:silver !important;
+  }
+  
+  ::ng-deep .orange-button {
+    border: solid 0 transparent;
+    background-color: orange!important;
+  }
+  
+  ::ng-deep .blue-button {
+    border: solid 0 transparent;
+    background-color:navy!important;
+  }
+
+
+.transpose thead,
+.transpose tbody,
+.transpose tr {
+    display: inline-block;
+}
+
+.transpose tbody tr {
+    margin-right: -.27em;
+}
+
+.transpose th,
+.transpose td {
+    display: block;
+}
+
+
+/*::ng-deep .transpose tr:nth-child(2) {
+  background-color: #eee;
+}
+
+::ng-deep .transpose tr:nth-child(3) {
+  background-color: #eee;
+}
+
+::ng-deep .transpose tr:nth-child(6) {
+  background-color: #eee;
+}
+
+::ng-deep .transpose tr:nth-child(7) {
+  background-color: #eee;
+}
+
+::ng-deep .transpose tr:nth-child(10) {
+  background-color: #eee;
+}
+
+::ng-deep .transpose tr:nth-child(13) {
+  background-color: #eee;
+}
+
+::ng-deep .transpose tr:nth-child(14) {
+  background-color: #eee;
+}*/
+
+::ng-deep .red_data{
+  color: red !important;
+}
+
+::ng-deep .gris_data{
+  color:silver !important;
+}
+
+::ng-deep .orange-button {
+  border: solid 0 transparent;
+  background-color: orange!important;
+}
+
+::ng-deep .blue-button {
+  border: solid 0 transparent;
+  background-color:navy!important;
+}
+
+::ng-deep .p-inputswitch.p-inputswitch-checked:not(.p-disabled):hover .p-inputswitch-slider {
+  background-color: #C72B2B;
+}
+
+::ng-deep .p-inputswitch .p-inputswitch-slider {
+  background: #b6bfc8;
+}
+
+::ng-deep .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider{
+  background: #C72B2B;
+}
+
+::ng-deep .p-inputswitch.p-focus .p-inputswitch-slider {
+  outline: 0 none;
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.2rem #f69ebc;
+}
+
+::ng-deep .mat-slide-toggle.mat-checked .mat-slide-toggle-thumb {
+  background-color: #f69ebc !important;
+}
+
+::ng-deep .mat-slide-toggle.mat-checked .mat-slide-toggle-bar {
+  background-color: #C72B2B !important;
+}

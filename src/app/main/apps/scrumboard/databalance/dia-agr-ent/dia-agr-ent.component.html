@@ -1,0 +1,53 @@
+<div fxLayout="row">
+    <label for="">Cargar Entregable</label>
+</div>
+
+<!--
+<div fxLayout="row" style="border:black; border-style: dotted;">
+    <div [class]="'img-defaultfa'" (click)="clickInputFile2()"></div>
+    <input [id]="'imageQuestfa'" style="color: black;" class="stretched-link" (change)="renderImage2($event)"
+        type="file" accept=".gif, .jpg, .png,.pdf,.doc,.docx,.xls,.xlsx" />
+    <a href="{{img2}}" *ngIf="img2" target="_blank">Vista Previa</a>
+    <label class="text-danger" style="color: red !important;" *ngIf="!img2">Campo requerido *
+    </label>
+</div>
+-->
+
+
+<!-- Tamaño maximo de archivo de 10mb -->
+<p-fileUpload #fileInput name="myfile" maxFileSize="10485760" 
+[customUpload]="true" (uploadHandler)="renderImage2($event)"
+[showUploadButton]="false"
+[showCancelButton]="false"
+accept=".gif, .jpg, .png,.pdf,.doc,.docx,.xls,.xlsx">
+</p-fileUpload>
+
+
+<form fxLayout="column" [formGroup]="infoForm">
+    <div fxFlex="1 0 auto" fxLayout="row">
+        <mat-form-field appearance="outline" fxFlex="100">
+            <mat-label>Observación</mat-label>
+            <textarea matInput formControlName="observacion" maxlength="500" required
+                #observacion name="observacion" style="color: black;" placeholder=""></textarea>
+            <mat-hint align="end"> {{observacion.value.length}} / 500</mat-hint>
+            <mat-error>Campo requerido</mat-error>
+        </mat-form-field>
+    </div>
+</form>
+
+<br>
+
+<button mat-raised-button type="button" color="accent" (click)="save()">
+    Entregar Requerimiento
+</button>
+
+<br>
+<br>
+
+<div class="card-footer" style="background-color: #4f5565 !important;">
+    <div class="stats">
+       <!--  <i class="material-icons text-danger">search</i>
+        <a href="#pablo">Ingreso de Información</a> -->
+
+    </div>
+</div>

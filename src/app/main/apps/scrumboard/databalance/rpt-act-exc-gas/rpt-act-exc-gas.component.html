@@ -1,0 +1,129 @@
+<div class="mat-sidenav-container" style="overflow-y: scroll !important;">
+
+    <div class="centersteep">
+
+        <div class="main-content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="card card-stats">
+                            <div class="card-header card-header-warning card-header-icon">
+                                <div class="card-icon" style="width: 5%; height: 100%;">
+
+                                </div>
+                                <form fxLayout="column" [formGroup]="planform">
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Plan</mat-label>
+                                        <mat-select [(value)]="selectedplan" formControlName="addplan"
+                                            [disabled]="deshPlan" required (selectionChange)="changePlan($event)">
+
+                                            <mat-option *ngFor="let obj of listplan" [value]="obj.id_plan"
+                                                [ngStyle]="{'background-color': obj.color }">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Debe seleccionar el plan</mat-error>
+                                    </mat-form-field>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6 col-sm-6">
+                        <div class="card card-stats">
+                            <div class="card-header card-header-success card-header-icon">
+                                <div class="card-icon" style="width: 5%; height: 100%;">
+
+                                </div>
+                                <form fxLayout="column" [formGroup]="anioform">
+                                    <mat-form-field appearance="outline" fxFlex="100">
+                                        <mat-label>Año</mat-label>
+                                        <mat-select [(value)]="selectedanio" formControlName="addanio"
+                                            [disabled]="deshAnio" required (selectionChange)="changeAnio($event)">
+
+                                            <mat-option *ngFor="let obj of listanio" [value]="obj.id">
+                                                {{obj.nombre}}
+                                            </mat-option>
+                                        </mat-select>
+                                        <mat-error>Debe seleccionar el año</mat-error>
+                                    </mat-form-field>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <hr style="height:3px;border:none;color:#969090;background-color:#969090;">
+
+                <!-- ********************FIN ENCABEZADO ****************************-->
+                <div class="row">
+                    <p-table [value]="listActExceso" sortField="codigo" sortMode="single" [scrollable]="true" [rows]="100" scrollHeight="500px"
+                    [virtualScroll]="true" [virtualRowHeight]="34">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th style="font-weight:bold; font-size: 12px;">Actividad</th>
+                                <th style="font-weight:bold; font-size: 12px;">Mes</th>
+                                <th style="font-weight:bold; font-size: 12px;">Proceso</th>
+                                <th style="font-weight:bold; font-size: 12px;">Presupuesto</th>
+                                <th style="font-weight:bold; font-size: 12px;">Gasto</th>
+                                <th style="font-weight:bold; font-size: 12px;">Observación Exceso</th>
+                                <th style="font-weight:bold; font-size: 12px;">Anexos</th>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <p-columnFilter type="text" field="codigo"></p-columnFilter>
+                                </th>
+                                <th>
+                                    <p-columnFilter type="text" field="mes"></p-columnFilter>
+                                </th>
+                                <th>
+                                    <p-columnFilter type="text" field="proceso"></p-columnFilter>
+                                </th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-actividad let-rowIndex="rowIndex">
+                            <tr *ngIf="rowGroupMetadata[actividad.codigo].index === rowIndex">
+                                <td colspan="1">
+                                    <span style="font-weight:bold; font-size: 12px;" class="p-text-bold p-ml-4">{{actividad.codigo}} - {{actividad.descripcion}}</span>
+                                </td>
+                                <td colspan="1">
+
+                                </td>
+                                <td colspan="1">
+                                    
+                                </td>
+                                <td colspan="1">
+                                    <span style="font-weight:bold; font-size: 12px;" class="p-text-bold p-ml-4" >{{rowGroupMetadata[actividad.codigo].TotalPresupuesto | number:'1.2-2'}}</span>
+                                </td>
+                                <td colspan="1">
+                                    <span [class]="(rowGroupMetadata[actividad.codigo].TotalGasto > rowGroupMetadata[actividad.codigo].TotalPresupuesto) ? 'status-rojo-bold' : 'status-verde-bold'">{{rowGroupMetadata[actividad.codigo].TotalGasto | number:'1.2-2'}}</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-size: 12px;" >
+                                   
+                                </td>
+                                <td style="font-size: 12px;" >
+                                    {{actividad.mes}}
+                                </td>
+                                <td style="font-size: 12px;" >
+                                    {{actividad.proceso}}
+                                </td>
+                                <td style="font-size: 12px;" >
+                                    {{actividad.presupuestodet | number:'1.2-2'}}
+                                </td>
+                                <td style="font-size: 12px;" >
+                                    <span [class]="(actividad.gastosdet > actividad.presupuestodet) ? 'status-rojo' : 'status-verde'">{{actividad.gastosdet | number:'1.2-2'}}</span>
+                                </td>
+                                <td style="font-size: 12px;" >
+                                    {{actividad.observacion_gasto}}
+                                </td>
+                                <td>
+                                    <button style="font-size: 12px;" pButton type="button" label="Visualizar" class="p-button-text" (click) = "downloadAnexo(actividad.anexo_exceso)"></button>
+                                </td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </div>

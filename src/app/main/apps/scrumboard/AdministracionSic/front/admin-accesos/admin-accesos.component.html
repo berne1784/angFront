@@ -1,0 +1,248 @@
+<div class="flex-container" fxFlex="auto">
+    <div fxLayout="column" fxFlex="auto" style="padding: 10px;">
+        <p-toast position="bottom-center"></p-toast>
+        <div fxLayout="row">
+            <div class="mat-elevation-z4" style="padding: 10px; width: 100%;">
+                <p-toolbar styleClass="p-mb-10">
+                    <ng-template pTemplate="left">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            <h5 class="p-m-0">Usuarios y Atributos</h5>
+                            <span class="p-input-icon-left">
+                                <i class="pi pi-search"></i>
+                                <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                                    placeholder="Buscar..." />
+                            </span>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="right">
+                        <div fxLayout="row" fxLayoutGap="10px" style="vertical-align: middle;">
+                            Eliminados&nbsp;<p-inputSwitch [(ngModel)]="selectedState" (onChange)="handleChange($event)" ></p-inputSwitch>
+                        </div>
+                    </ng-template>
+                </p-toolbar>
+                <br>
+                <div fxLayout="col">
+                    <!-- Tabla principal -->
+                    <p-table #dt [value]="listTable" selectionMode="single" [loading]="loading" [rows]="15"
+                        [totalRecords]="totalRecords" [paginator]="true" [(selection)]="selectedObj" [rowHover]="true"
+                        styleClass="p-datatable-responsive-demo" [style]="{'font-size': '1.0em', padding: '15px 0'}"
+                        currentPageReportTemplate="Mostrando ({first} - {last}) de {totalRecords} registros"
+                        [showCurrentPageReport]="true" [globalFilterFields]="['id_usuario','usuario']">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th style="text-align: left; width:40px;"></th>
+                                <th style="text-align: left; width:70px;" [pSortableColumn]="'id_usuario'">Id<p-sortIcon sortAscIcon="pi-sort-up" sortDescIcon="pi-sort-down" sortNoneIcon="pi-sort" [field]="'id_usuario'"></p-sortIcon></th>
+                                <th style="text-align: left; width:150px;" [pSortableColumn]="'nombre'">Nombre<p-sortIcon sortAscIcon="pi-sort-up" sortDescIcon="pi-sort-down" sortNoneIcon="pi-sort" [field]="'nombre'"></p-sortIcon></th>
+                                <th style="text-align: left; width:150px;">Cargo</th>
+                                <th style="text-align: left; width:150px;">Lugar de Trabajo</th>
+                                <th style="text-align: left; width:90px;">Estado</th>
+                                <th style="text-align: left; width:70px;"></th>
+                                <th><table style="width: 100%; text-align: center;"><tr><td style="padding: 0px !important;  width:200px;">
+                                    <li style="display: inline-block;">
+                                        <mat-label>Atributos</mat-label><br>
+                                        <mat-slide-toggle (change)='handleChangeAtributos($event);' color="primary" [(ngModel)]="selectedStateAtrib">
+                                        </mat-slide-toggle>
+                                    </li>
+                                </td></tr></table></th>
+                                <!--th><table style="width: 100%; text-align: center;"><tr><td style="padding: 0px !important;  width:200px;">Atributo</td><td style="padding: 0px !important;  width:80px;">Desde</td><td style="padding: 0px !important;  width:80px;">Hasta</td><td></td><td>Estado</td></tr></table></th-->
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-user>
+                            <tr [ngClass]="{null: user.estado=='N', 'red_data': user.estado=='S', 'gris_data': user.estado=='I'}" *ngIf="user.estado !== 'S' || selectedState" >
+                                <td style="padding: 0px !important; width:70px;"><button pButton pRipple icon="pi pi-copy" [disabled]="user.estado=='N'?false:true" class="p-button-rounded p-button-warning" style="margin-right: 2px;" (click)="openCopy(user)" pTooltip="Copiar Usuario" tooltipPosition="top" ></button></td>
+                                <td style="padding: 0px !important;">{{user.id_usuario}}</td>
+                                <td style="padding: 0px !important;">{{user.nombre}}</td>
+                                <td style="padding: 0px !important;">{{user.cargo}}</td>
+                                <td style="padding: 0px !important;">{{user.sucursal}}</td>
+                                <td style="padding: 0px !important;text-align: center">{{user.estado=='N'?'ACTIVADO': user.estado=='I'?'INHABILITADO':'ELIMINADO'}}</td>
+                                <td>
+                                    <button pButton pRipple icon="pi pi-search-plus" class="p-button-rounded" [disabled]="user.estado=='N'?false:true" style="margin-right: 2px;" (click)="openAtributos(user);" pTooltip="Editar Atributos" tooltipPosition="top" ></button>
+                                </td>
+                                <td>
+                                    <div class="table-responsive-md">
+                                        <table class="table transpose">
+                                            <tbody>
+                                                <ng-container *ngFor="let itemAtr of user.atributos; index as i">
+                                                    <tr [ngClass]="{null: itemAtr.estado=='N', 'red_data': itemAtr.estado=='S', 'gris_data': itemAtr.estado=='I'}" *ngIf="itemAtr.estado !== 'S' || selectedStateAtrib">
+                                                        <td style="padding: 0px !important;  width:200px;"><li>{{itemAtr["atributo"]}}</li></td>
+                                                        <!--td style="padding: 0px !important;  width:80px;">{{itemAtr["fdesde"] | date: 'dd/MM/yyyy HH:mm'}}</td>
+                                                        <td style="padding: 0px !important;  width:80px;">{{itemAtr["fhasta"] | date: 'dd/MM/yyyy HH:mm'}}</td>
+                                                        <td>&nbsp;</td!-->
+                                                        <!--td>{{itemAtr.estado=='N'?'ACTIVO': itemAtr.estado=='I'?'INHABILITADO':'ELIMINADO'}}</td-->
+                                                        <!--td>
+                                                            <button pButton pRipple icon="pi pi-power-off" [ngClass]="{
+                                                                'orange-button': itemCargo.estado=='N',
+                                                                'p-button-success': itemCargo.estado=='I' }" [disabled]="itemCargo.estado=='N'?false:itemCargo.estado=='I'?false:true" class="p-button-rounded"
+                                                                style="margin-right: 2px;" [pTooltip]="itemCargo.estado=='N'?'Inhabilitar Cargo':'Habilitar Cargo'"
+                                                                tooltipPosition="top"></button>
+                                                        </td-->
+                                                    </tr>
+                                                </ng-container>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                En total hay {{listTable ? listTable.length : 0 }} usuarios.
+                            </div>
+                        </ng-template>
+                    </p-table>
+                    <!-- Tabla secundaria -->
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DIALOG MENU AGREGAR (ATRIBUTOS)-->
+<p-dialog [(visible)]="viewDialogAtributos" [style]="{width: '700px'}" [modal]="true" styleClass="p-fluid">
+    <p-header> Asignar atributos a cargo: {{ nombre }} </p-header>
+    <ng-template pTemplate="content">
+        <div fxLayout="column" fxLayoutAlign="space-around">
+            <div>
+                <p-pickList [source]="listAtributos" [target]="listSelectedAtributos" [dragdrop]="true"
+                    sourceHeader="Lista de atributos disponibles" targetHeader="Atributos agregados" [responsive]="true"
+                    [sourceStyle]="{'height':'100px'}" [targetStyle]="{'height':'100px'}"
+                    filterBy="rol"
+                    sourceFilterPlaceholder="Busqueda por atributo" targetFilterPlaceholder="Busqueda por atributo">
+                    <ng-template let-atrib pTemplate="item">
+                        <div>
+                            <div>{{atrib.id_atributo}} - {{atrib.atributo}}</div>
+                        </div>
+                    </ng-template>
+                </p-pickList>
+                <small class="p-error" *ngIf="checkAtributos()">Debe seleccionar al menos un atributo.</small>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="Guardar" icon="pi pi-check" (click)="saveAtributos()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialogAtributos()"></button>
+    </ng-template>
+</p-dialog>
+
+<!-- DIALOGO PARA COPIAR -->
+<p-dialog [(visible)]="viewDialogCopy" [style]="{width: '600px'}" [contentStyle]="{minHeight: '200px'}" [modal]="true"
+    styleClass="p-fluid" header="Atributos">
+    <ng-template pTemplate="content">
+        <div fxLayout="column" fxLayoutAlign="space-around" [formGroup]="form2">
+            <p-card header="Usuario Origen">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="id_old">Id Origen</label> 
+                        <input type="text" pInputText id="id_old" [readonly]="true"  formControlName="id_old" style="text-transform: lowercase;"
+                            required/>
+                        <small class="p-error" *ngIf="checkErrorCopy('id_old', 'required')">Id es requerido.</small>
+                        <small class="p-error" *ngIf="checkErrorCopy('id_old', 'minlength')">Id debe tener mínimo 5 caracteres.</small>
+                        <small class="p-error" *ngIf="checkErrorCopy('id_old', 'maxlength')">Id debe tener máximo 50 caracteres.</small>
+                    </div>
+                    <div fxFlex="75">
+                        <label for="name_old">Nombre Origen</label>
+                        <input type="text" pInputText id="name_old" [readonly]="true" formControlName="name_old" style="text-transform: uppercase;"
+                            required/>
+                        <small class="p-error" *ngIf="checkErrorCopy('name_old', 'required')">Nombre es requerido.</small>
+                        <small class="p-error" *ngIf="checkErrorCopy('name_old', 'minlength')">Nombre debe tener mínimo 5 caracteres.</small>
+                        <small class="p-error" *ngIf="checkErrorCopy('name_old', 'maxlength')">Nombre debe tener máximo 150 caracteres.</small>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="50">
+                        <label for="id_cargo_old">Cargo Origen</label>
+                        <p-dropdown id="id_cargo_old" formControlName="id_cargo_old" required="true" [disabled]="true"
+                            [options]="listCargos" [(ngModel)]="selectedCargo" optionLabel="cargo"
+                            placeholder="Seleccione el cargo" emptyMessage= "Registro no encontrados">
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="checkErrorCopy('id_cargo_old', 'required')">Cargo es requerido.</small>
+                    </div>
+                    <div fxFlex="50">
+                        <label for="id_lugar_old">Lugar de Trabajo</label>
+                        <p-dropdown id="id_lugar_old" formControlName="id_lugar_old" required="true" [disabled]="true"
+                            [options]="listLugares" [(ngModel)]="selectedLugar" optionLabel="sucursal"
+                            placeholder="Seleccione el lugar" emptyMessage= "Registro no encontrados">
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="checkError('id_lugar_old', 'required')">Lugar de Trabajo es requerido.</small>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="100">
+                        <label>&nbsp;</label>
+                        <!--[ngModelOptions]="{standalone: true}"-->
+                        <p-checkbox [(ngModel)]="checked" binary="true" id="copyAtrs" inputId="copyAtrs" formControlName="copyAtrs" label="Copiar atributos de usuario" [disabled]="true"></p-checkbox>
+                    </div>
+                </div>
+            </p-card>
+            <p-card header="Usuario Destino">
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="25">
+                        <label for="id">Id Destino</label> 
+                        <p-dropdown id="id_nuevo" formControlName="id_nuevo" required="true" 
+                            [options]="listUsuariosDest" [(ngModel)]="selectedUser" optionValue="id_usuario" optionLabel="nombre"
+                            placeholder="Seleccione" emptyMessage= "Registro no encontrados"
+                            filter="true" filterBy="id_usuario,nombre" (ngModelChange)="onSelectUser();">
+                            <ng-template let-user pTemplate="selectedItem">
+                                {{user.id_usuario}}
+                            </ng-template>
+                            <ng-template let-user pTemplate="item">
+                               <div>
+                                   <span>{{user.id_usuario}} - {{user.nombre}}</span>
+                              </div>
+                            </ng-template>
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="checkErrorCopy('id_nuevo', 'required')">Id es requerido.</small>
+                        <small class="p-error" *ngIf="checkErrorCopy('id_nuevo', 'minlength')">Id debe tener mínimo 5 caracteres.</small>
+                        <small class="p-error" *ngIf="checkErrorCopy('id_nuevo', 'maxlength')">Id debe tener máximo 50 caracteres.</small>
+                    </div>
+                    <div fxFlex="75">
+                        <label for="name_nuevo">Nombre Destino</label>
+                        <input type="text" pInputText id="name_nuevo" [readonly]="true" formControlName="name_nuevo" style="text-transform: uppercase;"
+                            required (focus)="$event.target.select()"/>
+                        <small class="p-error" *ngIf="checkErrorCopy('name_nuevo', 'required')">Nombre es requerido.</small>
+                        <small class="p-error" *ngIf="checkErrorCopy('name_nuevo', 'minlength')">Nombre debe tener mínimo 5 caracteres.</small>
+                        <small class="p-error" *ngIf="checkErrorCopy('name_nuevo', 'maxlength')">Nombre debe tener máximo 150 caracteres.</small>
+                    </div>
+                </div>
+                <div fxLayout="row" fxLayoutGap="10px">
+                    <div fxFlex="50">
+                        <label for="id_cargo_new">Cargo Destino</label>
+                        <p-dropdown #id_cargo_new id="id_cargo_new" formControlName="id_cargo_new" required [disabled]="true"
+                            [options]="listCargos" [(ngModel)]="selectedCargoNew" optionLabel="cargo"
+                            placeholder="Seleccione el cargo" emptyMessage= "Registro no encontrados">
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="checkErrorDrop(selectedCargoNew)">Cargo es requerido.</small>
+                    </div>
+                    <div fxFlex="50">
+                        <label for="id_lugar_new">Lugar de Trabajo Destino</label>
+                        <p-dropdown #id_lugar_new id="id_lugar_new" formControlName="id_lugar_new" required [disabled]="true"
+                            [options]="listLugares" [(ngModel)]="selectedLugarNew" optionLabel="sucursal"
+                            placeholder="Seleccione el lugar" emptyMessage= "Registro no encontrados">
+                        </p-dropdown>
+                        <small class="p-error" *ngIf="checkErrorDrop(selectedLugarNew)">Lugar de Trabajo es requerido.</small>
+                    </div>
+                </div>
+            </p-card>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton class="p-button-primary" label="Copiar" icon="pi pi-check"
+            (click)="copyAtrib()"></button>
+        <button pButton class="p-button-warning" label="Cancelar" icon="pi pi-times" (click)="hideDialogCopy()"></button>
+    </ng-template>
+</p-dialog>
+
+<p-blockUI [blocked]="blocked">
+    <div fxLayout="column">
+        <div class="circulo"></div>
+        <div style="color: #ebbc18; margin: 25px 0 25px 5px; font-size: 22px; font-weight: bolder;">POR FAVOR ESPERE</div>
+        <div style="align-self: center;">
+            <img class="flag mr-8" src="assets/images/backgrounds/trato_justo.png" alt="" style="height: 40px;" >
+        </div>
+    </div>
+</p-blockUI>
+
+<p-confirmDialog></p-confirmDialog>
